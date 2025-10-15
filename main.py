@@ -1,0 +1,95 @@
+import argparse
+import sys
+
+from rug_scraper.config import load_config
+from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row
+from rug_scraper.rug_bot import RUGBot
+
+
+def run(folio: str | None, otorgante: str | None):
+    cfg = load_config()
+
+    engine = make_engine(cfg.db_url)
+    ensure_schema(engine)
+    session = make_session(engine)
+
+    bot = RUGBot(headless=cfg.headless, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=cfg.record)
+    try:
+        logged = bot.login(cfg.rug_username, cfg.rug_password, allow_manual=True)
+        if not logged:
+            raise RuntimeError("No fue posible iniciar sesión (ni manual ni automático).")
+
+        # Determinar modo de búsqueda
+        search_mode = None
+        if folio:
+            search_mode = "folio"
+        elif otorgante:
+            search_mode = "otorgante"
+        else:
+            search_mode = (cfg.search_mode or "folio").lower()
+            if search_mode == "folio":
+                folio = cfg.search_folio
+            elif search_mode == "otorgante":
+                otorgante = cfg.search_otorgante
+
+        if search_mode == "folio" and not folio:
+            raise ValueError("Debes indicar un folio (argumento --folio o variable SEARCH_FOLIO en .env)")
+        if search_mode == "otorgante" and not otorgante:
+            raise ValueError("Debes indicar un otorgante (argumento --otorgante o variable SEARCH_OTORGANTE en .env)")
+
+        # Ejecutar la consulta
+        if search_mode == "folio":
+            rows = bot.search_by_folio(folio)
+            print(f"Resultados encontrados: {len(rows)}")
+        else:
+            rows = bot.search_by_otorgante(otorgante)
+            print(f"Resultados encontrados: {len(rows)}")
+
+        # Guardar resultados en MySQL
+        db_results = []
+        summaries = []
+        for row in rows:
+            detalle_url = row.get("__detail_url__")
+            sr = insert_result(session, row, detalle_url)
+            db_results.append(sr)
+            # Insertar resumen con campos exactos del HTML
+            summaries.append(insert_summary_row(session, row))
+        session.commit()
+        print(f"Resultados insertados en rug_results: {len(db_results)}")
+        print(f"Resúmenes insertados en rug_summary: {len(summaries)}")
+
+        # Scrapeo de detalle por cada resultado que tenga URL
+        details_count = 0
+        for sr in db_results:
+            if not sr.detalle_url:
+                continue
+            try:
+                detail_dict = bot.scrape_detail_page(sr.detalle_url)
+                insert_detail(session, sr.id, detail_dict)
+                session.commit()
+                details_count += 1
+            except Exception as e:
+                session.rollback()
+                print(f"[WARN] Falló detalle para id={sr.id} url={sr.detalle_url}: {e}")
+
+        print(f"Detalles insertados en rug_details: {details_count}")
+
+    finally:
+        bot.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Scraper RUG: login, consulta y MySQL")
+    parser.add_argument("--folio", type=str, help="Folio RUG para consultar", default=None)
+    parser.add_argument("--otorgante", type=str, help="Nombre del otorgante/deudor", default=None)
+    args = parser.parse_args()
+
+    try:
+        run(args.folio, args.otorgante)
+    except Exception as e:
+        print(f"[ERROR] {e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

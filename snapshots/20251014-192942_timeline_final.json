@@ -1,0 +1,81 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-14T19:29:43.036501",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:30:13.625339",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:31:02.599058",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:31:02.609926",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "direct",
+        "url": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:31:18.822999",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "fill_folio",
+      "details": {
+        "selector": "#folioMercantil",
+        "value": "26670"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:31:18.937391",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "enter_in_folioMercantil",
+        "alert": false
+      }
+    },
+    {
+      "ts": "2025-10-14T19:32:11.964449",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='button' and contains(@value,'Buscar')]",
+        "alert": false
+      }
+    },
+    {
+      "ts": "2025-10-14T19:32:12.701608",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:32:12.824828",
+      "url": "https://rug.economia.gob.mx/Rug/home/preguntas.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/preguntas.do"
+      }
+    }
+  ]
+}

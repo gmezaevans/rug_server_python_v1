@@ -1,0 +1,31 @@
+.env
+
+# Binary artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+*.o
+*.obj
+*.a
+*.lib
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (libraries installed locally)
+.venv/
+.venv_win/
+venv/
+env/
+
+# Build / distribution artifacts
+build/
+dist/
+.eggs/
+*.egg-info/
+wheels/
+pip-wheel-metadata/

@@ -1,0 +1,47 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-14T19:17:28.562515",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:17:59.240469",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:18:48.777483",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:18:48.791606",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "direct",
+        "url": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T19:20:07.095792",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='submit']",
+        "alert": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "events": [
+    {
+      "method": "Network.requestWillBeSentExtraInfo",
+      "params": {
+        "associatedCookies": [
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "ROUTEID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 9,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": ".1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "JSESSIONID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 44,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "5b7cb70091b7cd45a22fd1755f11.nodo2"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1795055711.863975,
+              "httpOnly": false,
+              "name": "__utma",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 61,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1047246221.1760495712.1760495712.1760495712.1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": false,
+              "name": "__utmc",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": true,
+              "size": 15,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1776263711,
+              "httpOnly": false,
+              "name": "__utmz",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 76,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1760495712.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760496311,
+              "httpOnly": false,
+              "name": "__utmt",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 7,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760497511,
+              "httpOnly": false,
+              "name": "__utmb",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 31,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1.10.1760495712"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1795055782.373046,
+              "httpOnly": false,
+              "name": "_ga",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 30,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.1047246221.1760495712"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1760582182,
+              "httpOnly": false,
+              "name": "_gid",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 31,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.2131305778.1760495712"
+            },
+            "exemptionReason": "None"
+          }
+        ],
+        "clientSecurityState": {
+          "initiatorIPAddressSpace": "Public",
+          "initiatorIsSecureContext": true,
+          "privateNetworkRequestPolicy": "Allow"
+        },
+        "connectTiming": {
+          "requestTime": 381020.54418
+        },
+        "headers": {
+          "Accept": "*/*",
+          "Accept-Encoding": "gzip, deflate, br, zstd",
+          "Accept-Language": "es-419,es;q=0.9",
+          "Connection": "keep-alive",
+          "Content-Length": "383",
+          "Content-Type": "text/plain",
+          "Cookie": "ROUTEID=.1; JSESSIONID=5b7cb70091b7cd45a22fd1755f11.nodo2; __utma=158531641.1047246221.1760495712.1760495712.1760495712.1; __utmc=158531641; __utmz=158531641.1760495712.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); __utmt=1; __utmb=158531641.1.10.1760495712; _ga=GA1.3.1047246221.1760495712; _gid=GA1.3.2131305778.1760495712",
+          "Host": "rug.economia.gob.mx",
+          "Origin": "https://rug.economia.gob.mx",
+          "Referer": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+          "Sec-Fetch-Dest": "empty",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\""
+        },
+        "requestId": "4048.410",
+        "siteHasCookieInOtherPartition": false
+      }
+    }
+  ]
+}

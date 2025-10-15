@@ -1,0 +1,89 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-14T20:35:11.975037",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:35:32.234882",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_username",
+      "details": {
+        "selector": "f.33563A6C87B81D4E6BB9185C01AC36C4.d.89E6CD65AFD8941F5CA3BF4D8CCE9C01.e.59",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:35:32.271754",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_password",
+      "details": {
+        "selector": "f.33563A6C87B81D4E6BB9185C01AC36C4.d.89E6CD65AFD8941F5CA3BF4D8CCE9C01.e.64",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:35:32.302025",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "click_submit",
+      "details": {
+        "selector": "button[type='submit']"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:35:33.451069",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:36:22.413974",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:36:22.427735",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "direct",
+        "url": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:37:44.925135",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='button' and contains(@value,'Buscar')]",
+        "alert": false
+      }
+    },
+    {
+      "ts": "2025-10-14T20:37:46.120130",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:37:46.557376",
+      "url": "https://rug.economia.gob.mx/Rug/home/preguntas.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/preguntas.do"
+      }
+    }
+  ]
+}

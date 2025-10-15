@@ -1,0 +1,92 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-14T20:54:06.947748",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:54:27.199907",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_username",
+      "details": {
+        "selector": "f.69D133DF3B33A5BEDFCB0CD8D6E18F40.d.BF2C323A3DFBB432125286F333585A69.e.59",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:54:27.236306",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_password",
+      "details": {
+        "selector": "f.69D133DF3B33A5BEDFCB0CD8D6E18F40.d.BF2C323A3DFBB432125286F333585A69.e.64",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:54:27.265910",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "click_submit",
+      "details": {
+        "selector": "button[type='submit']"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:54:29.356044",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:55:18.464268",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:55:18.483692",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "direct",
+        "url": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:55:40.946662",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "fill_folio",
+      "details": {
+        "selector": "folioMercantil",
+        "how": "id",
+        "value": "26670"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:55:41.094944",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "enter_in_folioMercantil",
+        "alert": false
+      }
+    },
+    {
+      "ts": "2025-10-14T20:56:34.447041",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='button' and contains(@value,'Buscar')]",
+        "alert": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "events": [
+    {
+      "method": "Network.requestWillBeSentExtraInfo",
+      "params": {
+        "associatedCookies": [],
+        "clientSecurityState": {
+          "initiatorIPAddressSpace": "Public",
+          "initiatorIsSecureContext": true,
+          "privateNetworkRequestPolicy": "Allow"
+        },
+        "connectTiming": {
+          "requestTime": 381568.085047
+        },
+        "headers": {
+          ":authority": "www.google-analytics.com",
+          ":method": "POST",
+          ":path": "/j/collect?v=1&_v=j102&a=303381248&t=pageview&_s=1&dl=https%3A%2F%2Frug.economia.gob.mx%2FRug%2Fhome%2Flogin.do&ul=es-419&dt=RUG&sr=1920x1080&vp=829x753&_utma=158531641.197996199.1760496228.1760496228.1760496228.1&_utmz=158531641.1760496228.1.1.utmcsr%3D(direct)%7Cutmccn%3D(direct)%7Cutmcmd%3D(none)&_utmht=1760496412386&_u=AACCAEABAAAAACAAI~&jid=2144621789&gjid=672816160&cid=197996199.1760496228&tid=UA-144356475-5&_gid=2147067692.1760496228&_r=1&_slc=1&z=1930969619",
+          ":scheme": "https",
+          "accept": "*/*",
+          "accept-encoding": "gzip, deflate, br, zstd",
+          "accept-language": "es-419,es;q=0.9",
+          "content-length": "0",
+          "content-type": "text/plain",
+          "origin": "https://rug.economia.gob.mx",
+          "priority": "u=1, i",
+          "referer": "https://rug.economia.gob.mx/",
+          "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "sec-fetch-dest": "empty",
+          "sec-fetch-mode": "cors",
+          "sec-fetch-site": "cross-site",
+          "sec-fetch-storage-access": "active",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+        },
+        "requestId": "22308.353",
+        "siteHasCookieInOtherPartition": false
+      }
+    },
+    {
+      "method": "Network.responseReceivedExtraInfo",
+      "params": {
+        "blockedCookies": [],
+        "cookiePartitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://economia.gob.mx"
+        },
+        "cookiePartitionKeyOpaque": false,
+        "exemptedCookies": [],
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-allow-origin": "https://rug.economia.gob.mx",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "cache-control": "no-cache, no-store, must-revalidate",
+          "content-length": "3",
+          "content-security-policy-report-only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ascnsrsgac:211:0",
+          "content-type": "text/plain",
+          "cross-origin-opener-policy-report-only": "same-origin; report-to=ascnsrsgac:211:0",
+          "cross-origin-resource-policy": "cross-origin",
+          "date": "Wed, 15 Oct 2025 02:45:56 GMT",
+          "expires": "Fri, 01 Jan 1990 00:00:00 GMT",
+          "last-modified": "Sun, 17 May 1998 03:00:00 GMT",
+          "pragma": "no-cache",
+          "report-to": "{\"group\":\"ascnsrsgac:211:0\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/scaffolding/ascnsrsgac:211:0\"}],}",
+          "server": "Golfe2",
+          "x-content-type-options": "nosniff"
+        },
+        "requestId": "22308.353",
+        "resourceIPAddressSpace": "Public",
+        "statusCode": 200
+      }
+    },
+    {
+      "method": "Network.responseReceived",
+      "params": {
+        "frameId": "87C466AD632E5732AE62D6E1CDC5743F",
+        "hasExtraInfo": true,
+        "loaderId": "65C02A76AE49C36760FB129D6425C7F4",
+        "requestId": "22308.353",
+        "response": {
+          "alternateProtocolUsage": "alternativeJobWonRace",
+          "charset": "",
+          "connectionId": 1503,
+          "connectionReused": false,
+          "encodedDataLength": 23,
+          "fromDiskCache": false,
+          "fromPrefetchCache": false,
+          "fromServiceWorker": false,
+          "headers": {
+            "access-control-allow-credentials": "true",
+            "access-control-allow-origin": "https://rug.economia.gob.mx",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "cache-control": "no-cache, no-store, must-revalidate",
+            "content-length": "3",
+            "content-security-policy-report-only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ascnsrsgac:211:0",
+            "content-type": "text/plain",
+            "cross-origin-opener-policy-report-only": "same-origin; report-to=ascnsrsgac:211:0",
+            "cross-origin-resource-policy": "cross-origin",
+            "date": "Wed, 15 Oct 2025 02:45:56 GMT",
+            "expires": "Fri, 01 Jan 1990 00:00:00 GMT",
+            "last-modified": "Sun, 17 May 1998 03:00:00 GMT",
+            "pragma": "no-cache",
+            "report-to": "{\"group\":\"ascnsrsgac:211:0\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/scaffolding/ascnsrsgac:211:0\"}],}",
+            "server": "Golfe2",
+            "x-content-type-options": "nosniff"
+          },
+          "isIpProtectionUsed": false,
+          "mimeType": "text/plain",
+          "protocol": "h3",
+          "remoteIPAddress": "192.178.56.78",
+          "remotePort": 443,
+          "responseTime": 1760496412503.96,
+          "securityDetails": {
+            "certificateId": 0,
+            "certificateTransparencyCompliance": "compliant",
+            "cipher": "AES_128_GCM",
+            "encryptedClientHello": false,
+            "issuer": "WE2",
+            "keyExchange": "",
+            "keyExchangeGroup": "X25519MLKEM768",
+            "protocol": "QUIC",
+            "sanList": [
+              "*.google-analytics.com",
+              "region1.app-measurement.com",
+              "app-measurement.com",
+              "region1.att.app-measurement.com",
+              "att.app-measurement.com",
+              "region1.analytics.app-measurement.com",
+              "analytics.app-measurement.com",
+              "region1.app-analytics-services-att.com",
+              "app-analytics-services-att.com",
+              "region1.app-analytics-services.com",
+              "app-analytics-services.com",
+              "google-analytics.com",
+              "region1.google-analytics.com",
+              "ssl.google-analytics.com",
+              "www.google-analytics.com",
+              "region1.analytics.google.com",
+              "googletagmanager.com",
+              "www.googletagmanager.com",
+              "urchin.com",
+              "service.urchin.com",
+              "fps.goog",
+              "*.fps.goog",
+              "googleoptimize.com",
+              "www.googleoptimize.com"
+            ],
+            "serverSignatureAlgorithm": 1027,
+            "signedCertificateTimestampList": [
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "Google 'Xenon2025h2' log",
+                "logId": "DDDCCA3495D7E11605E79532FAC79FF83D1C50DFDB003A1412760A2CACBBC82A",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "3045022013A2631327286A73E5F294CBA1FB5E60F8DA63E4925916899F250FB6E2582D66022100FD0CF42F281E44BB1521E2A319A6A9587E5A6BA135DC8998CF577744D77D4282",
+                "status": "Verified",
+                "timestamp": 1758534045372.0
+              },
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "Let's Encrypt 'Oak2025h2'",
+                "logId": "0DE1F2302BD30DC140621209EA552EFC47747CB1D7E930EF0E421EB47E4EAA34",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "3046022100F1A70CAF72CC69808DE42B0FC225F6F192B602E7E49AA65B67CDA76BFE31D0EE022100B1E3A612FC0ED2635787F62CC81093B8F551BC180D8110CAE5AD0B3D147C3955",
+                "status": "Verified",
+                "timestamp": 1758534045620.0
+              }
+            ],
+            "subjectName": "*.google-analytics.com",
+            "validFrom": 1758530444,
+            "validTo": 1765788043
+          },
+          "securityState": "secure",
+          "status": 200,
+          "statusText": "",
+          "timing": {
+            "connectEnd": 64.492,
+            "connectStart": 19.71,
+            "dnsEnd": 19.263,
+            "dnsStart": 0.102,
+            "proxyEnd": -1,
+            "proxyStart": -1,
+            "pushEnd": 0,
+            "pushStart": 0,
+            "receiveHeadersEnd": 116.464,
+            "receiveHeadersStart": 116.399,
+            "requestTime": 381568.085047,
+            "sendEnd": 64.746,
+            "sendStart": 64.648,
+            "sslEnd": 64.492,
+            "sslStart": 19.71,
+            "workerFetchStart": -1,
+            "workerReady": -1,
+            "workerRespondWithSettled": -1,
+            "workerStart": -1
+          },
+          "url": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=303381248&t=pageview&_s=1&dl=https%3A%2F%2Frug.economia.gob.mx%2FRug%2Fhome%2Flogin.do&ul=es-419&dt=RUG&sr=1920x1080&vp=829x753&_utma=158531641.197996199.1760496228.1760496228.1760496228.1&_utmz=158531641.1760496228.1.1.utmcsr%3D(direct)%7Cutmccn%3D(direct)%7Cutmcmd%3D(none)&_utmht=1760496412386&_u=AACCAEABAAAAACAAI~&jid=2144621789&gjid=672816160&cid=197996199.1760496228&tid=UA-144356475-5&_gid=2147067692.1760496228&_r=1&_slc=1&z=1930969619"
+        },
+        "timestamp": 381568.20198,
+        "type": "XHR"
+      },
+      "body": {
+        "base64Encoded": false,
+        "body": "2,x"
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 3,
+        "encodedDataLength": 0,
+        "requestId": "22308.353",
+        "timestamp": 381568.202038
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 0,
+        "encodedDataLength": 3,
+        "requestId": "22308.353",
+        "timestamp": 381568.203057
+      }
+    },
+    {
+      "method": "Network.loadingFinished",
+      "params": {
+        "encodedDataLength": 26,
+        "requestId": "22308.353",
+        "timestamp": 381568.202519
+      }
+    }
+  ]
+}

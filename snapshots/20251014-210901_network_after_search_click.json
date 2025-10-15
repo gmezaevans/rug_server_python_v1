@@ -1,0 +1,503 @@
+{
+  "events": [
+    {
+      "method": "Network.requestWillBeSentExtraInfo",
+      "params": {
+        "associatedCookies": [
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "ROUTEID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 9,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": ".4"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "JSESSIONID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 44,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "5d724b50a7a84647cbfe346785a7.nodo4"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1795057741.686824,
+              "httpOnly": false,
+              "name": "_ga",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 30,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.1097216038.1760497742"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1760584141,
+              "httpOnly": false,
+              "name": "_gid",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 30,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.250016154.1760497742"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1795057741.849638,
+              "httpOnly": false,
+              "name": "__utma",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 61,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1097216038.1760497742.1760497742.1760497742.1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": false,
+              "name": "__utmc",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": true,
+              "size": 15,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1776265741,
+              "httpOnly": false,
+              "name": "__utmz",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 76,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1760497742.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760498341,
+              "httpOnly": false,
+              "name": "__utmt",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 7,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760499541,
+              "httpOnly": false,
+              "name": "__utmb",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 31,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1.10.1760497742"
+            },
+            "exemptionReason": "None"
+          }
+        ],
+        "clientSecurityState": {
+          "initiatorIPAddressSpace": "Public",
+          "initiatorIsSecureContext": true,
+          "privateNetworkRequestPolicy": "Allow"
+        },
+        "connectTiming": {
+          "requestTime": 382974.838222
+        },
+        "headers": {
+          "Accept": "*/*",
+          "Accept-Encoding": "gzip, deflate, br, zstd",
+          "Accept-Language": "es-419,es;q=0.9",
+          "Connection": "keep-alive",
+          "Content-Length": "383",
+          "Content-Type": "text/plain",
+          "Cookie": "ROUTEID=.4; JSESSIONID=5d724b50a7a84647cbfe346785a7.nodo4; _ga=GA1.3.1097216038.1760497742; _gid=GA1.3.250016154.1760497742; __utma=158531641.1097216038.1760497742.1760497742.1760497742.1; __utmc=158531641; __utmz=158531641.1760497742.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); __utmt=1; __utmb=158531641.1.10.1760497742",
+          "Host": "rug.economia.gob.mx",
+          "Origin": "https://rug.economia.gob.mx",
+          "Referer": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+          "Sec-Fetch-Dest": "empty",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\""
+        },
+        "requestId": "37648.346",
+        "siteHasCookieInOtherPartition": false
+      }
+    },
+    {
+      "method": "Network.responseReceivedExtraInfo",
+      "params": {
+        "blockedCookies": [],
+        "cookiePartitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://economia.gob.mx"
+        },
+        "cookiePartitionKeyOpaque": false,
+        "exemptedCookies": [],
+        "headers": {
+          "Connection": "Keep-Alive",
+          "Content-Language": "es-MX",
+          "Content-Type": "text/javascript;charset=utf-8",
+          "Date": "Wed, 15 Oct 2025 03:09:24 GMT",
+          "Keep-Alive": "timeout=5, max=100",
+          "Server": "GlassFish Server Open Source Edition  4.1.2",
+          "Set-Cookie": "JSESSIONID=5d724b50a7a84647cbfe346785a7.nodo4; Path=/Rug; HttpOnly;HttpOnly;Secure",
+          "Transfer-Encoding": "chunked",
+          "Vary": "Accept-Encoding",
+          "X-Powered-By": "Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)"
+        },
+        "headersText": "HTTP/1.1 200 OK\r\nDate: Wed, 15 Oct 2025 03:09:24 GMT\r\nServer: GlassFish Server Open Source Edition  4.1.2\r\nX-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)\r\nContent-Language: es-MX\r\nContent-Type: text/javascript;charset=utf-8\r\nVary: Accept-Encoding\r\nSet-Cookie: JSESSIONID=5d724b50a7a84647cbfe346785a7.nodo4; Path=/Rug; HttpOnly;HttpOnly;Secure\r\nKeep-Alive: timeout=5, max=100\r\nConnection: Keep-Alive\r\nTransfer-Encoding: chunked\r\n\r\n",
+        "requestId": "37648.346",
+        "resourceIPAddressSpace": "Public",
+        "statusCode": 200
+      }
+    },
+    {
+      "method": "Network.responseReceived",
+      "params": {
+        "frameId": "BFC64D0836943A635B0AE5A593FDB6BA",
+        "hasExtraInfo": true,
+        "loaderId": "029987298469999E32A6604F51F67DFB",
+        "requestId": "37648.346",
+        "response": {
+          "alternateProtocolUsage": "unspecifiedReason",
+          "charset": "utf-8",
+          "connectionId": 1373,
+          "connectionReused": false,
+          "encodedDataLength": 492,
+          "fromDiskCache": false,
+          "fromPrefetchCache": false,
+          "fromServiceWorker": false,
+          "headers": {
+            "Connection": "Keep-Alive",
+            "Content-Language": "es-MX",
+            "Content-Type": "text/javascript;charset=utf-8",
+            "Date": "Wed, 15 Oct 2025 03:09:24 GMT",
+            "Keep-Alive": "timeout=5, max=100",
+            "Server": "GlassFish Server Open Source Edition  4.1.2",
+            "Transfer-Encoding": "chunked",
+            "Vary": "Accept-Encoding",
+            "X-Powered-By": "Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)"
+          },
+          "isIpProtectionUsed": false,
+          "mimeType": "text/javascript",
+          "protocol": "http/1.1",
+          "remoteIPAddress": "187.217.44.231",
+          "remotePort": 443,
+          "responseTime": 1760497821530.866,
+          "securityDetails": {
+            "certificateId": 0,
+            "certificateTransparencyCompliance": "compliant",
+            "cipher": "AES_128_GCM",
+            "encryptedClientHello": false,
+            "issuer": "R11",
+            "keyExchange": "",
+            "keyExchangeGroup": "X25519",
+            "protocol": "TLS 1.3",
+            "sanList": [
+              "*.economia.gob.mx",
+              "*.elbuenfin.org",
+              "*.emprendetic.gob.mx",
+              "*.inadem.gob.mx",
+              "*.rug.gob.mx",
+              "*.sistemaemprendedor.gob.mx",
+              "*.snice.gob.mx",
+              "*.tuempresa.gob.mx",
+              "comprasdegobierno.gob.mx",
+              "economia-snci.gob.mx",
+              "economia.gob.mx",
+              "firmadigital.gob.mx",
+              "normas-aduanas.gob.mx",
+              "rucam.gob.mx",
+              "tuempresa.gob.mx",
+              "www.acr2se.economia.gob.mx",
+              "www.comprasdegobierno.gob.mx",
+              "www.correduriapublica.gob.mx",
+              "www.economia-snci.gob.mx",
+              "www.economia-sniim.gob.mx",
+              "www.firmadigital.gob.mx",
+              "www.normas-aduanas.gob.mx",
+              "www.proveedores-energia.economia.gob.mx",
+              "www.rucam.gob.mx"
+            ],
+            "serverSignatureAlgorithm": 2052,
+            "signedCertificateTimestampList": [
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "DigiCert 'Wyvern2025h2' Log",
+                "logId": "ED3C4BD6E806C2A4A20057DBCB24E23801DF512FEDC486C5700F20DDB73E3FE0",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "30450220308CC1124AFA28B9843FB6DCB4268D68A43E331DAEF053AC88176BE9EBFA3A17022100D26C6DC91DD1B5B2417816B29773621656D0DA61A0CEEA5D7637981C508BC662",
+                "status": "Verified",
+                "timestamp": 1755633230578.0
+              },
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "Sectigo 'Sabre2025h2'",
+                "logId": "1A04FF49D0541D40AFF6A0C3BFF1D8C4672F4EECEE234068986B17402EDC897D",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "304402205C5A082C90E7A62202B3ED6CA13B1F4567F1BD62B38CF777CF7CD9EBC65C39D5022007A80C9E9467F8E74472A0CB4D2A0AAE96C3474A8228A0265989F43B898E129F",
+                "status": "Verified",
+                "timestamp": 1755633230614.0
+              }
+            ],
+            "subjectName": "*.economia.gob.mx",
+            "validFrom": 1755629720,
+            "validTo": 1763405719
+          },
+          "securityState": "secure",
+          "status": 200,
+          "statusText": "OK",
+          "timing": {
+            "connectEnd": 79.138,
+            "connectStart": 0.902,
+            "dnsEnd": 0.902,
+            "dnsStart": 0.896,
+            "proxyEnd": -1,
+            "proxyStart": -1,
+            "pushEnd": 0,
+            "pushStart": 0,
+            "receiveHeadersEnd": 2352.454,
+            "receiveHeadersStart": 2352.405,
+            "requestTime": 382974.838222,
+            "sendEnd": 79.297,
+            "sendStart": 79.192,
+            "sslEnd": 79.132,
+            "sslStart": 40.985,
+            "workerFetchStart": -1,
+            "workerReady": -1,
+            "workerRespondWithSettled": -1,
+            "workerStart": -1
+          },
+          "url": "https://rug.economia.gob.mx/Rug/dwr/call/plaincall/BusquedaDwrAction.buscar.dwr"
+        },
+        "timestamp": 382977.191605,
+        "type": "XHR"
+      },
+      "body": {
+        "base64Encoded": false,
+        "body": "throw 'allowScriptTagRemoting is false.';\n//#DWR-INSERT\n//#DWR-REPLY\ndwr.engine.remote.handleCallback(\"1\",\"0\",{codeError:0,message:\" <table> <tr> <td> <div id=\\'tituloBusqueda\\' class=\\\"titulo_exterior_blanco\\\" style=\\\"width: 753px; font-size: 12px; font-family: verdana; font-weight: bold; padding-bottom: 3px; padding-top: 3px; padding-right: 7px;padding-left: 5px;\\\" > Resultado de la B&uacute;squeda</div></td></tr> </table><table id=\\'mytable\\' class=\\'mytable\\' cellpadding=\\'3\\' cellspacing=\\'2\\' border=\\'0\\' width=\\'100%\\' align=\\'center\\'><thead>  <tr><td width=\\'77px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center;\\'> N&uacute;mero de Garant&iacute;a</td><td width=\\'77px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>N&uacute;mero de Operaci&oacute;n</td><td width=\\'90px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Tipo de Operaci&oacute;n</td><td width=\\'133px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Nombre del Otorgante</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'> Folio Electr&oacute;nico</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'> Fecha de Inscripci&oacute;n</td><td width=\\'160px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Tipo de Bienes Muebles</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Operaci&oacute;n</td></tr></thead><tbody><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=22971598&idTramite=42673803\\' > 22971598</a>  </td><td class=\\'cuerpo1TablaResumen\\'>42673803 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL , S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-10-11 17:57:11</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=22971598&idTramite=42673803\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=22386110&idTramite=41760693\\' > 22386110</a>  </td><td class=\\'cuerpo1TablaResumen\\'>41760693 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-09-08 17:14:31</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=22386110&idTramite=41760693\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=21225692&idTramite=39527920\\' > 21225692</a>  </td><td class=\\'cuerpo1TablaResumen\\'>39527920 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-06-05 16:44:13</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=21225692&idTramite=39527920\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=21225688&idTramite=39527910\\' > 21225688</a>  </td><td class=\\'cuerpo1TablaResumen\\'>39527910 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-06-05 16:36:56</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=21225688&idTramite=39527910\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=21225671&idTramite=39527852\\' > 21225671</a>  </td><td class=\\'cuerpo1TablaResumen\\'>39527852 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-06-05 16:08:46</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=21225671&idTramite=39527852\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=21225657&idTramite=39527706\\' > 21225657</a>  </td><td class=\\'cuerpo1TablaResumen\\'>39527706 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-06-05 15:59:49</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=21225657&idTramite=39527706\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=20508218&idTramite=38289281\\' > 20508218</a>  </td><td class=\\'cuerpo1TablaResumen\\'>38289281 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-04-10 19:17:08</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=20508218&idTramite=38289281\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=20452414&idTramite=38166110\\' > 20452414</a>  </td><td class=\\'cuerpo1TablaResumen\\'>38166110 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL SAPI DE CV</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-04-05 00:28:24</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. Maquinaria y equipo. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=20452414&idTramite=38166110\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=19840549&idTramite=37152736\\' > 19840549</a>  </td><td class=\\'cuerpo1TablaResumen\\'>37152736 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-03-02 15:44:39</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=19840549&idTramite=37152736\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=19811415&idTramite=37083951\\' > 19811415</a>  </td><td class=\\'cuerpo1TablaResumen\\'>37083951 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-02-28 03:09:35</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=19811415&idTramite=37083951\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=19811414&idTramite=37083950\\' > 19811414</a>  </td><td class=\\'cuerpo1TablaResumen\\'>37083950 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-02-28 03:03:45</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=19811414&idTramite=37083950\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=19811413&idTramite=37083925\\' > 19811413</a>  </td><td class=\\'cuerpo1TablaResumen\\'>37083925 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A. DE C.V., SOFOM, E.N.R.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2023-02-28 02:58:39</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=19811413&idTramite=37083925\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11796582&idTramite=21745358\\' > 11796582</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21745358 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL SAPI DE CV</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-09-10 21:36:22</td><td class=\\'cuerpo1TablaResumen\\'> Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11796582&idTramite=21745358\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735391&idTramite=21622577\\' > 11735391</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622577 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735391&idTramite=21622577\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735390&idTramite=21622576\\' > 11735390</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622576 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735390&idTramite=21622576\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735389&idTramite=21622575\\' > 11735389</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622575 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735389&idTramite=21622575\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735388&idTramite=21622574\\' > 11735388</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622574 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735388&idTramite=21622574\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735387&idTramite=21622573\\' > 11735387</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622573 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735387&idTramite=21622573\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=11735386&idTramite=21622572\\' > 11735386</a>  </td><td class=\\'cuerpo1TablaResumen\\'>21622572 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2021-08-30 14:48:54</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=11735386&idTramite=21622572\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=9611553&idTramite=17525386\\' > 9611553</a>  </td><td class=\\'cuerpo1TablaResumen\\'>17525386 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCI\\u00D3N</td><td class=\\'cuerpo1TablaResumen\\' > MAS LEASING, S.A. DE C.V.<br>JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 361533<br>26670</td><td class=\\'cuerpo1TablaResumen\\'> 2020-10-19 15:53:43</td><td class=\\'cuerpo1TablaResumen\\'> Derechos, incluyendo derechos de cobro. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=9611553&idTramite=17525386\\' > Certificaci&oacute;n</a></td></tr></tbody></table><table class=\\\"table\\\"> <tr><td> <span class=\\\"well\\\">Mostrando 1 a 20 de 142 registros</span></td><td> <div class=\\\"pagination\\\"> <ul><li class=\\\"active\\\"><a href=\\\"#\\\">1</a></li><li><a onclick=\\\"pagBusquedaDwr(142,2,20,\\'\\')\\\">2</a></li><li><a onclick=\\\"pagBusquedaDwr(142,3,20,\\'\\')\\\">3</a></li><li><a onclick=\\\"pagBusquedaDwr(142,2,20,\\'\\')\\\"> Siguiente <span class=\\\"icon-fast-forward\\\"> </span>  </a></li> </ul> </div> </td> </tr> </table>\"});\n"
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 9900,
+        "encodedDataLength": 0,
+        "requestId": "37648.346",
+        "timestamp": 382977.191653
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 2576,
+        "encodedDataLength": 12498,
+        "requestId": "37648.346",
+        "timestamp": 382977.227485
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 4245,
+        "encodedDataLength": 4270,
+        "requestId": "37648.346",
+        "timestamp": 382977.227688
+      }
+    },
+    {
+      "method": "Network.loadingFinished",
+      "params": {
+        "encodedDataLength": 17260,
+        "requestId": "37648.346",
+        "timestamp": 382977.227494
+      }
+    },
+    {
+      "method": "Network.requestWillBeSent",
+      "params": {
+        "documentURL": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+        "frameId": "BFC64D0836943A635B0AE5A593FDB6BA",
+        "hasUserGesture": true,
+        "initiator": {
+          "stack": {
+            "callFrames": [
+              {
+                "columnNumber": 20,
+                "functionName": "send",
+                "lineNumber": 1254,
+                "scriptId": "416",
+                "url": "https://rug.economia.gob.mx/Rug/dwr/engine.js"
+              },
+              {
+                "columnNumber": 29,
+                "functionName": "send",
+                "lineNumber": 1130,
+                "scriptId": "416",
+                "url": "https://rug.economia.gob.mx/Rug/dwr/engine.js"
+              },
+              {
+                "columnNumber": 34,
+                "functionName": "dwr.engine.endBatch",
+                "lineNumber": 214,
+                "scriptId": "416",
+                "url": "https://rug.economia.gob.mx/Rug/dwr/engine.js"
+              },
+              {
+                "columnNumber": 24,
+                "functionName": "dwr.engine._execute",
+                "lineNumber": 494,
+                "scriptId": "416",
+                "url": "https://rug.economia.gob.mx/Rug/dwr/engine.js"
+              },
+              {
+                "columnNumber": 20,
+                "functionName": "BusquedaDwrAction.buscar",
+                "lineNumber": 25,
+                "scriptId": "415",
+                "url": "https://rug.economia.gob.mx/Rug/dwr/interface/BusquedaDwrAction.js"
+              },
+              {
+                "columnNumber": 21,
+                "functionName": "busquedaDwr",
+                "lineNumber": 13,
+                "scriptId": "419",
+                "url": "https://rug.economia.gob.mx/Rug/resources/js/dwr/busquedaDWR.js"
+              },
+              {
+                "columnNumber": 5,
+                "functionName": "busquedaJSP",
+                "lineNumber": 298,
+                "scriptId": "423",
+                "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do"
+              },
+              {
+                "columnNumber": 119,
+                "functionName": "onclick",
+                "lineNumber": 713,
+                "scriptId": "1211",
+                "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do"
+              }
+            ]
+          },
+          "type": "script"
+        },
+        "loaderId": "029987298469999E32A6604F51F67DFB",
+        "redirectHasExtraInfo": false,
+        "request": {
+          "hasPostData": true,
+          "headers": {
+            "Content-Type": "text/plain",
+            "Referer": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+            "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\""
+          },
+          "initialPriority": "High",
+          "isSameSite": true,
+          "method": "POST",
+          "mixedContentType": "none",
+          "postData": "callCount=1\nwindowName=\nc0-scriptName=BusquedaDwrAction\nc0-methodName=buscar\nc0-id=0\nc0-param0=string:\nc0-param1=string:\nc0-param2=string:\nc0-param3=string:\nc0-param4=string:\nc0-param5=string:26670\nc0-param6=string:\nc0-param7=string:\nc0-param8=string:\nc0-param9=string:%2FRug\nbatchId=2\npage=%2FRug%2Fhome%2Fbusqueda.do\nhttpSessionId=\nscriptSessionId=F2F313B6B01538E6E1E14E3F26843CA4\n",
+          "postDataEntries": [
+            {
+              "bytes": "Y2FsbENvdW50PTEKd2luZG93TmFtZT0KYzAtc2NyaXB0TmFtZT1CdXNxdWVkYUR3ckFjdGlvbgpjMC1tZXRob2ROYW1lPWJ1c2NhcgpjMC1pZD0wCmMwLXBhcmFtMD1zdHJpbmc6CmMwLXBhcmFtMT1zdHJpbmc6CmMwLXBhcmFtMj1zdHJpbmc6CmMwLXBhcmFtMz1zdHJpbmc6CmMwLXBhcmFtND1zdHJpbmc6CmMwLXBhcmFtNT1zdHJpbmc6MjY2NzAKYzAtcGFyYW02PXN0cmluZzoKYzAtcGFyYW03PXN0cmluZzoKYzAtcGFyYW04PXN0cmluZzoKYzAtcGFyYW05PXN0cmluZzolMkZSdWcKYmF0Y2hJZD0yCnBhZ2U9JTJGUnVnJTJGaG9tZSUyRmJ1c3F1ZWRhLmRvCmh0dHBTZXNzaW9uSWQ9CnNjcmlwdFNlc3Npb25JZD1GMkYzMTNCNkIwMTUzOEU2RTFFMTRFM0YyNjg0M0NBNAo="
+            }
+          ],
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "url": "https://rug.economia.gob.mx/Rug/dwr/call/plaincall/BusquedaDwrAction.buscar.dwr"
+        },
+        "requestId": "37648.347",
+        "timestamp": 383028.211171,
+        "type": "XHR",
+        "wallTime": 1760497872.553082
+      }
+    }
+  ]
+}

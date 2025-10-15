@@ -1,0 +1,73 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-14T20:43:47.790717",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:08.052820",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_username",
+      "details": {
+        "selector": "f.87C466AD632E5732AE62D6E1CDC5743F.d.D7A4FAAF2AC77C0FB4E74803F642A092.e.59",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:08.086214",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_password",
+      "details": {
+        "selector": "f.87C466AD632E5732AE62D6E1CDC5743F.d.D7A4FAAF2AC77C0FB4E74803F642A092.e.64",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:08.119134",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "click_submit",
+      "details": {
+        "selector": "button[type='submit']"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:09.265757",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:58.301000",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:44:58.323947",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicio.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "direct",
+        "url": "https://rug.economia.gob.mx/Rug/consultaPublica.do?"
+      }
+    },
+    {
+      "ts": "2025-10-14T20:46:52.578148",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='submit']",
+        "alert": false
+      }
+    }
+  ]
+}
