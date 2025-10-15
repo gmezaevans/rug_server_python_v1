@@ -2,7 +2,7 @@ import argparse
 import sys
 
 from rug_scraper.config import load_config
-from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row
+from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row, insert_detail_structured
 from rug_scraper.rug_bot import RUGBot
 
 
@@ -70,12 +70,21 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
 
         # Scrapeo de detalle por cada resultado que tenga URL
         details_count = 0
+        structured_details_count = 0
         for sr in db_results:
             if not sr.detalle_url:
                 continue
             try:
                 detail_dict = bot.scrape_detail_page(sr.detalle_url)
                 insert_detail(session, sr.id, detail_dict)
+                # Extraer e insertar detalle estructurado
+                try:
+                    struct_dict = bot.scrape_detail_structured(sr.detalle_url)
+                    insert_detail_structured(session, sr.id, struct_dict)
+                    structured_details_count += 1
+                except Exception as e2:
+                    # Si falla el estructurado, conservamos el raw
+                    print(f"[WARN] Estructurado falló para id={sr.id}: {e2}")
                 session.commit()
                 details_count += 1
             except Exception as e:
@@ -83,6 +92,7 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
                 print(f"[WARN] Falló detalle para id={sr.id} url={sr.detalle_url}: {e}")
 
         print(f"Detalles insertados en rug_details: {details_count}")
+        print(f"Detalles estructurados insertados en rug_detail_structured: {structured_details_count}")
 
     finally:
         bot.close()

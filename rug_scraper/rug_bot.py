@@ -522,7 +522,7 @@ class RUGBot:
         self._ensure_folio_mode()
 
         # Esperar visibilidad del input folioMercantil
-        self._wait_for_folio_input(timeout=10)
+        self._wait_for_folio_input(timeout=2)
 
         # Campo específico por id/name/xpath: folioMercantil
         el, how = self._find_folio_input()
@@ -748,7 +748,7 @@ class RUGBot:
             a = tr.find("a")
             detail_url = None
             if a and a.get("href"):
-                detail_url = urllib.parse.urljoin(self.base_url, a.get("href"))
+                detail_url = self._resolve_app_url(a.get("href"))
             data["__detail_url__"] = detail_url
             # Enlace de Operación (ej. Certificación)
             op_url = None
@@ -757,7 +757,7 @@ class RUGBot:
                 for a2 in tr.find_all("a"):
                     href = a2.get("href") or ""
                     if "certificaTramite.do" in href:
-                        op_url = urllib.parse.urljoin(self.base_url, href)
+                        op_url = self._resolve_app_url(href)
                         op_text = a2.get_text(strip=True)
                         break
             except Exception:
@@ -772,8 +772,44 @@ class RUGBot:
             self.capture_network('table_parsed')
         return rows
 
+    def _resolve_app_url(self, href: str | None) -> str | None:
+        """Resuelve URLs relativas del RUG asegurando el prefijo '/Rug/home/'.
+        Ejemplos:
+        - 'detalle.do?...' -> 'https://host/Rug/home/detalle.do?...'
+        - '/Rug/home/certificaTramite.do?...' -> 'https://host/Rug/home/certificaTramite.do?...'
+        - 'https://rug.economia.gob.mx/Rug/home/...' -> se devuelve igual.
+        """
+        if not href:
+            return None
+        href = href.strip()
+        try:
+            if href.startswith("http://") or href.startswith("https://"):
+                return href
+            if href.startswith("/"):
+                return urllib.parse.urljoin(self.base_url, href)
+            # Ruta relativa sin prefijo; anteponer contexto de la aplicación
+            return urllib.parse.urljoin(self.base_url, "/Rug/home/" + href)
+        except Exception:
+            return urllib.parse.urljoin(self.base_url, href or "")
+
     def scrape_detail_page(self, url: str) -> Dict:
         self.go(url)
+        # Esperar a que cargue el detalle (puede redirigir a inicia.do y luego inyectar contenido)
+        try:
+            WebDriverWait(self.driver, 15).until(
+                lambda d: (
+                    d.find_elements(By.CSS_SELECTOR, "td.encabezadoTablaResumen")
+                    or d.find_elements(By.CSS_SELECTOR, "#tiposbienes")
+                    or d.find_elements(By.CSS_SELECTOR, "div.tituloHeader1")
+                )
+            )
+        except Exception:
+            pass
+        if self.record:
+            try:
+                self.capture_network('after_detail_load')
+            except Exception:
+                pass
         html = self.driver.page_source
         soup = BeautifulSoup(html, "lxml")
         result: Dict[str, str] = {}
@@ -810,6 +846,237 @@ class RUGBot:
 
         result["__detail_url__"] = url
         return result
+
+    def scrape_detail_structured(self, url: str) -> Dict:
+        """Extrae campos estructurados específicos del detalle de la garantía mobiliaria.
+        Devuelve un dict con claves esperadas para inserción en DB (rug_detail_structured).
+        """
+        import re
+        self.go(url)
+        # Esperar a que cargue el detalle (DWR inyecta tablas y textareas)
+        try:
+            WebDriverWait(self.driver, 15).until(
+                lambda d: (
+                    d.find_elements(By.CSS_SELECTOR, "td.encabezadoTablaResumen")
+                    or d.find_elements(By.CSS_SELECTOR, "#tiposbienes")
+                    or d.find_elements(By.CSS_SELECTOR, "div.tituloHeader1")
+                )
+            )
+        except Exception:
+            pass
+        if self.record:
+            try:
+                self.capture_network('after_detail_load_struct')
+            except Exception:
+                pass
+        html = self.driver.page_source
+        soup = BeautifulSoup(html, "lxml")
+
+        def strip_accents(s: str) -> str:
+            try:
+                import unicodedata
+                return ''.join(c for c in unicodedata.normalize('NFD', s or '') if unicodedata.category(c) != 'Mn')
+            except Exception:
+                return s or ''
+
+        def norm(s: str) -> str:
+            return strip_accents((s or '').strip().lower())
+
+        data: Dict[str, str | List[Dict] | List[str]] = {}
+
+        # Garantía Mobiliaria No.
+        try:
+            for div in soup.find_all("div", class_="tituloHeader1"):
+                txt = div.get_text(" ", strip=True)
+                m = re.search(r"Garant[ií]a Mobiliaria No\.?\s*(\d+)", txt, flags=re.IGNORECASE)
+                if m:
+                    data["numero_garantia"] = m.group(1)
+                    break
+        except Exception:
+            pass
+
+        # Fecha de Inscripción / Fecha del último Asiento
+        try:
+            header_cells = soup.find_all("td", class_="encabezadoTablaResumen")
+            for td in header_cells:
+                htxt = norm(td.get_text())
+                if "fecha de inscrip" in htxt:
+                    table = td.find_parent("table")
+                    vals = table.find_all("td", class_="cuerpo1TablaResumen")
+                    if len(vals) >= 2:
+                        data["fecha_inscripcion"] = vals[0].get_text(strip=True)
+                        data["fecha_ultimo_asiento"] = vals[1].get_text(strip=True)
+                    break
+        except Exception:
+            pass
+
+        # Tipo de Asiento / Fecha
+        try:
+            header_cells = soup.find_all("td", class_="encabezadoTablaResumen")
+            for td in header_cells:
+                htxt = norm(td.get_text())
+                if "tipo de asiento" in htxt:
+                    table = td.find_parent("table")
+                    vals = table.find_all("td", class_="cuerpo1TablaResumen")
+                    if len(vals) >= 2:
+                        data["tipo_asiento"] = vals[0].get_text(strip=True)
+                        data["fecha_asiento"] = vals[1].get_text(strip=True)
+                    break
+        except Exception:
+            pass
+
+        # Nombre del Acreedor
+        try:
+            for td in soup.find_all("td", class_="encabezadoTablaResumen"):
+                if "nombre del acreedor" in norm(td.get_text()):
+                    table = td.find_parent("table")
+                    val_td = table.find("td", class_="cuerpo1TablaResumen")
+                    if val_td:
+                        data["nombre_acreedor"] = val_td.get_text(strip=True)
+                    break
+        except Exception:
+            pass
+
+        # Vigencia
+        try:
+            for span in soup.find_all("span", class_="textoGeneralRojo"):
+                if "vigencia" in norm(span.get_text()):
+                    parent = span.find_parent("div") or span
+                    full = parent.get_text(" ", strip=True)
+                    # Obtener texto después de 'Vigencia:'
+                    vig = re.sub(r"^\s*Vigencia:\s*", "", full, flags=re.IGNORECASE)
+                    data["vigencia"] = vig
+                    break
+        except Exception:
+            pass
+
+        # Otorgante de la Garantía Mobiliaria (primera fila)
+        try:
+            # Ubicar encabezado de sección y la tabla inmediata siguiente
+            heading = None
+            for div in soup.find_all("div", class_="tituloHeader1"):
+                if "otorgante de la garantia mobiliaria" in norm(div.get_text()):
+                    heading = div; break
+            table = heading.find_next("table") if heading else None
+            if table:
+                tbody = table.find("tbody") or table
+                first = tbody.find("tr")
+                cells = first.find_all("td") if first else []
+                if len(cells) >= 4:
+                    data["otorgante_nombre"] = cells[0].get_text(strip=True)
+                    data["otorgante_tipo_persona"] = cells[1].get_text(strip=True)
+                    data["otorgante_folio_electronico"] = cells[2].get_text(strip=True)
+                    data["otorgante_tiene_rfc"] = cells[3].get_text(strip=True)
+        except Exception:
+            pass
+
+        # Deudor(es) (todas las filas)
+        deudores: List[Dict[str, str]] = []
+        try:
+            heading = None
+            for div in soup.find_all("div", class_="tituloHeader1"):
+                if "deudor" in norm(div.get_text()):
+                    heading = div; break
+            table = heading.find_next("table") if heading else None
+            if table:
+                tbody = table.find("tbody") or table
+                for tr in tbody.find_all("tr"):
+                    tds = tr.find_all("td")
+                    if len(tds) >= 2:
+                        deudores.append({
+                            "nombre": tds[0].get_text(strip=True),
+                            "tipo_persona": tds[1].get_text(strip=True),
+                        })
+            if deudores:
+                data["deudores"] = deudores
+        except Exception:
+            pass
+
+        # Acto o Contrato que crea la Garantía Mobiliaria (labels con textoGeneralRojo)
+        try:
+            found_obliga_section = False
+            for div in soup.find_all("div", class_="textoGeneralRojo"):
+                label = norm(div.get_text(" ", strip=True))
+                nxt = div.find_next_sibling()
+                # Saltar <p>&nbsp;</p> u otros vacíos
+                while nxt and not getattr(nxt, 'get_text', None):
+                    nxt = nxt.find_next_sibling()
+                val_text = (nxt.get_text(" ", strip=True) if nxt else None)
+
+                if "acto o contrato que crea la obligacion garantizada" in label:
+                    found_obliga_section = True
+                    data["obligacion_texto"] = val_text
+                elif "tipo de garantia mobiliaria" in label:
+                    data["tipo_garantia_mobiliaria"] = val_text
+                elif "fecha de celebracion del acto o contrato" in label:
+                    if not found_obliga_section and not data.get("acto_fecha_celebracion"):
+                        data["acto_fecha_celebracion"] = val_text
+                    else:
+                        data["obligacion_fecha_celebracion"] = val_text
+                elif "fecha de terminacion del acto o contrato" in label:
+                    data["obligacion_fecha_terminacion"] = val_text
+                elif "monto maximo garantizado" in label:
+                    data["monto_maximo_garantizado"] = val_text
+                elif "terminos y condiciones de la obligacion garantizada" in label:
+                    data["terminos_obligacion"] = val_text
+        except Exception:
+            pass
+
+        # Bienes Muebles objeto de la Garantía Mobiliaria (tabla de items)
+        try:
+            bienes_items: List[str] = []
+            for div in soup.find_all("div", class_="textoGeneralRojo"):
+                if "bienes muebles objeto de la garantia mobiliaria" in norm(div.get_text()):
+                    table = div.find_next("table")
+                    if table:
+                        for sp in table.find_all("span", class_="contenidoNota"):
+                            bienes_items.append(sp.get_text(strip=True))
+                    break
+            if bienes_items:
+                data["bienes_objeto"] = ", ".join(bienes_items)
+        except Exception:
+            pass
+
+        # Descripción de Bienes (textarea)
+        try:
+            area = soup.select_one("#tiposbienes") or soup.select_one("textarea#tiposbienes") or soup.select_one("textarea[name='tiposbienes']")
+            if area:
+                data["descripcion_bienes"] = (area.get_text() or "").strip()
+        except Exception:
+            pass
+
+        # Histórico de Trámites (tabla con 4 columnas)
+        try:
+            hist_head = None
+            # Buscar heading por texto
+            for tag in soup.find_all(["div", "b", "p", "span", "h1", "h2", "h3"]):
+                t = norm(tag.get_text())
+                if "historico" in t and "tramite" in t:
+                    hist_head = tag
+                    break
+            histo_rows: List[Dict[str, str]] = []
+            if hist_head:
+                table = hist_head.find_next("table")
+                if table:
+                    tbody = table.find("tbody") or table
+                    for tr in tbody.find_all("tr"):
+                        tds = tr.find_all(["td", "th"])
+                        cells = [td.get_text(strip=True) for td in tds]
+                        # Esperamos 4 columnas: número de garantía, número de operación, tipo, fecha
+                        if len(cells) == 4 and cells[0] and cells[1]:
+                            histo_rows.append({
+                                "numero_garantia": cells[0],
+                                "numero_operacion": cells[1],
+                                "tipo_operacion": cells[2],
+                                "fecha_creacion": cells[3],
+                            })
+            if histo_rows:
+                data["historico"] = histo_rows
+        except Exception:
+            pass
+
+        data["__detail_url__"] = url
+        return data
     def _ensure_folio_mode(self) -> bool:
         """Intentar seleccionar el modo 'Folio electrónico' si el formulario lo tiene como opción."""
         for xpath in [

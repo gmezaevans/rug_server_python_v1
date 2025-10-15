@@ -1,0 +1,114 @@
+{
+  "timeline": [
+    {
+      "ts": "2025-10-15T12:33:53.377196",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/login.do?"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:34:13.640636",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_username",
+      "details": {
+        "selector": "f.311785B8D47D658C662319C0803EABF1.d.DE183B16D3E49B01DAF724CFCB70C631.e.59",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:34:13.671548",
+      "url": "https://rug.economia.gob.mx/Rug/home/login.do?",
+      "action": "fill_password",
+      "details": {
+        "selector": "f.311785B8D47D658C662319C0803EABF1.d.DE183B16D3E49B01DAF724CFCB70C631.e.64",
+        "value": "<redacted>"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:34:14.813016",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_submit",
+      "details": {
+        "selector": "button[type='submit']"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:34:14.944488",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "login_status",
+      "details": {
+        "status": "auto_ok"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:35:04.427885",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/busqueda.do"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:35:04.432761",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "navigate_to_search",
+      "details": {
+        "strategy": "force_home_busqueda",
+        "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:35:04.466613",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "fill_desc_bienes",
+      "details": {
+        "selector": "descBienes",
+        "value": "AP10801"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:35:57.286617",
+      "url": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+      "action": "click_search",
+      "details": {
+        "strategy": "xpath",
+        "expr": "//input[@type='button' and contains(@value,'Buscar')]",
+        "alert": false
+      }
+    },
+    {
+      "ts": "2025-10-15T12:35:58.964180",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicia.do?bvalida=0",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=28613309&idTramite=53849696"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:36:00.186822",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicia.do?bvalida=0",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=28613309&idTramite=53849696"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:36:01.553452",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicia.do?bvalida=0",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=28606113&idTramite=53847798"
+      }
+    },
+    {
+      "ts": "2025-10-15T12:36:03.093023",
+      "url": "https://rug.economia.gob.mx/Rug/home/inicia.do?bvalida=0",
+      "action": "navigate",
+      "details": {
+        "to": "https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=28606113&idTramite=53847798"
+      }
+    }
+  ]
+}

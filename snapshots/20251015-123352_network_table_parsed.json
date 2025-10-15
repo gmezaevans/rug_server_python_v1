@@ -1,0 +1,394 @@
+{
+  "events": [
+    {
+      "method": "Network.requestWillBeSentExtraInfo",
+      "params": {
+        "associatedCookies": [
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "ROUTEID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 9,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": ".1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": "rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": true,
+              "name": "JSESSIONID",
+              "path": "/Rug",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": true,
+              "session": true,
+              "size": 44,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "9256aab8078d7fc655e1d2c180f6.nodo2"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1795113233.299459,
+              "httpOnly": false,
+              "name": "_ga",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 30,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.1092862178.1760553233"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".economia.gob.mx",
+              "expires": 1760639633,
+              "httpOnly": false,
+              "name": "_gid",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 30,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "GA1.3.474516348.1760553233"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1795113233.323748,
+              "httpOnly": false,
+              "name": "__utma",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 61,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1092862178.1760553233.1760553233.1760553233.1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": -1,
+              "httpOnly": false,
+              "name": "__utmc",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": true,
+              "size": 15,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1776321233,
+              "httpOnly": false,
+              "name": "__utmz",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 76,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1760553233.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760553833,
+              "httpOnly": false,
+              "name": "__utmt",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 7,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "1"
+            },
+            "exemptionReason": "None"
+          },
+          {
+            "blockedReasons": [],
+            "cookie": {
+              "domain": ".rug.economia.gob.mx",
+              "expires": 1760555033,
+              "httpOnly": false,
+              "name": "__utmb",
+              "path": "/",
+              "priority": "Medium",
+              "sameParty": false,
+              "secure": false,
+              "session": false,
+              "size": 31,
+              "sourcePort": 443,
+              "sourceScheme": "Secure",
+              "value": "158531641.1.10.1760553233"
+            },
+            "exemptionReason": "None"
+          }
+        ],
+        "clientSecurityState": {
+          "initiatorIPAddressSpace": "Public",
+          "initiatorIsSecureContext": true,
+          "privateNetworkRequestPolicy": "Allow"
+        },
+        "connectTiming": {
+          "requestTime": 39842.316755
+        },
+        "headers": {
+          "Accept": "*/*",
+          "Accept-Encoding": "gzip, deflate, br, zstd",
+          "Accept-Language": "es-419,es;q=0.9",
+          "Connection": "keep-alive",
+          "Content-Length": "385",
+          "Content-Type": "text/plain",
+          "Cookie": "ROUTEID=.1; JSESSIONID=9256aab8078d7fc655e1d2c180f6.nodo2; _ga=GA1.3.1092862178.1760553233; _gid=GA1.3.474516348.1760553233; __utma=158531641.1092862178.1760553233.1760553233.1760553233.1; __utmc=158531641; __utmz=158531641.1760553233.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); __utmt=1; __utmb=158531641.1.10.1760553233",
+          "Host": "rug.economia.gob.mx",
+          "Origin": "https://rug.economia.gob.mx",
+          "Referer": "https://rug.economia.gob.mx/Rug/home/busqueda.do",
+          "Sec-Fetch-Dest": "empty",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\""
+        },
+        "requestId": "28540.333",
+        "siteHasCookieInOtherPartition": false
+      }
+    },
+    {
+      "method": "Network.responseReceivedExtraInfo",
+      "params": {
+        "blockedCookies": [],
+        "cookiePartitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://economia.gob.mx"
+        },
+        "cookiePartitionKeyOpaque": false,
+        "exemptedCookies": [],
+        "headers": {
+          "Connection": "Keep-Alive",
+          "Content-Language": "es-MX",
+          "Content-Type": "text/javascript;charset=utf-8",
+          "Date": "Wed, 15 Oct 2025 18:34:30 GMT",
+          "Keep-Alive": "timeout=5, max=100",
+          "Server": "GlassFish Server Open Source Edition  4.1.2",
+          "Set-Cookie": "JSESSIONID=9256aab8078d7fc655e1d2c180f6.nodo2; Path=/Rug; HttpOnly;HttpOnly;Secure",
+          "Transfer-Encoding": "chunked",
+          "Vary": "Accept-Encoding",
+          "X-Powered-By": "Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)"
+        },
+        "headersText": "HTTP/1.1 200 OK\r\nDate: Wed, 15 Oct 2025 18:34:30 GMT\r\nServer: GlassFish Server Open Source Edition  4.1.2\r\nX-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)\r\nContent-Language: es-MX\r\nContent-Type: text/javascript;charset=utf-8\r\nVary: Accept-Encoding\r\nSet-Cookie: JSESSIONID=9256aab8078d7fc655e1d2c180f6.nodo2; Path=/Rug; HttpOnly;HttpOnly;Secure\r\nKeep-Alive: timeout=5, max=100\r\nConnection: Keep-Alive\r\nTransfer-Encoding: chunked\r\n\r\n",
+        "requestId": "28540.333",
+        "resourceIPAddressSpace": "Public",
+        "statusCode": 200
+      }
+    },
+    {
+      "method": "Network.responseReceived",
+      "params": {
+        "frameId": "311785B8D47D658C662319C0803EABF1",
+        "hasExtraInfo": true,
+        "loaderId": "8D8BD3009C0E6D8905114361107B1BB2",
+        "requestId": "28540.333",
+        "response": {
+          "alternateProtocolUsage": "unspecifiedReason",
+          "charset": "utf-8",
+          "connectionId": 1337,
+          "connectionReused": false,
+          "encodedDataLength": 492,
+          "fromDiskCache": false,
+          "fromPrefetchCache": false,
+          "fromServiceWorker": false,
+          "headers": {
+            "Connection": "Keep-Alive",
+            "Content-Language": "es-MX",
+            "Content-Type": "text/javascript;charset=utf-8",
+            "Date": "Wed, 15 Oct 2025 18:34:30 GMT",
+            "Keep-Alive": "timeout=5, max=100",
+            "Server": "GlassFish Server Open Source Edition  4.1.2",
+            "Transfer-Encoding": "chunked",
+            "Vary": "Accept-Encoding",
+            "X-Powered-By": "Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.2  Java/Oracle Corporation/1.8)"
+          },
+          "isIpProtectionUsed": false,
+          "mimeType": "text/javascript",
+          "protocol": "http/1.1",
+          "remoteIPAddress": "187.217.44.231",
+          "remotePort": 443,
+          "responseTime": 1760553357381.269,
+          "securityDetails": {
+            "certificateId": 0,
+            "certificateTransparencyCompliance": "compliant",
+            "cipher": "AES_128_GCM",
+            "encryptedClientHello": false,
+            "issuer": "R11",
+            "keyExchange": "",
+            "keyExchangeGroup": "X25519",
+            "protocol": "TLS 1.3",
+            "sanList": [
+              "*.economia.gob.mx",
+              "*.elbuenfin.org",
+              "*.emprendetic.gob.mx",
+              "*.inadem.gob.mx",
+              "*.rug.gob.mx",
+              "*.sistemaemprendedor.gob.mx",
+              "*.snice.gob.mx",
+              "*.tuempresa.gob.mx",
+              "comprasdegobierno.gob.mx",
+              "economia-snci.gob.mx",
+              "economia.gob.mx",
+              "firmadigital.gob.mx",
+              "normas-aduanas.gob.mx",
+              "rucam.gob.mx",
+              "tuempresa.gob.mx",
+              "www.acr2se.economia.gob.mx",
+              "www.comprasdegobierno.gob.mx",
+              "www.correduriapublica.gob.mx",
+              "www.economia-snci.gob.mx",
+              "www.economia-sniim.gob.mx",
+              "www.firmadigital.gob.mx",
+              "www.normas-aduanas.gob.mx",
+              "www.proveedores-energia.economia.gob.mx",
+              "www.rucam.gob.mx"
+            ],
+            "serverSignatureAlgorithm": 2052,
+            "signedCertificateTimestampList": [
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "DigiCert 'Wyvern2025h2' Log",
+                "logId": "ED3C4BD6E806C2A4A20057DBCB24E23801DF512FEDC486C5700F20DDB73E3FE0",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "30450220308CC1124AFA28B9843FB6DCB4268D68A43E331DAEF053AC88176BE9EBFA3A17022100D26C6DC91DD1B5B2417816B29773621656D0DA61A0CEEA5D7637981C508BC662",
+                "status": "Verified",
+                "timestamp": 1755633230578.0
+              },
+              {
+                "hashAlgorithm": "SHA-256",
+                "logDescription": "Sectigo 'Sabre2025h2'",
+                "logId": "1A04FF49D0541D40AFF6A0C3BFF1D8C4672F4EECEE234068986B17402EDC897D",
+                "origin": "Embedded in certificate",
+                "signatureAlgorithm": "ECDSA",
+                "signatureData": "304402205C5A082C90E7A62202B3ED6CA13B1F4567F1BD62B38CF777CF7CD9EBC65C39D5022007A80C9E9467F8E74472A0CB4D2A0AAE96C3474A8228A0265989F43B898E129F",
+                "status": "Verified",
+                "timestamp": 1755633230614.0
+              }
+            ],
+            "subjectName": "*.economia.gob.mx",
+            "validFrom": 1755629720,
+            "validTo": 1763405719
+          },
+          "securityState": "secure",
+          "status": 200,
+          "statusText": "OK",
+          "timing": {
+            "connectEnd": 96.019,
+            "connectStart": 0.449,
+            "dnsEnd": 0.449,
+            "dnsStart": 0.445,
+            "proxyEnd": -1,
+            "proxyStart": -1,
+            "pushEnd": 0,
+            "pushStart": 0,
+            "receiveHeadersEnd": 163.914,
+            "receiveHeadersStart": 163.877,
+            "requestTime": 39842.316755,
+            "sendEnd": 96.218,
+            "sendStart": 96.089,
+            "sslEnd": 96.013,
+            "sslStart": 47.271,
+            "workerFetchStart": -1,
+            "workerReady": -1,
+            "workerRespondWithSettled": -1,
+            "workerStart": -1
+          },
+          "url": "https://rug.economia.gob.mx/Rug/dwr/call/plaincall/BusquedaDwrAction.buscar.dwr"
+        },
+        "timestamp": 39842.481475,
+        "type": "XHR"
+      },
+      "body": {
+        "base64Encoded": false,
+        "body": "throw 'allowScriptTagRemoting is false.';\n//#DWR-INSERT\n//#DWR-REPLY\ndwr.engine.remote.handleCallback(\"1\",\"0\",{codeError:0,message:\" <table> <tr> <td> <div id=\\'tituloBusqueda\\' class=\\\"titulo_exterior_blanco\\\" style=\\\"width: 753px; font-size: 12px; font-family: verdana; font-weight: bold; padding-bottom: 3px; padding-top: 3px; padding-right: 7px;padding-left: 5px;\\\" > Resultado de la B&uacute;squeda</div></td></tr> </table><table id=\\'mytable\\' class=\\'mytable\\' cellpadding=\\'3\\' cellspacing=\\'2\\' border=\\'0\\' width=\\'100%\\' align=\\'center\\'><thead>  <tr><td width=\\'77px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center;\\'> N&uacute;mero de Garant&iacute;a</td><td width=\\'77px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>N&uacute;mero de Operaci&oacute;n</td><td width=\\'90px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Tipo de Operaci&oacute;n</td><td width=\\'133px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Nombre del Otorgante</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'> Folio Electr&oacute;nico</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'> Fecha de Inscripci&oacute;n</td><td width=\\'160px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Tipo de Bienes Muebles</td><td width=\\'70px;\\' class=\\'encabezadoTablaResumen\\' style=\\'text-align: center\\'>Operaci&oacute;n</td></tr></thead><tbody><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=28613309&idTramite=53849696\\' > 28613309</a>  </td><td class=\\'cuerpo1TablaResumen\\'>53849696 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCION</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2025-08-24 19:15:38</td><td class=\\'cuerpo1TablaResumen\\'> Veh\\u00EDculos de motor. Maquinaria y equipo. Otros. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=28613309&idTramite=53849696\\' > Certificaci&oacute;n</a></td></tr><tr><td class=\\'cuerpo1TablaResumenSubrayado\\'><a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'detalle.do?idGarantia=28606113&idTramite=53847798\\' > 28606113</a>  </td><td class=\\'cuerpo1TablaResumen\\'>53847798 </td><td class=\\'cuerpo1TablaResumen\\'> INSCRIPCION</td><td class=\\'cuerpo1TablaResumen\\' > JOLLY HAUL, S.A.P.I. DE C.V.</td><td class=\\'cuerpo1TablaResumen\\'> 26670</td><td class=\\'cuerpo1TablaResumen\\'> 2025-08-21 16:56:30</td><td class=\\'cuerpo1TablaResumen\\'> Otros. Derechos, incluyendo derechos de cobro. </td><td class=\\'cuerpo1TablaResumenSubrayado\\'> <a style=\\\"color: #515151; text-decoration: underline;\\\" href=\\'/Rug/home/certificaTramite.do?idGarantia=28606113&idTramite=53847798\\' > Certificaci&oacute;n</a></td></tr></tbody></table><table class=\\\"table\\\"> <tr><td> <span class=\\\"well\\\">Mostrando 1 a 2 de 2 registros</span></td><td> <div class=\\\"pagination\\\"> <ul><li class=\\\"active\\\"><a href=\\\"#\\\">1</a></li> </ul> </div> </td> </tr> </table>\"});\n"
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 3236,
+        "encodedDataLength": 0,
+        "requestId": "28540.333",
+        "timestamp": 39842.481501
+      }
+    },
+    {
+      "method": "Network.dataReceived",
+      "params": {
+        "dataLength": 0,
+        "encodedDataLength": 3248,
+        "requestId": "28540.333",
+        "timestamp": 39842.482375
+      }
+    },
+    {
+      "method": "Network.loadingFinished",
+      "params": {
+        "encodedDataLength": 3740,
+        "requestId": "28540.333",
+        "timestamp": 39842.481025
+      }
+    }
+  ]
+}

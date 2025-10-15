@@ -53,6 +53,39 @@ class ResultDetail(Base):
         return f"<ResultDetail id={self.id} result_id={self.result_id}>"
 
 
+class DetailStructured(Base):
+    __tablename__ = "rug_detail_structured"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    result_id = Column(Integer, ForeignKey("rug_results.id", ondelete="CASCADE"), nullable=False)
+    numero_garantia = Column(String(64), nullable=True)
+    fecha_inscripcion = Column(String(128), nullable=True)
+    fecha_ultimo_asiento = Column(String(128), nullable=True)
+    tipo_asiento = Column(String(128), nullable=True)
+    fecha_asiento = Column(String(128), nullable=True)
+    nombre_acreedor = Column(String(512), nullable=True)
+    vigencia = Column(String(64), nullable=True)
+    otorgante_nombre = Column(String(512), nullable=True)
+    otorgante_tipo_persona = Column(String(128), nullable=True)
+    otorgante_folio_electronico = Column(String(64), nullable=True)
+    otorgante_tiene_rfc = Column(String(64), nullable=True)
+    deudores_json = Column(Text, nullable=True)
+    tipo_garantia_mobiliaria = Column(Text, nullable=True)
+    acto_fecha_celebracion = Column(String(128), nullable=True)
+    monto_maximo_garantizado = Column(String(128), nullable=True)
+    bienes_objeto = Column(Text, nullable=True)
+    descripcion_bienes = Column(Text, nullable=True)
+    obligacion_texto = Column(Text, nullable=True)
+    obligacion_fecha_celebracion = Column(String(128), nullable=True)
+    obligacion_fecha_terminacion = Column(String(128), nullable=True)
+    terminos_obligacion = Column(Text, nullable=True)
+    historico_json = Column(Text, nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<DetailStructured id={self.id} result_id={self.result_id} numero_garantia={self.numero_garantia}>"
+
+
 class ResultSummary(Base):
     __tablename__ = "rug_summary"
 
@@ -150,6 +183,37 @@ def insert_detail(session, result_id: int, detail_dict: dict) -> ResultDetail:
     session.add(rd)
     session.flush()
     return rd
+
+
+def insert_detail_structured(session, result_id: int, detail_dict: dict) -> DetailStructured:
+    ds = DetailStructured(
+        result_id=result_id,
+        numero_garantia=detail_dict.get("numero_garantia"),
+        fecha_inscripcion=detail_dict.get("fecha_inscripcion"),
+        fecha_ultimo_asiento=detail_dict.get("fecha_ultimo_asiento"),
+        tipo_asiento=detail_dict.get("tipo_asiento"),
+        fecha_asiento=detail_dict.get("fecha_asiento"),
+        nombre_acreedor=detail_dict.get("nombre_acreedor"),
+        vigencia=detail_dict.get("vigencia"),
+        otorgante_nombre=detail_dict.get("otorgante_nombre"),
+        otorgante_tipo_persona=detail_dict.get("otorgante_tipo_persona"),
+        otorgante_folio_electronico=detail_dict.get("otorgante_folio_electronico"),
+        otorgante_tiene_rfc=detail_dict.get("otorgante_tiene_rfc"),
+        deudores_json=json.dumps(detail_dict.get("deudores"), ensure_ascii=False) if detail_dict.get("deudores") else None,
+        tipo_garantia_mobiliaria=detail_dict.get("tipo_garantia_mobiliaria"),
+        acto_fecha_celebracion=detail_dict.get("acto_fecha_celebracion"),
+        monto_maximo_garantizado=detail_dict.get("monto_maximo_garantizado"),
+        bienes_objeto=detail_dict.get("bienes_objeto"),
+        descripcion_bienes=detail_dict.get("descripcion_bienes"),
+        obligacion_texto=detail_dict.get("obligacion_texto"),
+        obligacion_fecha_celebracion=detail_dict.get("obligacion_fecha_celebracion"),
+        obligacion_fecha_terminacion=detail_dict.get("obligacion_fecha_terminacion"),
+        terminos_obligacion=detail_dict.get("terminos_obligacion"),
+        historico_json=json.dumps(detail_dict.get("historico"), ensure_ascii=False) if detail_dict.get("historico") else None,
+    )
+    session.add(ds)
+    session.flush()
+    return ds
 
 
 def insert_summary_row(session, row_dict: dict) -> ResultSummary:
