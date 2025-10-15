@@ -1077,6 +1077,140 @@ class RUGBot:
 
         data["__detail_url__"] = url
         return data
+    @staticmethod
+    def parse_cobros_from_descripcion(texto: str) -> List[Dict]:
+        """Parsea líneas tabulares dentro de 'descripcion_bienes' que contengan
+        la tabla de 'Derecho al Cobro' con columnas como No. Identificación, No. Cliente,
+        Arrendatario, Bien Arrendado, fechas, pagos y montos con IVA.
+
+        Devuelve una lista de dicts con claves estandarizadas.
+        """
+        import re
+        def strip_accents(s: str) -> str:
+            try:
+                import unicodedata
+                return ''.join(c for c in unicodedata.normalize('NFD', s or '') if unicodedata.category(c) != 'Mn')
+            except Exception:
+                return s or ''
+        def norm(s: str) -> str:
+            return strip_accents((s or '').strip().lower())
+
+        if not texto:
+            return []
+        lines = [ln.rstrip() for ln in texto.splitlines()]
+
+        # Detectar encabezado característico
+        header_idx = None
+        for i, ln in enumerate(lines):
+            n = norm(ln)
+            if "identificacion del derecho al cobro" in n and "arrendatario" in n:
+                header_idx = i
+                break
+        if header_idx is None:
+            # Algunos textos usan tabs y encabezado puede estar en otra línea, buscar palabras clave separadas
+            for i, ln in enumerate(lines):
+                n = norm(ln)
+                if ("derecho al cobro" in n or "identificacion del derecho" in n) and ("no. cliente" in n or "cliente" in n):
+                    header_idx = i
+                    break
+        if header_idx is None:
+            return []
+
+        # Categorías comunes para 'Bien Arrendado'
+        categorias = [
+            'AUTO','CAMIONETA','TRACTOCAMION','TRACTOCAMIÓN','REMOLQUE','MOTOCICLETA','MAQUINARIA',
+            'EQUIPO','VEHICULO','VEHÍCULO','TRAILER','CAMION','TRACTOR','AUTOBUS','AUTOBÚS'
+        ]
+        cat_re = re.compile(r"\b(" + "|".join(re.escape(c) for c in categorias) + r")\b", flags=re.IGNORECASE)
+        date_re = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
+        money_re = re.compile(r"\$\s*[\d\.,]+")
+
+        items: List[Dict] = []
+        for j in range(header_idx + 1, len(lines)):
+            line = lines[j].strip()
+            if not line:
+                continue
+            # Ignorar líneas que son solo fechas placeholder
+            if re.fullmatch(r"0{2}/0{2}/\d{4}", line.replace(" ", "")):
+                continue
+            # Debe contener al menos dos fechas y 5 montos
+            date_matches = list(date_re.finditer(line))
+            money_matches = list(money_re.finditer(line))
+            if len(date_matches) < 2 or len(money_matches) < 5:
+                continue
+
+            # Posiciones clave desde el final
+            d_inicio = date_matches[-2]
+            d_venc = date_matches[-1]
+            m_last5 = money_matches[-5:]
+
+            # Pagos pendientes: primer entero entre la segunda fecha y el primer monto de los últimos 5
+            tail_between = line[d_venc.end(): m_last5[0].start()] if m_last5 else line[d_venc.end():]
+            pagos = None
+            m_pagos = re.search(r"(\d+)", tail_between)
+            if m_pagos:
+                try:
+                    pagos = int(m_pagos.group(1))
+                except Exception:
+                    pagos = None
+
+            # Parte izquierda con índices e identificadores
+            left = line[:d_inicio.start()].strip()
+            m_head = re.match(r"^(\d+)\s+(\S+)\s+(\S+)\s+(.*)$", left)
+            if not m_head:
+                # Intentar con tabs explícitos
+                parts_tab = re.split(r"\t+", left)
+                if len(parts_tab) >= 4:
+                    indice = parts_tab[0]; ident = parts_tab[1]; cliente = parts_tab[2]; rest_left = " ".join(parts_tab[3:])
+                else:
+                    # No se puede parsear adecuadamente
+                    continue
+            else:
+                indice = m_head.group(1)
+                ident = m_head.group(2)
+                cliente = m_head.group(3)
+                rest_left = m_head.group(4)
+
+            # Arrendatario, Bien Arrendado y Descripción
+            bien = None; desc = None; arrendatario = None
+            m_cat = cat_re.search(rest_left)
+            if m_cat:
+                arrendatario = rest_left[:m_cat.start()].strip()
+                bien = m_cat.group(1).upper()
+                desc = rest_left[m_cat.end():].strip()
+            else:
+                # Fallback por tabs o múltiples espacios
+                parts = re.split(r"\t+|\s{2,}", rest_left)
+                if len(parts) >= 2:
+                    arrendatario = parts[0].strip()
+                    bien = parts[1].strip()
+                    desc = " ".join(parts[2:]).strip() if len(parts) > 2 else None
+                else:
+                    # Último fallback: todo como arrendatario
+                    arrendatario = rest_left.strip()
+
+            item = {
+                "indice": int(indice) if str(indice).isdigit() else None,
+                "no_identificacion": ident,
+                "numero_cliente": cliente,
+                "nombre_arrendatario": arrendatario,
+                "bien_arrendado": bien,
+                "descripcion_general": desc,
+                "fecha_inicio": d_inicio.group(0),
+                "fecha_vencimiento": d_venc.group(0),
+                "pagos_pendientes": pagos,
+                "monto_renta_iva": m_last5[0].group(0) if len(m_last5) >= 1 else None,
+                "valor_factura_iva": m_last5[1].group(0) if len(m_last5) >= 2 else None,
+                "valor_nominal_iva": m_last5[2].group(0) if len(m_last5) >= 3 else None,
+                "valor_presente_iva": m_last5[3].group(0) if len(m_last5) >= 4 else None,
+                "valor_residual_iva": m_last5[4].group(0) if len(m_last5) >= 5 else None,
+            }
+
+            # Validación mínima: debe tener identificación y cliente
+            if item["no_identificacion"] and item["numero_cliente"]:
+                items.append(item)
+
+        return items
     def _ensure_folio_mode(self) -> bool:
         """Intentar seleccionar el modo 'Folio electrónico' si el formulario lo tiene como opción."""
         for xpath in [

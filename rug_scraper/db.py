@@ -86,6 +86,31 @@ class DetailStructured(Base):
         return f"<DetailStructured id={self.id} result_id={self.result_id} numero_garantia={self.numero_garantia}>"
 
 
+class DetailCobro(Base):
+    __tablename__ = "rug_detail_cobros"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    result_id = Column(Integer, ForeignKey("rug_results.id", ondelete="CASCADE"), nullable=False)
+    indice = Column(Integer, nullable=True)
+    no_identificacion = Column(String(64), nullable=True)
+    numero_cliente = Column(String(64), nullable=True)
+    nombre_arrendatario = Column(String(512), nullable=True)
+    bien_arrendado = Column(String(128), nullable=True)
+    descripcion_general = Column(Text, nullable=True)
+    fecha_inicio = Column(String(64), nullable=True)
+    fecha_vencimiento = Column(String(64), nullable=True)
+    pagos_pendientes = Column(Integer, nullable=True)
+    monto_renta_iva = Column(String(64), nullable=True)
+    valor_factura_iva = Column(String(64), nullable=True)
+    valor_nominal_iva = Column(String(64), nullable=True)
+    valor_presente_iva = Column(String(64), nullable=True)
+    valor_residual_iva = Column(String(64), nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<DetailCobro id={self.id} result_id={self.result_id} ident={self.no_identificacion}>"
+
+
 class ResultSummary(Base):
     __tablename__ = "rug_summary"
 
@@ -214,6 +239,32 @@ def insert_detail_structured(session, result_id: int, detail_dict: dict) -> Deta
     session.add(ds)
     session.flush()
     return ds
+
+
+def insert_cobro_items(session, result_id: int, items: list[dict]) -> list[DetailCobro]:
+    created: list[DetailCobro] = []
+    for it in items or []:
+        dc = DetailCobro(
+            result_id=result_id,
+            indice=it.get("indice"),
+            no_identificacion=it.get("no_identificacion"),
+            numero_cliente=it.get("numero_cliente"),
+            nombre_arrendatario=it.get("nombre_arrendatario"),
+            bien_arrendado=it.get("bien_arrendado"),
+            descripcion_general=it.get("descripcion_general"),
+            fecha_inicio=it.get("fecha_inicio"),
+            fecha_vencimiento=it.get("fecha_vencimiento"),
+            pagos_pendientes=it.get("pagos_pendientes"),
+            monto_renta_iva=it.get("monto_renta_iva"),
+            valor_factura_iva=it.get("valor_factura_iva"),
+            valor_nominal_iva=it.get("valor_nominal_iva"),
+            valor_presente_iva=it.get("valor_presente_iva"),
+            valor_residual_iva=it.get("valor_residual_iva"),
+        )
+        session.add(dc)
+        created.append(dc)
+    session.flush()
+    return created
 
 
 def insert_summary_row(session, row_dict: dict) -> ResultSummary:

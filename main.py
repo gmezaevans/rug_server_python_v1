@@ -2,7 +2,7 @@ import argparse
 import sys
 
 from rug_scraper.config import load_config
-from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row, insert_detail_structured
+from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row, insert_detail_structured, insert_cobro_items
 from rug_scraper.rug_bot import RUGBot
 
 
@@ -71,6 +71,7 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
         # Scrapeo de detalle por cada resultado que tenga URL
         details_count = 0
         structured_details_count = 0
+        cobros_total = 0
         for sr in db_results:
             if not sr.detalle_url:
                 continue
@@ -81,6 +82,14 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
                 try:
                     struct_dict = bot.scrape_detail_structured(sr.detalle_url)
                     insert_detail_structured(session, sr.id, struct_dict)
+                    # Parsear e insertar cobros de descripcion_bienes si existe
+                    try:
+                        cobros_items = bot.parse_cobros_from_descripcion(struct_dict.get('descripcion_bienes'))
+                        if cobros_items:
+                            insert_cobro_items(session, sr.id, cobros_items)
+                            cobros_total += len(cobros_items)
+                    except Exception as e3:
+                        print(f"[WARN] Cobros parsing falló para id={sr.id}: {e3}")
                     structured_details_count += 1
                 except Exception as e2:
                     # Si falla el estructurado, conservamos el raw
@@ -93,6 +102,7 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
 
         print(f"Detalles insertados en rug_details: {details_count}")
         print(f"Detalles estructurados insertados en rug_detail_structured: {structured_details_count}")
+        print(f"Cobros identificados e insertados en rug_detail_cobros: {cobros_total}")
 
     finally:
         bot.close()
