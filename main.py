@@ -6,7 +6,7 @@ from rug_scraper.db import make_engine, make_session, ensure_schema, insert_resu
 from rug_scraper.rug_bot import RUGBot
 
 
-def run(folio: str | None, otorgante: str | None):
+def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
     cfg = load_config()
 
     engine = make_engine(cfg.db_url)
@@ -25,24 +25,34 @@ def run(folio: str | None, otorgante: str | None):
             search_mode = "folio"
         elif otorgante:
             search_mode = "otorgante"
+        elif desc_bienes:
+            search_mode = "desc_bienes"
         else:
             search_mode = (cfg.search_mode or "folio").lower()
             if search_mode == "folio":
                 folio = cfg.search_folio
             elif search_mode == "otorgante":
                 otorgante = cfg.search_otorgante
+            elif search_mode in ("desc_bienes", "desc", "texto"):
+                search_mode = "desc_bienes"
+                desc_bienes = cfg.search_desc_bienes
 
         if search_mode == "folio" and not folio:
             raise ValueError("Debes indicar un folio (argumento --folio o variable SEARCH_FOLIO en .env)")
         if search_mode == "otorgante" and not otorgante:
             raise ValueError("Debes indicar un otorgante (argumento --otorgante o variable SEARCH_OTORGANTE en .env)")
+        if search_mode == "desc_bienes" and not desc_bienes:
+            raise ValueError("Debes indicar un texto de descripción (argumento --desc-bienes o variable SEARCH_DESC_BIENES en .env)")
 
         # Ejecutar la consulta
         if search_mode == "folio":
             rows = bot.search_by_folio(folio)
             print(f"Resultados encontrados: {len(rows)}")
-        else:
+        elif search_mode == "otorgante":
             rows = bot.search_by_otorgante(otorgante)
+            print(f"Resultados encontrados: {len(rows)}")
+        else:
+            rows = bot.search_by_desc_bienes(desc_bienes)
             print(f"Resultados encontrados: {len(rows)}")
 
         # Guardar resultados en MySQL
@@ -82,10 +92,11 @@ def main():
     parser = argparse.ArgumentParser(description="Scraper RUG: login, consulta y MySQL")
     parser.add_argument("--folio", type=str, help="Folio RUG para consultar", default=None)
     parser.add_argument("--otorgante", type=str, help="Nombre del otorgante/deudor", default=None)
+    parser.add_argument("--desc-bienes", type=str, help="Texto de descripción de bienes", default=None)
     args = parser.parse_args()
 
     try:
-        run(args.folio, args.otorgante)
+        run(args.folio, args.otorgante, args.__dict__.get('desc_bienes'))
     except Exception as e:
         print(f"[ERROR] {e}")
         sys.exit(1)

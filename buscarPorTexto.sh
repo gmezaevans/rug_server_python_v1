@@ -1,0 +1,16 @@
+curl 'https://rug.economia.gob.mx/Rug/dwr/call/plaincall/BusquedaDwrAction.buscar.dwr' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: es-419,es;q=0.9' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: text/plain' \
+  -b 'ROUTEID=.4; JSESSIONID=8d0b5d2355e738370f630124b5d4.nodo4; __utmc=158531641; __utmz=158531641.1760490793.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); _ga=GA1.3.50478644.1760490793; _gid=GA1.3.289003806.1760490793; __utma=158531641.50478644.1760490793.1760490793.1760547654.2; __utmb=158531641.2.10.1760547654' \
+  -H 'Origin: https://rug.economia.gob.mx' \
+  -H 'Referer: https://rug.economia.gob.mx/Rug/home/busqueda.do' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Google Chrome";v="141", "Not?A_Brand";v="8", "Chromium";v="141"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  --data-raw $'callCount=1\nwindowName=\nc0-scriptName=BusquedaDwrAction\nc0-methodName=buscar\nc0-id=0\nc0-param0=string:\nc0-param1=string:\nc0-param2=string:\nc0-param3=string:\nc0-param4=string:\nc0-param5=string:\nc0-param6=string:3AP10801CL010251\nc0-param7=string:\nc0-param8=string:\nc0-param9=string:%2FRug\nbatchId=1\npage=%2FRug%2Fhome%2Fbusqueda.do\nhttpSessionId=\nscriptSessionId=1E00674EE94515D72E671EF3809D3E1E\n'

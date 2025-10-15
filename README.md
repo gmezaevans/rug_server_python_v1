@@ -2,7 +2,7 @@
 
 Este proyecto automatiza:
 - Login al portal RUG (`https://rug.economia.gob.mx/Rug/home/login.do?`).
-- Ejecución de una consulta (por folio u otorgante) y extracción de la tabla de resultados.
+- Ejecución de una consulta (por folio, otorgante o descripción de bienes) y extracción de la tabla de resultados.
 - Apertura del detalle de cada resultado y extracción de sus campos.
 - Persistencia de resultados y detalles en tablas MySQL (`rug_results` y `rug_details`).
 
@@ -23,8 +23,8 @@ Configuración inicial:
    - `DB_URL` (formato: `mysql+pymysql://usuario:password@host:puerto/base?charset=utf8mb4`).
    - `RUG_USERNAME`, `RUG_PASSWORD` (si deseas login automático; si hay CAPTCHA, usa login manual).
    - `HEADLESS` (`true`/`false`). En `false` podrás interactuar con el navegador.
-   - `SEARCH_MODE` (`folio` o `otorgante`).
-   - `SEARCH_FOLIO` o `SEARCH_OTORGANTE` según el modo.
+   - `SEARCH_MODE` (`folio`, `otorgante` o `desc_bienes`).
+   - `SEARCH_FOLIO`, `SEARCH_OTORGANTE` o `SEARCH_DESC_BIENES` según el modo.
 
 3) Preparar MySQL (ejemplo):
    - Crear base: `CREATE DATABASE rug CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
@@ -35,6 +35,7 @@ Configuración inicial:
 Ejecución:
 - Consulta por folio: `python main.py --folio 1234567890`
 - Consulta por otorgante: `python main.py --otorgante "Nombre del otorgante"`
+- Consulta por descripción de bienes: `python main.py --desc-bienes "3AP10801CL010251"`
 - Si no pasas argumentos, tomará `SEARCH_MODE` y valores del `.env`.
 
 Notas importantes:

@@ -569,6 +569,42 @@ class RUGBot:
 
         return self._parse_results_table()
 
+    def search_by_desc_bienes(self, texto: str) -> List[Dict]:
+        if not self.navigate_to_search():
+            raise RuntimeError("No se pudo abrir la sección de consulta.")
+
+        # Intentar localizar el textarea específico por id/name
+        area = self._try_find(By.CSS_SELECTOR, "#descBienes", timeout=5)
+        if not area:
+            area = self._try_find(By.CSS_SELECTOR, "textarea[name='descBienes']", timeout=3)
+        if area:
+            try:
+                area.clear(); area.send_keys(texto)
+                self._log_action('fill_desc_bienes', {'selector': 'descBienes', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
+            except Exception:
+                pass
+        else:
+            # Fallback por label que contenga "bienes"
+            try:
+                el = self._try_find(By.XPATH, "//label[contains(translate(normalize-space(.),'BIENESÁÉÍÓÚÜ','bienesaéíóúü'),'bienes')]/following::textarea[1]", timeout=3)
+                if el:
+                    el.clear(); el.send_keys(texto)
+                    self._log_action('fill_desc_bienes', {'selector': 'label_fallback', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
+            except Exception:
+                pass
+
+        if not self._click_search():
+            print("No se encontró botón de búsqueda; intenta hacer clic manualmente en 'Buscar'. Esperando tabla de resultados...")
+
+        rows = self._parse_results_table()
+        try:
+            for r in rows:
+                r['__search_desc_bienes__'] = texto
+            
+        except Exception:
+            pass
+        return rows
+
     def _parse_results_table(self) -> List[Dict]:
         # Buscar explícitamente la tabla que sigue al título "Resultado de la Búsqueda"
         table_el = None

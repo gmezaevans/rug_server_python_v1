@@ -14,6 +14,7 @@ class Config:
     search_mode: str | None
     search_folio: str | None
     search_otorgante: str | None
+    search_desc_bienes: str | None
     rug_base_url: str
     rug_login_url: str
     chrome_binary: str | None
@@ -35,6 +36,7 @@ def load_config() -> Config:
     search_mode = os.getenv("SEARCH_MODE") or None
     search_folio = os.getenv("SEARCH_FOLIO") or None
     search_otorgante = os.getenv("SEARCH_OTORGANTE") or None
+    search_desc_bienes = os.getenv("SEARCH_DESC_BIENES") or None
     rug_base_url = (os.getenv("RUG_BASE_URL", "https://rug.economia.gob.mx")).strip()
     rug_login_url = (os.getenv("RUG_LOGIN_URL", "https://rug.economia.gob.mx/Rug/home/login.do?")).strip()
     chrome_binary = os.getenv("CHROME_BINARY") or None
@@ -64,6 +66,7 @@ def load_config() -> Config:
         search_mode=search_mode,
         search_folio=search_folio,
         search_otorgante=search_otorgante,
+        search_desc_bienes=search_desc_bienes,
         rug_base_url=rug_base_url,
         rug_login_url=rug_login_url,
         chrome_binary=chrome_binary,

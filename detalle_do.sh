@@ -1,0 +1,17 @@
+curl 'https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=28613309&idTramite=53849696' \
+  -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7' \
+  -H 'Accept-Language: es-ES,es;q=0.9' \
+  -H 'Cache-Control: no-cache' \
+  -H 'Connection: keep-alive' \
+  -b 'ROUTEID=.3; JSESSIONID=8e7b88379809bd1a852462d112c2.nodo3; _ga=GA1.3.734014864.1760146630; _gid=GA1.3.1757938339.1760378903; __utmc=158531641; __utmz=158531641.1760378925.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); __utma=158531641.734014864.1760146630.1760486751.1760549185.4' \
+  -H 'Pragma: no-cache' \
+  -H 'Referer: https://rug.economia.gob.mx/Rug/home/busqueda.do' \
+  -H 'Sec-Fetch-Dest: document' \
+  -H 'Sec-Fetch-Mode: navigate' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'Sec-Fetch-User: ?1' \
+  -H 'Upgrade-Insecure-Requests: 1' \
+  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Google Chrome";v="141", "Not?A_Brand";v="8", "Chromium";v="141"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"'
