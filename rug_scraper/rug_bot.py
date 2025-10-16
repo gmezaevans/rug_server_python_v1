@@ -24,19 +24,36 @@ BASE_URL_DEFAULT = "https://rug.economia.gob.mx"
 
 
 class RUGBot:
-    def __init__(self, headless: bool = True, base_url: str = BASE_URL_DEFAULT, login_url: str = LOGIN_URL_DEFAULT, chrome_binary: str | None = None, record: bool = False):
+    def __init__(self, headless: bool = True, base_url: str = BASE_URL_DEFAULT, login_url: str = LOGIN_URL_DEFAULT, chrome_binary: str | None = None, record: bool = False, fast_mode: bool = False):
         self.base_url = base_url.rstrip("/")
         self.login_url = login_url
+        self.fast_mode = fast_mode
         opts = webdriver.ChromeOptions()
         if headless:
-            # Mayor compatibilidad en WSL/Chromium
-            opts.add_argument("--headless")
-            opts.add_argument("--remote-debugging-port=9222")
+            # Headless moderno en Chrome
+            opts.add_argument("--headless=new")
+            # Mitigar 'unable to connect to renderer' en algunos entornos
+            try:
+                opts.add_argument("--disable-features=VizDisplayCompositor")
+            except Exception:
+                pass
         opts.add_argument("--window-size=1400,900")
         opts.add_argument("--disable-gpu")
         opts.add_argument("--no-sandbox")
         opts.add_argument("--disable-dev-shm-usage")
-        opts.add_argument("--disable-software-rasterizer")
+        # No usar software rasterizer para evitar problemas en algunos builds de Windows
+        # Modo rápido: bloquear imágenes y cargar solo DOM principal
+        if self.fast_mode:
+            try:
+                opts.add_experimental_option("prefs", {
+                    "profile.managed_default_content_settings.images": 2
+                })
+            except Exception:
+                pass
+            try:
+                opts.page_load_strategy = "eager"
+            except Exception:
+                pass
         # Habilitar logs de performance/DevTools si vamos a grabar
         if record:
             try:
@@ -45,8 +62,56 @@ class RUGBot:
                 pass
         if chrome_binary:
             opts.binary_location = chrome_binary
-        self.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts)
-        self.wait = WebDriverWait(self.driver, 15)
+        # Inicializar ChromeDriver con tolerancia: primero con webdriver-manager, luego Selenium Manager
+        driver = None
+        last_err = None
+        try:
+            driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts)
+        except Exception as e:
+            last_err = e
+            try:
+                driver = webdriver.Chrome(options=opts)
+            except Exception as e2:
+                last_err = e2
+
+        # Fallback adicional: si falla en headless, intentar modo visible con perfil dedicado
+        if driver is None and headless:
+            try:
+                opts2 = webdriver.ChromeOptions()
+                opts2.add_argument("--window-size=1400,900")
+                # Usar un perfil dedicado mejora la estabilidad de renderer en Windows
+                try:
+                    profile_dir = os.path.abspath("chrome_profile")
+                    os.makedirs(profile_dir, exist_ok=True)
+                    opts2.add_argument(f"--user-data-dir={profile_dir}")
+                except Exception:
+                    pass
+                # Mantener flags mínimos y navegador visible
+                opts2.add_argument("--no-sandbox")
+                if chrome_binary:
+                    opts2.binary_location = chrome_binary
+                try:
+                    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts2)
+                except Exception as e3:
+                    last_err = e3
+                    try:
+                        driver = webdriver.Chrome(options=opts2)
+                    except Exception as e4:
+                        last_err = e4
+            except Exception as e_fallback:
+                last_err = e_fallback
+
+        if driver is None:
+            raise RuntimeError(f"No se pudo inicializar ChromeDriver: {last_err}")
+        self.driver = driver
+        # Timeouts por defecto y espera, ajustados a fast_mode
+        self.default_timeout = 6 if self.fast_mode else 15
+        self.short_timeout = 2 if self.fast_mode else 3
+        self.wait = WebDriverWait(self.driver, self.default_timeout)
+        try:
+            self.driver.set_page_load_timeout(20 if self.fast_mode else 60)
+        except Exception:
+            pass
         self.record = record
         self.timeline: list[dict] = []
         self.session_ts = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -264,9 +329,10 @@ class RUGBot:
         if self.record:
             self._inject_dom_recorder()
 
-    def _try_find(self, by: By, value: str, timeout: int = 10):
+    def _try_find(self, by: By, value: str, timeout: int | None = None):
         try:
-            return WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located((by, value)))
+            t = timeout if timeout is not None else (3 if self.fast_mode else 10)
+            return WebDriverWait(self.driver, t).until(EC.presence_of_element_located((by, value)))
         except TimeoutException:
             return None
 
@@ -279,7 +345,7 @@ class RUGBot:
                 (By.XPATH, f"//button[contains(normalize-space(.), '{t}')]"),
                 (By.XPATH, f"//input[@type='submit' and contains(@value, '{t}')]"),
             ]:
-                el = self._try_find(locator[0], locator[1], timeout=3)
+                el = self._try_find(locator[0], locator[1], timeout=self.short_timeout)
                 if el:
                     try:
                         el.click()
@@ -323,11 +389,11 @@ class RUGBot:
             user_el = None
             pass_el = None
             for css in user_candidates:
-                user_el = self._try_find(By.CSS_SELECTOR, css, timeout=5)
+                user_el = self._try_find(By.CSS_SELECTOR, css, timeout=3 if self.fast_mode else 5)
                 if user_el:
                     break
             for css in pass_candidates:
-                pass_el = self._try_find(By.CSS_SELECTOR, css, timeout=5)
+                pass_el = self._try_find(By.CSS_SELECTOR, css, timeout=3 if self.fast_mode else 5)
                 if pass_el:
                     break
 
@@ -337,9 +403,17 @@ class RUGBot:
                     self._log_action('fill_username', {'selector': getattr(user_el, 'id', None) or 'input', 'value': '<redacted>'})
                     pass_el.clear(); pass_el.send_keys(password)
                     self._log_action('fill_password', {'selector': getattr(pass_el, 'id', None) or 'input', 'value': '<redacted>'})
-                    clicked = False
+                    # Fast-path: enviar Enter en el campo de password
+                    try:
+                        pass_el.send_keys(Keys.ENTER)
+                        clicked = True
+                        self._log_action('submit_login', {'strategy': 'enter_on_password'})
+                    except Exception:
+                        clicked = False
                     for css in submit_candidates:
-                        btn = self._try_find(By.CSS_SELECTOR, css, timeout=2)
+                        if clicked:
+                            break
+                        btn = self._try_find(By.CSS_SELECTOR, css, timeout=self.short_timeout)
                         if btn:
                             try:
                                 btn.click(); clicked = True; self._log_action('click_submit', {'selector': css}); break
@@ -352,7 +426,7 @@ class RUGBot:
                     pass
 
         # Esperar a que cambie la URL (login exitoso) o permitir login manual
-        if self.wait_until_logged_in(timeout=10):
+        if self.wait_until_logged_in(timeout=8 if self.fast_mode else 10):
             if self.record:
                 self.capture_network('after_login')
             self._log_action('login_status', {'status': 'auto_ok'})
@@ -419,6 +493,18 @@ class RUGBot:
         return False
 
     def _click_search(self) -> bool:
+        # En modo rápido, probar primero la función JS directa
+        if self.fast_mode:
+            try:
+                self.driver.execute_script("if (typeof busquedaJSP === 'function') { busquedaJSP(); }")
+                handled, _ = self._handle_alert_if_present(auto_accept=True)
+                if self.record:
+                    self.capture_network('after_search_click')
+                self._log_action('click_search', {'strategy': 'js_first', 'func': 'busquedaJSP', 'alert': handled})
+                return True
+            except Exception:
+                pass
+
         # Intento por textos comunes
         if self._try_click_texts(["Buscar", "Consultar", "Filtrar", "Continuar"]):
             # Manejar alerta si aparece

@@ -1,0 +1,267 @@
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+from rug_scraper.config import load_config
+from rug_scraper.rug_bot import RUGBot
+from rug_scraper.db import (
+    make_engine,
+    make_session,
+    ensure_schema,
+    insert_result,
+    insert_detail,
+    upsert_summary_row,
+    upsert_detail_structured,
+    insert_cobro_items,
+    find_structured_by_desc,
+)
+
+
+class RugSession:
+    def __init__(self):
+        self.cfg = load_config()
+        self.lock = threading.Lock()
+        # DB engine y esquema
+        self.engine = make_engine(self.cfg.db_url)
+        ensure_schema(self.engine)
+        try:
+            self.bot = RUGBot(
+                headless=self.cfg.headless,
+                base_url=self.cfg.rug_base_url,
+                login_url=self.cfg.rug_login_url,
+                chrome_binary=self.cfg.chrome_binary,
+                record=self.cfg.record,
+                fast_mode=self.cfg.fast_mode,
+            )
+        except Exception as e:
+            self.bot = None
+            print(f"[SESSION] Error inicializando ChromeDriver: {e}")
+        self.logged_in = False
+        self._login()
+
+    def _login(self):
+        # Evitar bloqueo por espera de login manual en entorno headless
+        with self.lock:
+            if not self.bot:
+                return
+            self.logged_in = self.bot.login(self.cfg.rug_username, self.cfg.rug_password, allow_manual=False)
+            if self.logged_in:
+                print(f"[SESSION] Sesión RUG abierta (FAST_MODE={self.cfg.fast_mode}, headless={self.cfg.headless})")
+            else:
+                print("[SESSION] Sesión RUG offline: login falló")
+
+    def ensure_session(self):
+        # Si estamos en login, reintentar automáticamente
+        try:
+            if not self.bot:
+                try:
+                    self.bot = RUGBot(
+                        headless=self.cfg.headless,
+                        base_url=self.cfg.rug_base_url,
+                        login_url=self.cfg.rug_login_url,
+                        chrome_binary=self.cfg.chrome_binary,
+                        record=self.cfg.record,
+                        fast_mode=self.cfg.fast_mode,
+                    )
+                    self._login()
+                except Exception as e:
+                    print(f"[SESSION] Error creando bot en ensure_session: {e}")
+                    return
+            cur = self.bot.driver.current_url.lower()
+            # Actualiza estado y reintenta login si estamos en pantalla de login
+            self.logged_in = ("login.do" not in cur)
+            if not self.logged_in:
+                self._login()
+        except Exception:
+            pass
+
+    def is_online(self) -> bool:
+        try:
+            cur = self.bot.driver.current_url.lower()
+            return self.logged_in and ("login.do" not in cur)
+        except Exception:
+            return False
+
+    def search(self, mode: str, value: str) -> list[dict]:
+        with self.lock:
+            self.ensure_session()
+            if mode == "folio":
+                return self.bot.search_by_folio(value)
+            elif mode == "otorgante":
+                return self.bot.search_by_otorgante(value)
+            elif mode in ("desc_bienes", "texto"):
+                return self.bot.search_by_desc_bienes(value)
+            else:
+                raise ValueError("Modo de búsqueda no soportado")
+
+    def search_and_store(self, mode: str, value: str, store: bool = True, refresh: bool = False) -> dict:
+        """Busca y, si corresponde, realiza upserts en tablas. Pre-chequea DB para desc_bienes.
+        - Si mode es desc_bienes y hay coincidencias en DB y refresh=False, devuelve hits de DB sin scrapear.
+        - Si store=True, inserta en rug_results y upserts en rug_summary y rug_detail_structured; también inserta cobros.
+        """
+        session = make_session(self.engine)
+        # Prechequeo por descripcion_bienes
+        if mode in ("desc_bienes", "texto") and value:
+            try:
+                existing_struct = find_structured_by_desc(session, value)
+            except Exception:
+                existing_struct = []
+            if existing_struct and not refresh:
+                # Convertir algunos campos a JSON ligero
+                hits = [
+                    {
+                        "result_id": ds.result_id,
+                        "numero_garantia": ds.numero_garantia,
+                        "fecha_inscripcion": ds.fecha_inscripcion,
+                        "otorgante_nombre": ds.otorgante_nombre,
+                    }
+                    for ds in existing_struct[:100]
+                ]
+                return {
+                    "ok": True,
+                    "db_hit": True,
+                    "structured_hits_count": len(existing_struct),
+                    "structured_hits": hits,
+                }
+
+        # Scrapeo de resultados
+        with self.lock:
+            self.ensure_session()
+            if mode == "folio":
+                rows = self.bot.search_by_folio(value)
+            elif mode == "otorgante":
+                rows = self.bot.search_by_otorgante(value)
+            elif mode in ("desc_bienes", "texto"):
+                rows = self.bot.search_by_desc_bienes(value)
+            else:
+                raise ValueError("Modo de búsqueda no soportado")
+
+            resp = {"ok": True, "count": len(rows), "results": rows}
+            if not store:
+                return resp
+
+            # Persistencia
+            db_results = []
+            summaries = []
+            try:
+                for row in rows:
+                    detalle_url = row.get("__detail_url") or row.get("__detail_url__")
+                    sr = insert_result(session, row, detalle_url)
+                    db_results.append(sr)
+                    summaries.append(upsert_summary_row(session, row))
+                session.commit()
+            except Exception as e:
+                session.rollback()
+                resp["error_insert"] = str(e)
+                return resp
+
+            # Detalles y estructurado
+            details_count = 0
+            structured_details_count = 0
+            cobros_total = 0
+            for sr in db_results:
+                if not sr.detalle_url:
+                    continue
+                try:
+                    detail_dict = self.bot.scrape_detail_page(sr.detalle_url)
+                    insert_detail(session, sr.id, detail_dict)
+                    try:
+                        struct_dict = self.bot.scrape_detail_structured(sr.detalle_url)
+                        upsert_detail_structured(session, sr.id, struct_dict)
+                        try:
+                            cobros_items = RUGBot.parse_cobros_from_descripcion(struct_dict.get("descripcion_bienes"))
+                            if cobros_items:
+                                insert_cobro_items(session, sr.id, cobros_items)
+                                cobros_total += len(cobros_items)
+                        except Exception:
+                            pass
+                        structured_details_count += 1
+                    except Exception:
+                        pass
+                    session.commit()
+                    details_count += 1
+                except Exception:
+                    session.rollback()
+                    continue
+
+            resp.update({
+                "stored": True,
+                "summary_upserts": len(summaries),
+                "details_inserted": details_count,
+                "structured_upserts": structured_details_count,
+                "cobros_inserted": cobros_total,
+            })
+            return resp
+
+
+session = RugSession()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send_json(self, obj: dict, status: int = 200):
+        data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        if parsed.path == "/status":
+            info = {
+                "logged_in": session.logged_in,
+                "online": session.is_online(),
+                "url": (session.bot.driver.current_url if session.bot else None),
+                "fast_mode": session.cfg.fast_mode,
+                "headless": session.cfg.headless,
+            }
+            return self._send_json({"ok": True, "status": info})
+        return self._send_json({"ok": False, "error": "Not found"}, status=404)
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        length = int(self.headers.get("Content-Length", "0") or "0")
+        raw = self.rfile.read(length) if length > 0 else b""
+        try:
+            body = json.loads(raw.decode("utf-8") or "{}")
+        except Exception:
+            body = {}
+
+        if parsed.path == "/search":
+            mode = (body.get("mode") or "").lower()
+            value = body.get("value") or ""
+            store = body.get("store", True)
+            refresh = body.get("refresh", False)
+            if not mode or not value:
+                return self._send_json({"ok": False, "error": "Body JSON debe incluir 'mode' y 'value'"}, status=400)
+            # Antes de proceder, verifica estado de sesión y trata de recuperarla
+            session.ensure_session()
+            if not session.is_online():
+                return self._send_json({"ok": False, "online": False, "error": "Sesión offline: inicie sesión o verifique credenciales."}, status=503)
+            try:
+                resp = session.search_and_store(mode, value, store=store, refresh=refresh)
+                return self._send_json(resp)
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, status=500)
+
+        return self._send_json({"ok": False, "error": "Not found"}, status=404)
+
+
+def main(host: str = "0.0.0.0", port: int = 8000):
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"RUG session server listening at http://{host}:{port}/ (FAST_MODE={session.cfg.fast_mode})")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            session.bot.close()
+        except Exception:
+            pass
+
+
+if __name__ == "__main__":
+    main()

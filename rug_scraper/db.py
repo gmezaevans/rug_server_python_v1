@@ -14,6 +14,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
+from sqlalchemy import and_
 
 
 Base = declarative_base()
@@ -324,3 +325,126 @@ def insert_summary_row(session, row_dict: dict) -> ResultSummary:
     session.add(rs)
     session.flush()
     return rs
+
+
+def upsert_summary_row(session, row_dict: dict) -> ResultSummary:
+    """Inserta o actualiza un resumen usando clave (numero_garantia, numero_operacion, tipo_operacion)."""
+    # Reutilizamos la lógica de mapeo de insert_summary_row para extraer llaves
+    def strip_accents(s: str) -> str:
+        try:
+            import unicodedata
+            return ''.join(c for c in unicodedata.normalize('NFD', s or '') if unicodedata.category(c) != 'Mn')
+        except Exception:
+            return s or ''
+
+    def normalize(k: str):
+        return strip_accents((k or "").strip().lower())
+
+    def contains_all(nk: str, tokens):
+        for t in tokens:
+            if isinstance(t, tuple):
+                if not any(x in nk for x in t):
+                    return False
+            else:
+                if t not in nk:
+                    return False
+        return True
+
+    index = {normalize(k): v for k, v in row_dict.items()}
+
+    def pick(*tokens):
+        for nk, v in index.items():
+            if contains_all(nk, tokens):
+                return v
+        return None
+
+    numero_garantia = pick(("numero", "número"), "garant")
+    numero_operacion = pick(("numero", "número"), ("operacion", "operación"))
+    tipo_operacion = pick("tipo", ("operacion", "operación"))
+
+    # Si faltan llaves, insert simple
+    if not numero_garantia or not numero_operacion or not tipo_operacion:
+        return insert_summary_row(session, row_dict)
+
+    # Buscar existente
+    existing = session.query(ResultSummary).filter(
+        and_(
+            ResultSummary.numero_garantia == numero_garantia,
+            ResultSummary.numero_operacion == numero_operacion,
+            ResultSummary.tipo_operacion == tipo_operacion,
+        )
+    ).first()
+
+    if not existing:
+        return insert_summary_row(session, row_dict)
+
+    # Actualizar campos con nuevos valores
+    otorgante = pick("otorgante") or pick("deudor")
+    folio_electronico = pick("folio", ("elect", "mercantil")) or row_dict.get("__search_folio__")
+    fecha_inscripcion = pick("fecha", "inscrip")
+    tipo_bienes_muebles = pick("bienes") or pick("muebles")
+    operacion_text = pick(("operacion", "operación")) or row_dict.get("__operacion_text__")
+    operacion_url = row_dict.get("__operacion_url__")
+    detalle_url = row_dict.get("__detail_url__")
+
+    existing.otorgante = otorgante
+    existing.folio_electronico = folio_electronico
+    existing.fecha_inscripcion = fecha_inscripcion
+    existing.tipo_bienes_muebles = tipo_bienes_muebles
+    existing.operacion_text = operacion_text
+    existing.operacion_url = operacion_url
+    existing.detalle_url = detalle_url
+    existing.raw_json = json.dumps(row_dict, ensure_ascii=False)
+    session.flush()
+    return existing
+
+
+def upsert_detail_structured(session, result_id: int, detail_dict: dict) -> DetailStructured:
+    """Inserta o actualiza detalle estructurado por (numero_garantia, fecha_inscripcion)."""
+    numero_garantia = detail_dict.get("numero_garantia")
+    fecha_inscripcion = detail_dict.get("fecha_inscripcion")
+    if not numero_garantia or not fecha_inscripcion:
+        return insert_detail_structured(session, result_id, detail_dict)
+
+    existing = session.query(DetailStructured).filter(
+        and_(
+            DetailStructured.numero_garantia == numero_garantia,
+            DetailStructured.fecha_inscripcion == fecha_inscripcion,
+        )
+    ).first()
+
+    if not existing:
+        return insert_detail_structured(session, result_id, detail_dict)
+
+    # Actualizar campos
+    existing.result_id = result_id
+    existing.fecha_ultimo_asiento = detail_dict.get("fecha_ultimo_asiento")
+    existing.tipo_asiento = detail_dict.get("tipo_asiento")
+    existing.fecha_asiento = detail_dict.get("fecha_asiento")
+    existing.nombre_acreedor = detail_dict.get("nombre_acreedor")
+    existing.vigencia = detail_dict.get("vigencia")
+    existing.otorgante_nombre = detail_dict.get("otorgante_nombre")
+    existing.otorgante_tipo_persona = detail_dict.get("otorgante_tipo_persona")
+    existing.otorgante_folio_electronico = detail_dict.get("otorgante_folio_electronico")
+    existing.otorgante_tiene_rfc = detail_dict.get("otorgante_tiene_rfc")
+    existing.deudores_json = json.dumps(detail_dict.get("deudores"), ensure_ascii=False) if detail_dict.get("deudores") else None
+    existing.tipo_garantia_mobiliaria = detail_dict.get("tipo_garantia_mobiliaria")
+    existing.acto_fecha_celebracion = detail_dict.get("acto_fecha_celebracion")
+    existing.monto_maximo_garantizado = detail_dict.get("monto_maximo_garantizado")
+    existing.bienes_objeto = detail_dict.get("bienes_objeto")
+    existing.descripcion_bienes = detail_dict.get("descripcion_bienes")
+    existing.obligacion_texto = detail_dict.get("obligacion_texto")
+    existing.obligacion_fecha_celebracion = detail_dict.get("obligacion_fecha_celebracion")
+    existing.obligacion_fecha_terminacion = detail_dict.get("obligacion_fecha_terminacion")
+    existing.terminos_obligacion = detail_dict.get("terminos_obligacion")
+    existing.historico_json = json.dumps(detail_dict.get("historico"), ensure_ascii=False) if detail_dict.get("historico") else None
+    session.flush()
+    return existing
+
+
+def find_structured_by_desc(session, texto: str, limit: int | None = None) -> list[DetailStructured]:
+    """Busca coincidencias en descripcion_bienes que contenga el texto indicado."""
+    q = session.query(DetailStructured).filter(DetailStructured.descripcion_bienes.ilike(f"%{texto}%"))
+    if limit:
+        q = q.limit(limit)
+    return q.all()

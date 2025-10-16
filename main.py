@@ -2,7 +2,19 @@ import argparse
 import sys
 
 from rug_scraper.config import load_config
-from rug_scraper.db import make_engine, make_session, ensure_schema, insert_result, insert_detail, insert_summary_row, insert_detail_structured, insert_cobro_items
+from rug_scraper.db import (
+    make_engine,
+    make_session,
+    ensure_schema,
+    insert_result,
+    insert_detail,
+    insert_summary_row,
+    insert_detail_structured,
+    insert_cobro_items,
+    upsert_summary_row,
+    upsert_detail_structured,
+    find_structured_by_desc,
+)
 from rug_scraper.rug_bot import RUGBot
 
 
@@ -13,13 +25,8 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
     ensure_schema(engine)
     session = make_session(engine)
 
-    bot = RUGBot(headless=cfg.headless, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=cfg.record)
-    try:
-        logged = bot.login(cfg.rug_username, cfg.rug_password, allow_manual=True)
-        if not logged:
-            raise RuntimeError("No fue posible iniciar sesión (ni manual ni automático).")
+    # Determinar modo de búsqueda y parámetros
 
-        # Determinar modo de búsqueda
         search_mode = None
         if folio:
             search_mode = "folio"
@@ -44,68 +51,86 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
         if search_mode == "desc_bienes" and not desc_bienes:
             raise ValueError("Debes indicar un texto de descripción (argumento --desc-bienes o variable SEARCH_DESC_BIENES en .env)")
 
-        # Ejecutar la consulta
-        if search_mode == "folio":
-            rows = bot.search_by_folio(folio)
-            print(f"Resultados encontrados: {len(rows)}")
-        elif search_mode == "otorgante":
-            rows = bot.search_by_otorgante(otorgante)
-            print(f"Resultados encontrados: {len(rows)}")
-        else:
-            rows = bot.search_by_desc_bienes(desc_bienes)
-            print(f"Resultados encontrados: {len(rows)}")
+        # Si se busca por descripción de bienes, primero intentar resolver por DB
+        if search_mode == "desc_bienes" and desc_bienes:
+            existing_struct = find_structured_by_desc(session, desc_bienes)
+            if existing_struct:
+                print(f"Coincidencias en DB para descripcion_bienes='{desc_bienes}': {len(existing_struct)}")
+                # Mostrar algunas claves
+                for ds in existing_struct[:10]:
+                    print(f"- numero_garantia={ds.numero_garantia} fecha_inscripcion={ds.fecha_inscripcion} otorgante={ds.otorgante_nombre}")
+                # No consultar la página si ya está
+                return
 
-        # Guardar resultados en MySQL
-        db_results = []
-        summaries = []
-        for row in rows:
-            detalle_url = row.get("__detail_url__")
-            sr = insert_result(session, row, detalle_url)
-            db_results.append(sr)
-            # Insertar resumen con campos exactos del HTML
-            summaries.append(insert_summary_row(session, row))
-        session.commit()
-        print(f"Resultados insertados en rug_results: {len(db_results)}")
-        print(f"Resúmenes insertados en rug_summary: {len(summaries)}")
+        # Crear bot y loguear sólo si es necesario consultar sitio
+        bot = RUGBot(headless=cfg.headless, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=cfg.record, fast_mode=cfg.fast_mode)
+        try:
+            logged = bot.login(cfg.rug_username, cfg.rug_password, allow_manual=True)
+            if not logged:
+                raise RuntimeError("No fue posible iniciar sesión (ni manual ni automático).")
 
-        # Scrapeo de detalle por cada resultado que tenga URL
-        details_count = 0
-        structured_details_count = 0
-        cobros_total = 0
-        for sr in db_results:
-            if not sr.detalle_url:
-                continue
-            try:
-                detail_dict = bot.scrape_detail_page(sr.detalle_url)
-                insert_detail(session, sr.id, detail_dict)
-                # Extraer e insertar detalle estructurado
+            # Ejecutar la consulta
+            if search_mode == "folio":
+                rows = bot.search_by_folio(folio)
+                print(f"Resultados encontrados: {len(rows)}")
+            elif search_mode == "otorgante":
+                rows = bot.search_by_otorgante(otorgante)
+                print(f"Resultados encontrados: {len(rows)}")
+            else:
+                rows = bot.search_by_desc_bienes(desc_bienes)
+                print(f"Resultados encontrados: {len(rows)}")
+
+            # Guardar resultados en MySQL
+            db_results = []
+            summaries = []
+            for row in rows:
+                detalle_url = row.get("__detail_url") or row.get("__detail_url__")
+                sr = insert_result(session, row, detalle_url)
+                db_results.append(sr)
+                # Upsert en rug_summary por llave (numero_garantia, numero_operacion, tipo_operacion)
+                summaries.append(upsert_summary_row(session, row))
+            session.commit()
+            print(f"Resultados insertados en rug_results: {len(db_results)}")
+            print(f"Resúmenes actualizados/insertados en rug_summary: {len(summaries)}")
+
+            # Scrapeo de detalle por cada resultado que tenga URL
+            details_count = 0
+            structured_details_count = 0
+            cobros_total = 0
+            for sr in db_results:
+                if not sr.detalle_url:
+                    continue
                 try:
-                    struct_dict = bot.scrape_detail_structured(sr.detalle_url)
-                    insert_detail_structured(session, sr.id, struct_dict)
-                    # Parsear e insertar cobros de descripcion_bienes si existe
+                    detail_dict = bot.scrape_detail_page(sr.detalle_url)
+                    insert_detail(session, sr.id, detail_dict)
+                    # Extraer e upsert detalle estructurado
                     try:
-                        cobros_items = bot.parse_cobros_from_descripcion(struct_dict.get('descripcion_bienes'))
-                        if cobros_items:
-                            insert_cobro_items(session, sr.id, cobros_items)
-                            cobros_total += len(cobros_items)
-                    except Exception as e3:
-                        print(f"[WARN] Cobros parsing falló para id={sr.id}: {e3}")
-                    structured_details_count += 1
-                except Exception as e2:
-                    # Si falla el estructurado, conservamos el raw
-                    print(f"[WARN] Estructurado falló para id={sr.id}: {e2}")
-                session.commit()
-                details_count += 1
-            except Exception as e:
-                session.rollback()
-                print(f"[WARN] Falló detalle para id={sr.id} url={sr.detalle_url}: {e}")
+                        struct_dict = bot.scrape_detail_structured(sr.detalle_url)
+                        upsert_detail_structured(session, sr.id, struct_dict)
+                        # Parsear e insertar cobros de descripcion_bienes si existe
+                        try:
+                            cobros_items = bot.parse_cobros_from_descripcion(struct_dict.get('descripcion_bienes'))
+                            if cobros_items:
+                                insert_cobro_items(session, sr.id, cobros_items)
+                                cobros_total += len(cobros_items)
+                        except Exception as e3:
+                            print(f"[WARN] Cobros parsing falló para id={sr.id}: {e3}")
+                        structured_details_count += 1
+                    except Exception as e2:
+                        # Si falla el estructurado, conservamos el raw
+                        print(f"[WARN] Estructurado falló para id={sr.id}: {e2}")
+                    session.commit()
+                    details_count += 1
+                except Exception as e:
+                    session.rollback()
+                    print(f"[WARN] Falló detalle para id={sr.id} url={sr.detalle_url}: {e}")
 
-        print(f"Detalles insertados en rug_details: {details_count}")
-        print(f"Detalles estructurados insertados en rug_detail_structured: {structured_details_count}")
-        print(f"Cobros identificados e insertados en rug_detail_cobros: {cobros_total}")
+            print(f"Detalles insertados en rug_details: {details_count}")
+            print(f"Detalles estructurados actualizados/insertados en rug_detail_structured: {structured_details_count}")
+            print(f"Cobros identificados e insertados en rug_detail_cobros: {cobros_total}")
 
-    finally:
-        bot.close()
+        finally:
+            bot.close()
 
 
 def main():
