@@ -912,6 +912,10 @@ class RUGBot:
                 calc_pages = math.ceil(total_records / page_size)
                 if calc_pages > max_page:
                     max_page = calc_pages
+            try:
+                print(f"[INFO] Total de páginas de la búsqueda: {max_page}")
+            except Exception:
+                pass
         except Exception:
             pass
 
@@ -982,6 +986,10 @@ class RUGBot:
                     pass
             agg.extend(rows)
 
+        try:
+            print("[INFO] Paginación completada.")
+        except Exception:
+            pass
         return agg
 
     def _resolve_app_url(self, href: str | None) -> str | None:

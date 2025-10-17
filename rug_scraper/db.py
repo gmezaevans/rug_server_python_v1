@@ -17,6 +17,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from sqlalchemy import and_
+from sqlalchemy.dialects.mysql import MEDIUMTEXT
 
 
 Base = declarative_base()
@@ -77,7 +78,7 @@ class DetailStructured(Base):
     acto_fecha_celebracion = Column(String(128), nullable=True)
     monto_maximo_garantizado = Column(String(128), nullable=True)
     bienes_objeto = Column(Text, nullable=True)
-    descripcion_bienes = Column(Text, nullable=True)
+    descripcion_bienes = Column(MEDIUMTEXT, nullable=True)
     obligacion_texto = Column(Text, nullable=True)
     obligacion_fecha_celebracion = Column(String(128), nullable=True)
     obligacion_fecha_terminacion = Column(String(128), nullable=True)
@@ -162,6 +163,20 @@ class VINUpload(Base):
         return f"<VINUpload id={self.id} batch_folio={self.batch_folio} vin={self.vin}>"
 
 
+class DetailVin(Base):
+    __tablename__ = "rug_detail_vins"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    result_id = Column(Integer, ForeignKey("rug_results.id", ondelete="CASCADE"), nullable=False)
+    vin = Column(String(32), nullable=False, index=True)
+    line_index = Column(Integer, nullable=True)
+    line_text = Column(Text, nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<DetailVin id={self.id} result_id={self.result_id} vin={self.vin}>"
+
+
 def make_engine(db_url: str):
     return create_engine(db_url, pool_pre_ping=True, future=True)
 
@@ -194,6 +209,23 @@ def ensure_extra_columns(engine):
                 res = conn.execute(text("SHOW COLUMNS FROM rug_detail_structured LIKE 'descripcion_bienes_procesada'"))
                 if res.fetchone() is None:
                     conn.execute(text("ALTER TABLE rug_detail_structured ADD COLUMN descripcion_bienes_procesada TINYINT(1) NOT NULL DEFAULT 0"))
+            except Exception:
+                pass
+            # Asegurar tamaño de descripcion_bienes como MEDIUMTEXT para evitar DataError 1406
+            try:
+                res = conn.execute(text("SHOW COLUMNS FROM rug_detail_structured LIKE 'descripcion_bienes'"))
+                row = res.fetchone()
+                col_type = None
+                try:
+                    col_type = row._mapping.get('Type') if row is not None else None
+                except Exception:
+                    try:
+                        col_type = row[1] if row is not None else None
+                    except Exception:
+                        col_type = None
+                low = (col_type or '').lower()
+                if (not low) or (low in ("text", "tinytext")) or low.startswith("varchar"):
+                    conn.execute(text("ALTER TABLE rug_detail_structured MODIFY COLUMN descripcion_bienes MEDIUMTEXT NULL"))
             except Exception:
                 pass
     except Exception:
@@ -795,3 +827,247 @@ def update_vin_match_fields(
         r.matched_fecha_asiento = clamp(match.get("fecha_asiento"), 128)
     session.flush()
     return len(rows)
+
+
+def _get_mysql_version(engine) -> tuple[int, int, str | None]:
+    """Obtiene versión de MySQL (major, minor, texto). Si falla, devuelve (0,0,None)."""
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(text("SELECT VERSION()")).fetchone()
+            if not row:
+                return (0, 0, None)
+            ver = str(row[0])
+            try:
+                base = ver.split('-')[0]
+                parts = base.split('.')
+                major = int(parts[0]) if len(parts) > 0 else 0
+                minor = int(parts[1]) if len(parts) > 1 else 0
+                return (major, minor, ver)
+            except Exception:
+                return (0, 0, ver)
+    except Exception:
+        return (0, 0, None)
+
+
+def ensure_vin_merge_procedure(engine) -> bool:
+    """Crea (o recrea) el procedimiento sp_update_vin_matches para actualizar vin_uploads.matched_*.
+    Usa ventanas si MySQL >= 8.0; en 5.7 aplica anti-join con desempate por id.
+    Devuelve True si el procedimiento existe al final, False en caso contrario.
+    """
+    major, minor, ver_text = _get_mysql_version(engine)
+    # Tratar MariaDB aparte: aunque pueda tener funciones similares, evitamos CTE/ventanas por compatibilidad
+    is_mariadb = bool(ver_text and ('mariadb' in ver_text.lower()))
+    is_v8 = (major >= 8) and (not is_mariadb)
+
+    # Procedimiento para MySQL 8.0 (usa ROW_NUMBER() y REGEXP_REPLACE para normalizar)
+    proc_v8 = (
+        "DROP PROCEDURE IF EXISTS sp_update_vin_matches;\n"
+        "CREATE PROCEDURE sp_update_vin_matches(IN p_batch_folio VARCHAR(64))\n"
+        "BEGIN\n"
+        "  DROP TEMPORARY TABLE IF EXISTS tmp_vin_matches;\n"
+        "  CREATE TEMPORARY TABLE tmp_vin_matches (\n"
+        "    batch_folio VARCHAR(64),\n"
+        "    vin VARCHAR(64),\n"
+        "    numero_garantia VARCHAR(64),\n"
+        "    fecha_inscripcion VARCHAR(128),\n"
+        "    fecha_ultimo_asiento VARCHAR(128),\n"
+        "    nombre_acreedor VARCHAR(512),\n"
+        "    nombre_otorgante VARCHAR(512),\n"
+        "    fecha_asiento VARCHAR(128)\n"
+        "  );\n"
+        "\n"
+        "  INSERT INTO tmp_vin_matches (batch_folio, vin, numero_garantia, fecha_inscripcion, fecha_ultimo_asiento, nombre_acreedor, nombre_otorgante, fecha_asiento)\n"
+        "  SELECT batch_folio, vin, numero_garantia, fecha_inscripcion, fecha_ultimo_asiento, nombre_acreedor, nombre_otorgante, fecha_asiento\n"
+        "  FROM (\n"
+        "    SELECT v.batch_folio AS batch_folio, v.vin AS vin,\n"
+        "           rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
+        "           rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento,\n"
+        "           ROW_NUMBER() OVER (\n"
+        "             PARTITION BY v.batch_folio, v.vin\n"
+        "             ORDER BY COALESCE(\n"
+        "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+        "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+        "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+        "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+        "               STR_TO_DATE(rds.fecha_asiento, '%%Y-%%m-%%d'),\n"
+        "               STR_TO_DATE(rds.fecha_asiento, '%%d/%%m/%%Y'),\n"
+        "               STR_TO_DATE(rds.fecha_asiento, '%%d-%%m-%%Y'),\n"
+        "               STR_TO_DATE(rds.fecha_asiento, '%%Y/%%m/%%d')\n"
+        "             ) DESC, rds.numero_garantia DESC\n"
+        "           ) AS rn\n"
+        "    FROM vin_uploads v\n"
+        "    JOIN rug_detail_structured rds\n"
+        "      ON rds.descripcion_bienes IS NOT NULL\n"
+        "     AND v.vin IS NOT NULL\n"
+        "     AND REGEXP_REPLACE(LOWER(rds.descripcion_bienes), '[^a-z0-9]', '')\n"
+        "         LIKE CONCAT('%%', LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17), '%%')\n"
+        "    WHERE v.batch_folio = p_batch_folio\n"
+        "  ) AS ranked\n"
+        "  WHERE rn = 1;\n"
+        "\n"
+        "  UPDATE vin_uploads v\n"
+        "  JOIN tmp_vin_matches m\n"
+        "    ON v.batch_folio = m.batch_folio AND v.vin = m.vin\n"
+        "  SET v.matched_numero_garantia = m.numero_garantia,\n"
+        "      v.matched_fecha_inscripcion = m.fecha_inscripcion,\n"
+        "      v.matched_fecha_ultimo_asiento = m.fecha_ultimo_asiento,\n"
+        "      v.matched_nombre_acreedor = m.nombre_acreedor,\n"
+        "      v.matched_nombre_otorgante = m.nombre_otorgante,\n"
+        "      v.matched_fecha_asiento = m.fecha_asiento\n"
+        "  WHERE v.batch_folio = p_batch_folio;\n"
+        "\n"
+        "  SELECT ROW_COUNT() AS affected_rows;\n"
+        "END;\n"
+    )
+
+    # Procedimiento para MySQL 5.7 (anti-join con desempate por id y normalización via REPLACE)
+    proc_v57 = (
+        "DROP PROCEDURE IF EXISTS sp_update_vin_matches;\n"
+        "CREATE PROCEDURE sp_update_vin_matches(IN p_batch_folio VARCHAR(64))\n"
+        "BEGIN\n"
+        "  DROP TEMPORARY TABLE IF EXISTS tmp_vin_matches;\n"
+        "  CREATE TEMPORARY TABLE tmp_vin_matches\n"
+        "  SELECT v.batch_folio AS batch_folio, v.vin AS vin,\n"
+        "         rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
+        "         rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento\n"
+        "  FROM vin_uploads v\n"
+        "  JOIN rug_detail_structured rds\n"
+        "    ON rds.descripcion_bienes IS NOT NULL\n"
+        "   AND v.vin IS NOT NULL\n"
+        "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
+        "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+        "  LEFT JOIN rug_detail_structured rds2\n"
+        "    ON rds2.descripcion_bienes IS NOT NULL\n"
+        "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds2.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
+        "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+        "   AND (\n"
+        "        COALESCE(\n"
+        "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+        "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+        "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+        "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+        "          STR_TO_DATE(rds2.fecha_asiento, '%%Y-%%m-%%d'),\n"
+        "          STR_TO_DATE(rds2.fecha_asiento, '%%d/%%m/%%Y'),\n"
+        "          STR_TO_DATE(rds2.fecha_asiento, '%%d-%%m-%%Y'),\n"
+        "          STR_TO_DATE(rds2.fecha_asiento, '%%Y/%%m/%%d')\n"
+        "        )\n"
+        "        > COALESCE(\n"
+        "          STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+        "          STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+        "          STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+        "          STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+        "          STR_TO_DATE(rds.fecha_asiento, '%%Y-%%m-%%d'),\n"
+        "          STR_TO_DATE(rds.fecha_asiento, '%%d/%%m/%%Y'),\n"
+        "          STR_TO_DATE(rds.fecha_asiento, '%%d-%%m-%%Y'),\n"
+        "          STR_TO_DATE(rds.fecha_asiento, '%%Y/%%m/%%d')\n"
+        "        )\n"
+        "        OR (\n"
+        "          COALESCE(\n"
+        "            STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+        "            STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+        "            STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+        "            STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+        "            STR_TO_DATE(rds2.fecha_asiento, '%%Y-%%m-%%d'),\n"
+        "            STR_TO_DATE(rds2.fecha_asiento, '%%d/%%m/%%Y'),\n"
+        "            STR_TO_DATE(rds2.fecha_asiento, '%%d-%%m-%%Y'),\n"
+        "            STR_TO_DATE(rds2.fecha_asiento, '%%Y/%%m/%%d')\n"
+        "          ) = COALESCE(\n"
+        "            STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+        "            STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+        "            STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+        "            STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+        "            STR_TO_DATE(rds.fecha_asiento, '%%Y-%%m-%%d'),\n"
+        "            STR_TO_DATE(rds.fecha_asiento, '%%d/%%m/%%Y'),\n"
+        "            STR_TO_DATE(rds.fecha_asiento, '%%d-%%m-%%Y'),\n"
+        "            STR_TO_DATE(rds.fecha_asiento, '%%Y/%%m/%%d')\n"
+        "          )\n"
+        "          AND rds2.id > rds.id\n"
+        "        )\n"
+        "   )\n"
+        "  WHERE v.batch_folio = p_batch_folio AND rds2.id IS NULL;\n"
+        "\n"
+        "  UPDATE vin_uploads v\n"
+        "  JOIN tmp_vin_matches m\n"
+        "    ON v.batch_folio = m.batch_folio AND v.vin = m.vin\n"
+        "  SET v.matched_numero_garantia = m.numero_garantia,\n"
+        "      v.matched_fecha_inscripcion = m.fecha_inscripcion,\n"
+        "      v.matched_fecha_ultimo_asiento = m.fecha_ultimo_asiento,\n"
+        "      v.matched_nombre_acreedor = m.nombre_acreedor,\n"
+        "      v.matched_nombre_otorgante = m.nombre_otorgante,\n"
+        "      v.matched_fecha_asiento = m.fecha_asiento\n"
+        "  WHERE v.batch_folio = p_batch_folio;\n"
+        "\n"
+        "  SELECT ROW_COUNT() AS affected_rows;\n"
+        "END;\n"
+    )
+
+    ddl = proc_v8 if is_v8 else proc_v57
+    # Ayuda visual
+    try:
+        print(f"[INFO] Creando sp_update_vin_matches en servidor '{ver_text}' usando variante: {'MySQL8' if is_v8 else 'MySQL5.7/MariaDB'}")
+    except Exception:
+        pass
+    # Ejecutar siempre en dos pasos para evitar problemas de múltiples sentencias
+    try:
+        with engine.begin() as conn:
+            conn.exec_driver_sql("DROP PROCEDURE IF EXISTS sp_update_vin_matches")
+        with engine.begin() as conn:
+            parts = ddl.split("CREATE PROCEDURE", 1)
+            if len(parts) == 2:
+                conn.exec_driver_sql("CREATE PROCEDURE" + parts[1])
+            else:
+                raise RuntimeError("DDL inesperado para CREATE PROCEDURE")
+    except Exception as e2:
+        try:
+            print(f"[WARN] No se pudo crear sp_update_vin_matches. Error: {e2}")
+        except Exception:
+            pass
+    # Verificar existencia
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(text(
+                "SELECT ROUTINE_NAME FROM information_schema.routines WHERE ROUTINE_SCHEMA=DATABASE() AND ROUTINE_NAME='sp_update_vin_matches'"
+            )).fetchone()
+            exists = row is not None
+            if not exists:
+                try:
+                    print("[WARN] sp_update_vin_matches no aparece en information_schema.routines tras creación.")
+                except Exception:
+                    pass
+            return exists
+    except Exception:
+        return False
+
+
+def call_vin_merge_procedure(engine, batch_folio: str) -> int:
+    """Invoca sp_update_vin_matches y retorna filas afectadas (ROW_COUNT)."""
+    try:
+        with engine.begin() as conn:
+            res = conn.execute(text("CALL sp_update_vin_matches(:folio)"), {"folio": batch_folio})
+            try:
+                row = res.fetchone()
+                if row and 'affected_rows' in res.keys():
+                    return int(row[res.keys().index('affected_rows')])
+                # fallback: primer valor
+                if row and len(row) > 0:
+                    return int(row[0])
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return 0
+
+
+def insert_vin_items(session, result_id: int, items: list[dict]) -> list[DetailVin]:
+    created: list[DetailVin] = []
+    for it in items or []:
+        dv = DetailVin(
+            result_id=result_id,
+            vin=(it.get("vin") or "").strip().upper(),
+            line_index=it.get("line_index"),
+            line_text=it.get("line_text"),
+        )
+        session.add(dv)
+        created.append(dv)
+    session.flush()
+    return created
