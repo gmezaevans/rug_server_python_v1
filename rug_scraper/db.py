@@ -12,6 +12,8 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     func,
+    Boolean,
+    text,
 )
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from sqlalchemy import and_
@@ -81,6 +83,7 @@ class DetailStructured(Base):
     obligacion_fecha_terminacion = Column(String(128), nullable=True)
     terminos_obligacion = Column(Text, nullable=True)
     historico_json = Column(Text, nullable=True)
+    descripcion_bienes_procesada = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
     def __repr__(self) -> str:
@@ -127,10 +130,36 @@ class ResultSummary(Base):
     operacion_url = Column(Text, nullable=True)
     detalle_url = Column(Text, nullable=True)
     raw_json = Column(Text, nullable=False)
+    detalle_procesado = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
     def __repr__(self) -> str:
         return f"<ResultSummary id={self.id} folio_electronico={self.folio_electronico}>"
+
+
+class VINUpload(Base):
+    __tablename__ = "vin_uploads"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    batch_folio = Column(String(64), nullable=False, index=True)
+    dealer_brand = Column(String(128), nullable=True)
+    manufacturer = Column(String(128), nullable=True)
+    model = Column(String(128), nullable=True)
+    model_year = Column(String(32), nullable=True)
+    origination_state_dealer = Column(String(128), nullable=True)
+    customer_state = Column(String(128), nullable=True)
+    vin = Column(String(64), nullable=True, index=True)
+    # Campos de resultado (se guardan en la misma tabla)
+    matched_numero_garantia = Column(String(64), nullable=True)
+    matched_fecha_inscripcion = Column(String(128), nullable=True)
+    matched_fecha_ultimo_asiento = Column(String(128), nullable=True)
+    matched_nombre_acreedor = Column(String(512), nullable=True)
+    matched_nombre_otorgante = Column(String(512), nullable=True)
+    matched_fecha_asiento = Column(String(128), nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<VINUpload id={self.id} batch_folio={self.batch_folio} vin={self.vin}>"
 
 
 def make_engine(db_url: str):
@@ -143,6 +172,105 @@ def make_session(engine):
 
 def ensure_schema(engine):
     Base.metadata.create_all(engine)
+
+
+def ensure_extra_columns(engine):
+    """Asegura columnas nuevas en tablas existentes (MySQL).
+    Añade:
+      - rug_summary.detalle_procesado TINYINT(1) DEFAULT 0 NOT NULL
+      - rug_detail_structured.descripcion_bienes_procesada TINYINT(1) DEFAULT 0 NOT NULL
+    """
+    try:
+        with engine.connect() as conn:
+            # rug_summary.detalle_procesado
+            try:
+                res = conn.execute(text("SHOW COLUMNS FROM rug_summary LIKE 'detalle_procesado'"))
+                if res.fetchone() is None:
+                    conn.execute(text("ALTER TABLE rug_summary ADD COLUMN detalle_procesado TINYINT(1) NOT NULL DEFAULT 0"))
+            except Exception:
+                pass
+            # rug_detail_structured.descripcion_bienes_procesada
+            try:
+                res = conn.execute(text("SHOW COLUMNS FROM rug_detail_structured LIKE 'descripcion_bienes_procesada'"))
+                if res.fetchone() is None:
+                    conn.execute(text("ALTER TABLE rug_detail_structured ADD COLUMN descripcion_bienes_procesada TINYINT(1) NOT NULL DEFAULT 0"))
+            except Exception:
+                pass
+    except Exception:
+        # Si falla (dialecto distinto o privilegios), continuar sin bloquear
+        pass
+
+
+def ensure_vin_uploads_extra_columns(engine):
+    """Asegura columnas de coincidencias en vin_uploads (si ya existía la tabla).
+    Añade: matched_* para guardar resultados en la misma tabla.
+    """
+    try:
+        with engine.connect() as conn:
+            cols = {
+                "matched_numero_garantia": "VARCHAR(64)",
+                "matched_fecha_inscripcion": "VARCHAR(128)",
+                "matched_fecha_ultimo_asiento": "VARCHAR(128)",
+                "matched_nombre_acreedor": "VARCHAR(512)",
+                "matched_nombre_otorgante": "VARCHAR(512)",
+                "matched_fecha_asiento": "VARCHAR(128)",
+            }
+            for name, ddl in cols.items():
+                try:
+                    res = conn.execute(text(f"SHOW COLUMNS FROM vin_uploads LIKE '{name}'"))
+                    if res.fetchone() is None:
+                        conn.execute(text(f"ALTER TABLE vin_uploads ADD COLUMN {name} {ddl} NULL"))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+
+def structured_exists_for_garantia(session, numero_garantia: str | None) -> bool:
+    if not numero_garantia:
+        return False
+    try:
+        return session.query(DetailStructured.id).filter(DetailStructured.numero_garantia == numero_garantia).first() is not None
+    except Exception:
+        return False
+
+
+def mark_summary_processed_by_garantia(session, numero_garantia: str | None) -> int:
+    """Marca como procesado el detalle para todos los resúmenes con el mismo número de garantía.
+    Retorna cuántas filas se marcaron.
+    """
+    if not numero_garantia:
+        return 0
+    try:
+        rows = session.query(ResultSummary).filter(ResultSummary.numero_garantia == numero_garantia).all()
+        cnt = 0
+        for r in rows:
+            if not r.detalle_procesado:
+                r.detalle_procesado = True
+                cnt += 1
+        session.flush()
+        return cnt
+    except Exception:
+        return 0
+
+
+def mark_descripcion_bienes_procesada(session, numero_garantia: str | None) -> int:
+    """Marca como procesada la descripción de bienes para todos los detalles estructurados de la garantía.
+    Retorna cuántas filas se marcaron.
+    """
+    if not numero_garantia:
+        return 0
+    try:
+        rows = session.query(DetailStructured).filter(DetailStructured.numero_garantia == numero_garantia).all()
+        cnt = 0
+        for ds in rows:
+            if not ds.descripcion_bienes_procesada:
+                ds.descripcion_bienes_procesada = True
+                cnt += 1
+        session.flush()
+        return cnt
+    except Exception:
+        return 0
 
 
 def insert_result(session, row_dict: dict, detalle_url: str | None) -> SearchResult:
@@ -318,17 +446,38 @@ def insert_summary_row(session, row_dict: dict) -> ResultSummary:
     operacion_url = row_dict.get("__operacion_url__")
     detalle_url = row_dict.get("__detail_url__")
 
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    def clean_url(u: str | None) -> str | None:
+        if not u:
+            return None
+        try:
+            u2 = str(u).strip()
+            # remover comillas invertidas que puedan venir del origen
+            if u2.startswith("`") and u2.endswith("`"):
+                u2 = u2[1:-1].strip()
+            return u2
+        except Exception:
+            return u
+
     rs = ResultSummary(
-        numero_garantia=numero_garantia,
-        numero_operacion=numero_operacion,
-        tipo_operacion=tipo_operacion,
-        otorgante=otorgante,
-        folio_electronico=folio_electronico,
-        fecha_inscripcion=fecha_inscripcion,
-        tipo_bienes_muebles=tipo_bienes_muebles,
-        operacion_text=operacion_text,
-        operacion_url=operacion_url,
-        detalle_url=detalle_url,
+        numero_garantia=clamp(numero_garantia, 64),
+        numero_operacion=clamp(numero_operacion, 64),
+        tipo_operacion=clamp(tipo_operacion, 128),
+        otorgante=clamp(otorgante, 512),
+        folio_electronico=clamp(folio_electronico, 64),
+        fecha_inscripcion=clamp(fecha_inscripcion, 128),
+        tipo_bienes_muebles=clamp(tipo_bienes_muebles, 256),
+        operacion_text=clamp(operacion_text, 128),
+        operacion_url=clean_url(operacion_url),
+        detalle_url=clean_url(detalle_url),
         raw_json=json.dumps(row_dict, ensure_ascii=False),
     )
     session.add(rs)
@@ -396,17 +545,122 @@ def upsert_summary_row(session, row_dict: dict) -> ResultSummary:
     operacion_url = row_dict.get("__operacion_url__")
     detalle_url = row_dict.get("__detail_url__")
 
-    existing.otorgante = otorgante
-    existing.folio_electronico = folio_electronico
-    existing.fecha_inscripcion = fecha_inscripcion
-    existing.tipo_bienes_muebles = tipo_bienes_muebles
-    existing.operacion_text = operacion_text
-    existing.operacion_url = operacion_url
-    existing.detalle_url = detalle_url
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    def clean_url(u: str | None) -> str | None:
+        if not u:
+            return None
+        try:
+            u2 = str(u).strip()
+            if u2.startswith("`") and u2.endswith("`"):
+                u2 = u2[1:-1].strip()
+            return u2
+        except Exception:
+            return u
+
+    existing.otorgante = clamp(otorgante, 512)
+    existing.folio_electronico = clamp(folio_electronico, 64)
+    existing.fecha_inscripcion = clamp(fecha_inscripcion, 128)
+    existing.tipo_bienes_muebles = clamp(tipo_bienes_muebles, 256)
+    existing.operacion_text = clamp(operacion_text, 128)
+    existing.operacion_url = clean_url(operacion_url)
+    existing.detalle_url = clean_url(detalle_url)
     existing.raw_json = json.dumps(row_dict, ensure_ascii=False)
     session.flush()
     return existing
 
+
+def find_result_by_detalle_url(session, detalle_url: str | None) -> SearchResult | None:
+    """Busca un SearchResult existente por su detalle_url exacto."""
+    if not detalle_url:
+        return None
+    try:
+        return session.query(SearchResult).filter(SearchResult.detalle_url == detalle_url).first()
+    except Exception:
+        return None
+
+
+def insert_result_if_absent(session, row_dict: dict, detalle_url: str | None) -> SearchResult | None:
+    """Inserta en rug_results solo si no existe un registro con el mismo detalle_url."""
+    existing = find_result_by_detalle_url(session, detalle_url)
+    if existing:
+        return None
+    return insert_result(session, row_dict, detalle_url)
+
+
+def _extract_summary_keys(row_dict: dict) -> tuple[str | None, str | None, str | None]:
+    """Extrae (numero_garantia, numero_operacion, tipo_operacion) con heurísticas de encabezados."""
+    def strip_accents(s: str) -> str:
+        try:
+            import unicodedata
+            return ''.join(c for c in unicodedata.normalize('NFD', s or '') if unicodedata.category(c) != 'Mn')
+        except Exception:
+            return s or ''
+
+    def normalize(k: str):
+        return strip_accents((k or "").strip().lower())
+
+    def contains_all(nk: str, tokens):
+        for t in tokens:
+            if isinstance(t, tuple):
+                if not any(x in nk for x in t):
+                    return False
+            else:
+                if t not in nk:
+                    return False
+        return True
+
+    index = {normalize(k): v for k, v in row_dict.items()}
+
+    def pick(*tokens):
+        for nk, v in index.items():
+            if contains_all(nk, tokens):
+                return v
+        return None
+
+    numero_garantia = pick(("numero", "número"), "garant")
+    numero_operacion = pick(("numero", "número"), ("operacion", "operación"))
+    tipo_operacion = pick("tipo", ("operacion", "operación"))
+    return numero_garantia, numero_operacion, tipo_operacion
+
+
+def insert_summary_row_if_absent(session, row_dict: dict) -> ResultSummary | None:
+    """Inserta en rug_summary solo si no existe por (numero_garantia, numero_operacion, tipo_operacion)."""
+    numero_garantia, numero_operacion, tipo_operacion = _extract_summary_keys(row_dict)
+    if numero_garantia and numero_operacion and tipo_operacion:
+        existing = session.query(ResultSummary).filter(
+            and_(
+                ResultSummary.numero_garantia == numero_garantia,
+                ResultSummary.numero_operacion == numero_operacion,
+                ResultSummary.tipo_operacion == tipo_operacion,
+            )
+        ).first()
+        if existing:
+            return None
+    return insert_summary_row(session, row_dict)
+
+
+def insert_detail_structured_if_absent(session, result_id: int, detail_dict: dict) -> DetailStructured | None:
+    """Inserta detalle estructurado solo si no existe por (numero_garantia, fecha_inscripcion)."""
+    numero_garantia = detail_dict.get("numero_garantia")
+    fecha_inscripcion = detail_dict.get("fecha_inscripcion")
+    if numero_garantia and fecha_inscripcion:
+        existing = session.query(DetailStructured).filter(
+            and_(
+                DetailStructured.numero_garantia == numero_garantia,
+                DetailStructured.fecha_inscripcion == fecha_inscripcion,
+            )
+        ).first()
+        if existing:
+            return None
+    return insert_detail_structured(session, result_id, detail_dict)
 
 def upsert_detail_structured(session, result_id: int, detail_dict: dict) -> DetailStructured:
     """Inserta o actualiza detalle estructurado por (numero_garantia, fecha_inscripcion)."""
@@ -473,3 +727,71 @@ def find_summary_by_otorgante(session, otorgante: str, limit: int | None = None)
     if limit:
         q = q.limit(limit)
     return q.all()
+
+
+def insert_vin_uploads(session, batch_folio: str, rows: list[dict]) -> int:
+    """Inserta filas del Excel en la tabla vin_uploads, asignando el mismo batch_folio.
+    Espera llaves: dealer_brand, manufacturer, model, model_year, origination_state_dealer, customer_state, vin.
+    Devuelve el número de filas insertadas.
+    """
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    inserted = 0
+    for r in rows:
+        obj = VINUpload(
+            batch_folio=clamp(batch_folio, 64) or "",
+            dealer_brand=clamp(r.get("dealer_brand"), 128),
+            manufacturer=clamp(r.get("manufacturer"), 128),
+            model=clamp(r.get("model"), 128),
+            model_year=clamp(r.get("model_year"), 32),
+            origination_state_dealer=clamp(r.get("origination_state_dealer"), 128),
+            customer_state=clamp(r.get("customer_state"), 128),
+            vin=clamp(r.get("vin"), 64),
+        )
+        session.add(obj)
+        inserted += 1
+    session.flush()
+    return inserted
+
+
+def update_vin_match_fields(
+    session,
+    batch_folio: str,
+    vin: str,
+    match: dict,
+) -> int:
+    """Actualiza campos matched_* en vin_uploads para un VIN dentro de un batch.
+    Devuelve número de filas afectadas.
+    match espera llaves: numero_garantia, fecha_inscripcion, fecha_ultimo_asiento,
+    nombre_acreedor, nombre_otorgante, fecha_asiento.
+    """
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    rows = (
+        session.query(VINUpload)
+        .filter(VINUpload.batch_folio == batch_folio, VINUpload.vin == vin)
+        .all()
+    )
+    for r in rows:
+        r.matched_numero_garantia = clamp(match.get("numero_garantia"), 64)
+        r.matched_fecha_inscripcion = clamp(match.get("fecha_inscripcion"), 128)
+        r.matched_fecha_ultimo_asiento = clamp(match.get("fecha_ultimo_asiento"), 128)
+        r.matched_nombre_acreedor = clamp(match.get("nombre_acreedor"), 512)
+        r.matched_nombre_otorgante = clamp(match.get("nombre_otorgante"), 512)
+        r.matched_fecha_asiento = clamp(match.get("fecha_asiento"), 128)
+    session.flush()
+    return len(rows)

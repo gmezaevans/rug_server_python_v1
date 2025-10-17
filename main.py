@@ -1,5 +1,6 @@
 import argparse
 import sys
+from datetime import datetime
 
 from rug_scraper.config import load_config
 from rug_scraper.db import (
@@ -84,15 +85,35 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
             # Guardar resultados en MySQL
             db_results = []
             summaries = []
+            failed_count = 0
             for row in rows:
                 detalle_url = row.get("__detail_url") or row.get("__detail_url__")
-                sr = insert_result(session, row, detalle_url)
-                db_results.append(sr)
-                # Upsert en rug_summary por llave (numero_garantia, numero_operacion, tipo_operacion)
-                summaries.append(upsert_summary_row(session, row))
-            session.commit()
+                try:
+                    sr = insert_result(session, row, detalle_url)
+                    db_results.append(sr)
+                    # Upsert en rug_summary por llave (numero_garantia, numero_operacion, tipo_operacion)
+                    summaries.append(upsert_summary_row(session, row))
+                    session.commit()
+                except Exception as e:
+                    session.rollback()
+                    failed_count += 1
+                    try:
+                        with open("failed_inserts.txt", "a", encoding="utf-8") as f:
+                            f.write(json.dumps({
+                                "ts": datetime.now().isoformat(),
+                                "stage": "persistencia_inicial",
+                                "error": str(e),
+                                "row": row,
+                                "detalle_url": detalle_url,
+                            }, ensure_ascii=False) + "\n")
+                    except Exception:
+                        pass
+                    print(f"[WARN] Falló inserción de resumen/result: {e}")
+                    continue
             print(f"Resultados insertados en rug_results: {len(db_results)}")
             print(f"Resúmenes actualizados/insertados en rug_summary: {len(summaries)}")
+            if failed_count:
+                print(f"[WARN] Filas fallidas en persistencia inicial: {failed_count} (ver failed_inserts.txt)")
 
             # Scrapeo de detalle por cada resultado que tenga URL
             details_count = 0

@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -9,14 +10,21 @@ from rug_scraper.db import (
     make_engine,
     make_session,
     ensure_schema,
+    ensure_extra_columns,
     insert_result,
+    insert_result_if_absent,
     insert_detail,
     upsert_summary_row,
+    insert_summary_row_if_absent,
     upsert_detail_structured,
+    insert_detail_structured_if_absent,
     insert_cobro_items,
     find_structured_by_desc,
     find_summary_by_folio,
     find_summary_by_otorgante,
+    structured_exists_for_garantia,
+    mark_summary_processed_by_garantia,
+    mark_descripcion_bienes_procesada,
 )
 
 
@@ -27,6 +35,7 @@ class RugSession:
         # DB engine y esquema
         self.engine = make_engine(self.cfg.db_url)
         ensure_schema(self.engine)
+        ensure_extra_columns(self.engine)
         try:
             self.bot = RUGBot(
                 headless=self.cfg.headless,
@@ -97,10 +106,11 @@ class RugSession:
             else:
                 raise ValueError("Modo de búsqueda no soportado")
 
-    def search_and_store(self, mode: str, value: str, store: bool = True, refresh: bool = False) -> dict:
-        """Busca y, si corresponde, realiza upserts en tablas. Pre-chequea DB para desc_bienes.
-        - Ahora la búsqueda en RUG se usa para hacer upsert; la consulta a tablas locales se expone por separado.
-        - Si store=True, inserta en rug_results y upserts en rug_summary y rug_detail_structured; también inserta cobros.
+    def search_and_store(self, mode: str, value: str, store: bool = True, refresh: bool = False, upsert: bool = True) -> dict:
+        """Busca y persiste según estrategia de escritura.
+        - Si store=True:
+          - upsert=True: inserta resultados, upserts en rug_summary y rug_detail_structured.
+          - upsert=False: inserta solo si no existe (ignora duplicados) en resultados, resumen y estructurado.
         """
         session = make_session(self.engine)
         # Refresh efectivo: el parámetro del request o el flag global de config
@@ -118,46 +128,116 @@ class RugSession:
             else:
                 raise ValueError("Modo de búsqueda no soportado")
 
-            resp = {"ok": True, "count": len(rows), "results": rows, "refresh_forced": effective_refresh}
+            resp = {"ok": True, "count": len(rows), "results": rows, "refresh_forced": effective_refresh, "upsert": bool(upsert)}
             if not store:
                 return resp
 
             # Persistencia
             db_results = []
             summaries = []
-            try:
-                for row in rows:
-                    detalle_url = row.get("__detail_url") or row.get("__detail_url__")
-                    sr = insert_result(session, row, detalle_url)
-                    db_results.append(sr)
-                    summaries.append(upsert_summary_row(session, row))
-                session.commit()
-            except Exception as e:
-                session.rollback()
-                resp["error_insert"] = str(e)
-                return resp
+            failed_count = 0
+            results_skipped = 0
+            summaries_skipped = 0
+            summary_by_detalle = {}
+            # Inserción por fila con hospital (guardar y continuar)
+            for row in rows:
+                detalle_url = row.get("__detail_url") or row.get("__detail_url__")
+                try:
+                    if upsert:
+                        sr = insert_result(session, row, detalle_url)
+                        db_results.append(sr)
+                        s = upsert_summary_row(session, row)
+                        summaries.append(s)
+                        if s.detalle_url:
+                            summary_by_detalle[str(s.detalle_url)] = s
+                    else:
+                        sr = insert_result_if_absent(session, row, detalle_url)
+                        if sr is None:
+                            results_skipped += 1
+                        else:
+                            db_results.append(sr)
+                        s = insert_summary_row_if_absent(session, row)
+                        if s is None:
+                            summaries_skipped += 1
+                        else:
+                            summaries.append(s)
+                            if s.detalle_url:
+                                summary_by_detalle[str(s.detalle_url)] = s
+                    session.commit()
+                except Exception as e:
+                    # Revertir y registrar el fallo en un TXT, pero continuar
+                    session.rollback()
+                    failed_count += 1
+                    try:
+                        with open("failed_inserts.txt", "a", encoding="utf-8") as f:
+                            f.write(json.dumps({
+                                "ts": datetime.now().isoformat(),
+                                "mode": mode,
+                                "value": value,
+                                "stage": "persistencia_inicial",
+                                "error": str(e),
+                                "row": row,
+                                "detalle_url": detalle_url,
+                            }, ensure_ascii=False) + "\n")
+                    except Exception:
+                        pass
+                    continue
 
             # Detalles y estructurado
             details_count = 0
             structured_details_count = 0
             cobros_total = 0
+            structured_skipped = 0
+            details_skipped_by_garantia = 0
             for sr in db_results:
                 if not sr.detalle_url:
+                    continue
+                # Si ya tenemos detalle estructurado por número de garantía, no navegar al detalle
+                summary = summary_by_detalle.get(str(sr.detalle_url))
+                numero_garantia = getattr(summary, "numero_garantia", None) if summary else None
+                if numero_garantia and structured_exists_for_garantia(session, numero_garantia):
+                    try:
+                        mark_summary_processed_by_garantia(session, numero_garantia)
+                        session.commit()
+                    except Exception:
+                        session.rollback()
+                    details_skipped_by_garantia += 1
                     continue
                 try:
                     detail_dict = self.bot.scrape_detail_page(sr.detalle_url)
                     insert_detail(session, sr.id, detail_dict)
                     try:
                         struct_dict = self.bot.scrape_detail_structured(sr.detalle_url)
-                        upsert_detail_structured(session, sr.id, struct_dict)
+                        if upsert:
+                            upsert_detail_structured(session, sr.id, struct_dict)
+                            structured_details_count += 1
+                        else:
+                            ds = insert_detail_structured_if_absent(session, sr.id, struct_dict)
+                            if ds is None:
+                                structured_skipped += 1
+                            else:
+                                structured_details_count += 1
+                        # Marcar resumen como procesado por número de garantía
+                        try:
+                            num_gar = struct_dict.get("numero_garantia")
+                            if num_gar:
+                                mark_summary_processed_by_garantia(session, num_gar)
+                        except Exception:
+                            pass
                         try:
                             cobros_items = RUGBot.parse_cobros_from_descripcion(struct_dict.get("descripcion_bienes"))
                             if cobros_items:
                                 insert_cobro_items(session, sr.id, cobros_items)
                                 cobros_total += len(cobros_items)
+                            # Marcar descripcion_bienes como procesada (independiente de si hay cobros)
+                            try:
+                                num_gar = struct_dict.get("numero_garantia")
+                                if num_gar:
+                                    mark_descripcion_bienes_procesada(session, num_gar)
+                            except Exception:
+                                pass
                         except Exception:
                             pass
-                        structured_details_count += 1
                     except Exception:
                         pass
                     session.commit()
@@ -172,6 +252,11 @@ class RugSession:
                 "details_inserted": details_count,
                 "structured_upserts": structured_details_count,
                 "cobros_inserted": cobros_total,
+                "results_skipped_existing": results_skipped,
+                "summary_skipped_existing": summaries_skipped,
+                "structured_skipped_existing": structured_skipped,
+                "failed_inserts": failed_count,
+                "details_skipped_by_garantia": details_skipped_by_garantia,
             })
             return resp
 
@@ -276,6 +361,7 @@ class Handler(BaseHTTPRequestHandler):
             value = body.get("value") or ""
             store = body.get("store", True)
             refresh = body.get("refresh", False)
+            upsert = body.get("upsert", True)
             if not mode or not value:
                 return self._send_json({"ok": False, "error": "Body JSON debe incluir 'mode' y 'value'"}, status=400)
             # Antes de proceder, verifica estado de sesión y trata de recuperarla
@@ -283,7 +369,7 @@ class Handler(BaseHTTPRequestHandler):
             if not session.is_online():
                 return self._send_json({"ok": False, "online": False, "error": "Sesión offline: inicie sesión o verifique credenciales."}, status=503)
             try:
-                resp = session.search_and_store(mode, value, store=store, refresh=refresh)
+                resp = session.search_and_store(mode, value, store=store, refresh=refresh, upsert=upsert)
                 return self._send_json(resp)
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, status=500)

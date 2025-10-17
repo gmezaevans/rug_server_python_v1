@@ -880,19 +880,38 @@ class RUGBot:
                 pass
             agg.append(r)
 
-        # Construir mapa de páginas -> JS onclick
+        # Construir mapa de páginas -> JS onclick y deducir total de páginas desde pagBusquedaDwr(total,page,pageSize,...)
         mapping: dict[int, str] = {}
         max_page = cur_page
+        total_records = None
+        page_size = None
         try:
+            import math, re
             anchors = self.driver.find_elements(By.CSS_SELECTOR, ".pagination li a")
             for a in anchors:
                 txt = (a.text or "").strip()
                 onclick = a.get_attribute("onclick") or ""
+                # Mapear números visibles
                 if txt.isdigit() and "pagBusquedaDwr" in onclick:
                     num = int(txt)
                     mapping[num] = onclick
                     if num > max_page:
                         max_page = num
+                # Extraer parámetros globales desde cualquier anchor
+                if "pagBusquedaDwr" in onclick and (total_records is None or page_size is None):
+                    m = re.search(r"pagBusquedaDwr\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)", onclick)
+                    if m:
+                        try:
+                            total_records = int(m.group(1))
+                            page_size = int(m.group(3))
+                        except Exception:
+                            total_records = total_records
+                            page_size = page_size
+            # Si se logró extraer total/page_size, recalcular max_page con ese dato
+            if total_records and page_size:
+                calc_pages = math.ceil(total_records / page_size)
+                if calc_pages > max_page:
+                    max_page = calc_pages
         except Exception:
             pass
 
@@ -906,15 +925,31 @@ class RUGBot:
                 except Exception:
                     pass
             else:
-                # Fallback: usar enlace "Siguiente"
-                try:
-                    nxt = self.driver.find_element(By.XPATH, "//div[contains(@class,'pagination')]//a[contains(translate(normalize-space(.),'SIGUIENTEÁÉÍÓÚÜ','siguienteaéíóúü'),'siguiente')]")
-                    js = nxt.get_attribute("onclick") or ""
-                    if js:
-                        self.driver.execute_script(js)
-                        self._log_action('page_nav', {'to': page, 'strategy': 'next'})
-                except Exception:
-                    pass
+                # Fallback: invocar pagBusquedaDwr(total,page,pageSize,'') si tenemos parámetros
+                if total_records and page_size:
+                    try:
+                        self.driver.execute_script(f"pagBusquedaDwr({total_records},{page},{page_size},'')")
+                        self._log_action('page_nav', {'to': page, 'strategy': 'direct_function'})
+                    except Exception:
+                        # Último recurso: usar enlace "Siguiente"
+                        try:
+                            nxt = self.driver.find_element(By.XPATH, "//div[contains(@class,'pagination')]//a[contains(translate(normalize-space(.),'SIGUIENTEÁÉÍÓÚÜ','siguienteaéíóúü'),'siguiente')]")
+                            js = nxt.get_attribute("onclick") or ""
+                            if js:
+                                self.driver.execute_script(js)
+                                self._log_action('page_nav', {'to': page, 'strategy': 'next'})
+                        except Exception:
+                            pass
+                else:
+                    # Último recurso: usar enlace "Siguiente"
+                    try:
+                        nxt = self.driver.find_element(By.XPATH, "//div[contains(@class,'pagination')]//a[contains(translate(normalize-space(.),'SIGUIENTEÁÉÍÓÚÜ','siguienteaéíóúü'),'siguiente')]")
+                        js = nxt.get_attribute("onclick") or ""
+                        if js:
+                            self.driver.execute_script(js)
+                            self._log_action('page_nav', {'to': page, 'strategy': 'next'})
+                    except Exception:
+                        pass
 
             # Manejar posibles alertas del portal
             try:
