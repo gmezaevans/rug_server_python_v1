@@ -641,7 +641,8 @@ class RUGBot:
                 r['__search_folio__'] = folio
         except Exception:
             pass
-        return rows
+        # Recorrer paginación y acumular todas las páginas
+        return self._collect_all_pages(rows, tag_key="__search_folio__", tag_val=folio)
 
     def search_by_otorgante(self, otorgante: str) -> List[Dict]:
         if not self.navigate_to_search():
@@ -653,7 +654,8 @@ class RUGBot:
         if not self._click_search():
             print("No se encontró botón de búsqueda; intenta hacer clic manualmente en 'Buscar'. Esperando tabla de resultados...")
 
-        return self._parse_results_table()
+        rows = self._parse_results_table()
+        return self._collect_all_pages(rows)
 
     def search_by_desc_bienes(self, texto: str) -> List[Dict]:
         if not self.navigate_to_search():
@@ -689,7 +691,8 @@ class RUGBot:
             
         except Exception:
             pass
-        return rows
+        # Recorrer paginación y acumular todas las páginas
+        return self._collect_all_pages(rows, tag_key="__search_desc_bienes__", tag_val=texto)
 
     def _parse_results_table(self) -> List[Dict]:
         # Buscar explícitamente la tabla que sigue al título "Resultado de la Búsqueda"
@@ -760,7 +763,7 @@ class RUGBot:
                 return (False, hs)
             return (True, hs)
 
-        tables = soup.find_all("table") or [soup.find("table")]
+        tables = soup.find_all("table") or []
         table = None
         headers: List[str] = []
         for tbl in tables:
@@ -769,11 +772,8 @@ class RUGBot:
                 table = tbl
                 headers = hs
                 break
+        # Si no detectamos una tabla válida de resultados, no intentar parsear otra cosa
         if table is None:
-            # Fallback al primer table para no romper, pero puede dar col_i
-            table = soup.find("table")
-            headers = headers_for(table) if table else []
-        if not table:
             return []
 
         # Filas
@@ -857,6 +857,97 @@ class RUGBot:
         if self.record:
             self.capture_network('table_parsed')
         return rows
+
+    def _collect_all_pages(self, first_rows: List[Dict], tag_key: str | None = None, tag_val: str | None = None) -> List[Dict]:
+        """Recorre la paginación (si existe) y acumula resultados de todas las páginas.
+        - Marca cada fila con "__page__".
+        - Si se proporciona tag_key/tag_val, lo aplica también a filas de páginas subsiguientes.
+        """
+        # Página actual
+        cur_page = 1
+        try:
+            cur_txt = self.driver.find_element(By.CSS_SELECTOR, ".pagination li.active a").text.strip()
+            if cur_txt.isdigit():
+                cur_page = int(cur_txt)
+        except Exception:
+            pass
+
+        agg: List[Dict] = []
+        for r in (first_rows or []):
+            try:
+                r['__page__'] = cur_page
+            except Exception:
+                pass
+            agg.append(r)
+
+        # Construir mapa de páginas -> JS onclick
+        mapping: dict[int, str] = {}
+        max_page = cur_page
+        try:
+            anchors = self.driver.find_elements(By.CSS_SELECTOR, ".pagination li a")
+            for a in anchors:
+                txt = (a.text or "").strip()
+                onclick = a.get_attribute("onclick") or ""
+                if txt.isdigit() and "pagBusquedaDwr" in onclick:
+                    num = int(txt)
+                    mapping[num] = onclick
+                    if num > max_page:
+                        max_page = num
+        except Exception:
+            pass
+
+        # Avanzar páginas
+        for page in range(cur_page + 1, max_page + 1):
+            onclick_js = mapping.get(page)
+            if onclick_js:
+                try:
+                    self.driver.execute_script(onclick_js)
+                    self._log_action('page_nav', {'to': page, 'strategy': 'onclick'})
+                except Exception:
+                    pass
+            else:
+                # Fallback: usar enlace "Siguiente"
+                try:
+                    nxt = self.driver.find_element(By.XPATH, "//div[contains(@class,'pagination')]//a[contains(translate(normalize-space(.),'SIGUIENTEÁÉÍÓÚÜ','siguienteaéíóúü'),'siguiente')]")
+                    js = nxt.get_attribute("onclick") or ""
+                    if js:
+                        self.driver.execute_script(js)
+                        self._log_action('page_nav', {'to': page, 'strategy': 'next'})
+                except Exception:
+                    pass
+
+            # Manejar posibles alertas del portal
+            try:
+                self._handle_alert_if_present(auto_accept=True)
+            except Exception:
+                pass
+
+            # Esperar que cambie el indicador de página activa
+            try:
+                WebDriverWait(self.driver, 12 if not self.fast_mode else 6).until(
+                    lambda d: (d.find_element(By.CSS_SELECTOR, ".pagination li.active a").text.strip() == str(page))
+                )
+            except Exception:
+                time.sleep(1.0)
+
+            if self.record:
+                try:
+                    self.capture_network(f'after_page_nav_{page}')
+                except Exception:
+                    pass
+
+            # Parsear la tabla de la página actual
+            rows = self._parse_results_table()
+            for r in rows:
+                try:
+                    r['__page__'] = page
+                    if tag_key and tag_val is not None:
+                        r[tag_key] = tag_val
+                except Exception:
+                    pass
+            agg.extend(rows)
+
+        return agg
 
     def _resolve_app_url(self, href: str | None) -> str | None:
         """Resuelve URLs relativas del RUG asegurando el prefijo '/Rug/home/'.

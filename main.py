@@ -54,12 +54,13 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
         # Si se busca por descripción de bienes, primero intentar resolver por DB
         if search_mode == "desc_bienes" and desc_bienes:
             existing_struct = find_structured_by_desc(session, desc_bienes)
-            if existing_struct:
+            # Respetar FORCE_REFRESH en config para forzar scraping
+            if existing_struct and not cfg.force_refresh:
                 print(f"Coincidencias en DB para descripcion_bienes='{desc_bienes}': {len(existing_struct)}")
                 # Mostrar algunas claves
                 for ds in existing_struct[:10]:
                     print(f"- numero_garantia={ds.numero_garantia} fecha_inscripcion={ds.fecha_inscripcion} otorgante={ds.otorgante_nombre}")
-                # No consultar la página si ya está
+                # No consultar la página si ya está y no forzamos refresh
                 return
 
         # Crear bot y loguear sólo si es necesario consultar sitio

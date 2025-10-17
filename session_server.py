@@ -15,6 +15,8 @@ from rug_scraper.db import (
     upsert_detail_structured,
     insert_cobro_items,
     find_structured_by_desc,
+    find_summary_by_folio,
+    find_summary_by_otorgante,
 )
 
 
@@ -97,33 +99,12 @@ class RugSession:
 
     def search_and_store(self, mode: str, value: str, store: bool = True, refresh: bool = False) -> dict:
         """Busca y, si corresponde, realiza upserts en tablas. Pre-chequea DB para desc_bienes.
-        - Si mode es desc_bienes y hay coincidencias en DB y refresh=False, devuelve hits de DB sin scrapear.
+        - Ahora la búsqueda en RUG se usa para hacer upsert; la consulta a tablas locales se expone por separado.
         - Si store=True, inserta en rug_results y upserts en rug_summary y rug_detail_structured; también inserta cobros.
         """
         session = make_session(self.engine)
-        # Prechequeo por descripcion_bienes
-        if mode in ("desc_bienes", "texto") and value:
-            try:
-                existing_struct = find_structured_by_desc(session, value)
-            except Exception:
-                existing_struct = []
-            if existing_struct and not refresh:
-                # Convertir algunos campos a JSON ligero
-                hits = [
-                    {
-                        "result_id": ds.result_id,
-                        "numero_garantia": ds.numero_garantia,
-                        "fecha_inscripcion": ds.fecha_inscripcion,
-                        "otorgante_nombre": ds.otorgante_nombre,
-                    }
-                    for ds in existing_struct[:100]
-                ]
-                return {
-                    "ok": True,
-                    "db_hit": True,
-                    "structured_hits_count": len(existing_struct),
-                    "structured_hits": hits,
-                }
+        # Refresh efectivo: el parámetro del request o el flag global de config
+        effective_refresh = bool(refresh or self.cfg.force_refresh)
 
         # Scrapeo de resultados
         with self.lock:
@@ -137,7 +118,7 @@ class RugSession:
             else:
                 raise ValueError("Modo de búsqueda no soportado")
 
-            resp = {"ok": True, "count": len(rows), "results": rows}
+            resp = {"ok": True, "count": len(rows), "results": rows, "refresh_forced": effective_refresh}
             if not store:
                 return resp
 
@@ -194,6 +175,67 @@ class RugSession:
             })
             return resp
 
+    def search_local(self, mode: str, value: str, limit: int | None = 100) -> dict:
+        """Busca exclusivamente en tablas locales sin scrapear el sitio.
+        Retorna un JSON con resultados simplificados.
+        """
+        session = make_session(self.engine)
+        results = []
+        source = "rug_summary"
+        try:
+            if mode == "folio":
+                rows = find_summary_by_folio(session, value, limit=limit)
+                for r in rows:
+                    results.append({
+                        "numero_garantia": r.numero_garantia,
+                        "numero_operacion": r.numero_operacion,
+                        "tipo_operacion": r.tipo_operacion,
+                        "otorgante": r.otorgante,
+                        "folio_electronico": r.folio_electronico,
+                        "fecha_inscripcion": r.fecha_inscripcion,
+                        "tipo_bienes_muebles": r.tipo_bienes_muebles,
+                        "operacion_text": r.operacion_text,
+                        "operacion_url": r.operacion_url,
+                        "detalle_url": r.detalle_url,
+                    })
+            elif mode == "otorgante":
+                rows = find_summary_by_otorgante(session, value, limit=limit)
+                for r in rows:
+                    results.append({
+                        "numero_garantia": r.numero_garantia,
+                        "numero_operacion": r.numero_operacion,
+                        "tipo_operacion": r.tipo_operacion,
+                        "otorgante": r.otorgante,
+                        "folio_electronico": r.folio_electronico,
+                        "fecha_inscripcion": r.fecha_inscripcion,
+                        "tipo_bienes_muebles": r.tipo_bienes_muebles,
+                        "operacion_text": r.operacion_text,
+                        "operacion_url": r.operacion_url,
+                        "detalle_url": r.detalle_url,
+                    })
+            elif mode in ("desc_bienes", "texto"):
+                source = "rug_detail_structured"
+                rows = find_structured_by_desc(session, value, limit=limit)
+                for ds in rows:
+                    # Truncar descripción para respuesta ligera
+                    desc = (ds.descripcion_bienes or "")
+                    if desc and len(desc) > 300:
+                        desc = desc[:300] + "…"
+                    results.append({
+                        "result_id": ds.result_id,
+                        "numero_garantia": ds.numero_garantia,
+                        "fecha_inscripcion": ds.fecha_inscripcion,
+                        "otorgante_nombre": ds.otorgante_nombre,
+                        "vigencia": ds.vigencia,
+                        "descripcion_bienes": desc,
+                    })
+            else:
+                raise ValueError("Modo de búsqueda no soportado para búsqueda local")
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
+        return {"ok": True, "source": source, "mode": mode, "count": len(results), "results": results}
+
 
 session = RugSession()
 
@@ -242,6 +284,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send_json({"ok": False, "online": False, "error": "Sesión offline: inicie sesión o verifique credenciales."}, status=503)
             try:
                 resp = session.search_and_store(mode, value, store=store, refresh=refresh)
+                return self._send_json(resp)
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, status=500)
+
+        if parsed.path == "/search_local":
+            mode = (body.get("mode") or "").lower()
+            value = body.get("value") or ""
+            limit = body.get("limit") or 100
+            if not mode or not value:
+                return self._send_json({"ok": False, "error": "Body JSON debe incluir 'mode' y 'value'"}, status=400)
+            try:
+                resp = session.search_local(mode, value, limit=limit)
                 return self._send_json(resp)
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, status=500)

@@ -12,6 +12,7 @@ class Config:
     headless: bool
     record: bool
     fast_mode: bool
+    force_refresh: bool
     search_mode: str | None
     search_folio: str | None
     search_otorgante: str | None
@@ -35,6 +36,7 @@ def load_config() -> Config:
     headless = str2bool(os.getenv("HEADLESS", "true"))
     record = str2bool(os.getenv("RECORD", "false"))
     fast_mode = str2bool(os.getenv("FAST_MODE", "false"))
+    force_refresh = str2bool(os.getenv("FORCE_REFRESH", "false"))
     search_mode = os.getenv("SEARCH_MODE") or None
     search_folio = os.getenv("SEARCH_FOLIO") or None
     search_otorgante = os.getenv("SEARCH_OTORGANTE") or None
@@ -66,6 +68,7 @@ def load_config() -> Config:
         headless=headless,
         record=record,
         fast_mode=fast_mode,
+        force_refresh=force_refresh,
         search_mode=search_mode,
         search_folio=search_folio,
         search_otorgante=search_otorgante,

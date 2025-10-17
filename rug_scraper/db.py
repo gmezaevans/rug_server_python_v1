@@ -189,13 +189,22 @@ def insert_result(session, row_dict: dict, detalle_url: str | None) -> SearchRes
     if folio is None:
         folio = row_dict.get("__search_folio__")
 
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
     sr = SearchResult(
-        folio=folio,
-        otorgante=otorgante,
-        acreedor=acreedor,
-        tipo_garantia=tipo_garantia,
-        estado=estado,
-        fecha_registro=fecha_registro,
+        folio=clamp(folio, 64),
+        otorgante=clamp(otorgante, 512),
+        acreedor=clamp(acreedor, 512),
+        tipo_garantia=clamp(tipo_garantia, 256),
+        estado=clamp(estado, 128),
+        fecha_registro=clamp(fecha_registro, 128),
         detalle_url=detalle_url,
         raw_json=json.dumps(row_dict, ensure_ascii=False),
     )
@@ -445,6 +454,22 @@ def upsert_detail_structured(session, result_id: int, detail_dict: dict) -> Deta
 def find_structured_by_desc(session, texto: str, limit: int | None = None) -> list[DetailStructured]:
     """Busca coincidencias en descripcion_bienes que contenga el texto indicado."""
     q = session.query(DetailStructured).filter(DetailStructured.descripcion_bienes.ilike(f"%{texto}%"))
+    if limit:
+        q = q.limit(limit)
+    return q.all()
+
+
+def find_summary_by_folio(session, folio: str, limit: int | None = None) -> list[ResultSummary]:
+    """Busca en rug_summary por folio electrónico (parcial, ilike)."""
+    q = session.query(ResultSummary).filter(ResultSummary.folio_electronico.ilike(f"%{folio}%"))
+    if limit:
+        q = q.limit(limit)
+    return q.all()
+
+
+def find_summary_by_otorgante(session, otorgante: str, limit: int | None = None) -> list[ResultSummary]:
+    """Busca en rug_summary por nombre de otorgante (parcial, ilike)."""
+    q = session.query(ResultSummary).filter(ResultSummary.otorgante.ilike(f"%{otorgante}%"))
     if limit:
         q = q.limit(limit)
     return q.all()
