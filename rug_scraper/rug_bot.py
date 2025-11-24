@@ -24,10 +24,11 @@ BASE_URL_DEFAULT = "https://rug.economia.gob.mx"
 
 
 class RUGBot:
-    def __init__(self, headless: bool = True, base_url: str = BASE_URL_DEFAULT, login_url: str = LOGIN_URL_DEFAULT, chrome_binary: str | None = None, record: bool = False, fast_mode: bool = False):
+    def __init__(self, headless: bool = True, base_url: str = BASE_URL_DEFAULT, login_url: str = LOGIN_URL_DEFAULT, chrome_binary: str | None = None, record: bool = False, fast_mode: bool = False, skip_menu: bool = False):
         self.base_url = base_url.rstrip("/")
         self.login_url = login_url
         self.fast_mode = fast_mode
+        self.skip_menu = skip_menu
         opts = webdriver.ChromeOptions()
         if headless:
             # Headless moderno en Chrome
@@ -105,11 +106,11 @@ class RUGBot:
             raise RuntimeError(f"No se pudo inicializar ChromeDriver: {last_err}")
         self.driver = driver
         # Timeouts por defecto y espera, ajustados a fast_mode
-        self.default_timeout = 6 if self.fast_mode else 15
-        self.short_timeout = 2 if self.fast_mode else 3
+        self.default_timeout = 0 if self.fast_mode else 15
+        self.short_timeout = 1 if self.fast_mode else 3
         self.wait = WebDriverWait(self.driver, self.default_timeout)
         try:
-            self.driver.set_page_load_timeout(20 if self.fast_mode else 60)
+            self.driver.set_page_load_timeout(1 if self.fast_mode else 60)
         except Exception:
             pass
         self.record = record
@@ -331,7 +332,7 @@ class RUGBot:
 
     def _try_find(self, by: By, value: str, timeout: int | None = None):
         try:
-            t = timeout if timeout is not None else (3 if self.fast_mode else 10)
+            t = timeout if timeout is not None else (1 if self.fast_mode else 10)
             return WebDriverWait(self.driver, t).until(EC.presence_of_element_located((by, value)))
         except TimeoutException:
             return None
@@ -355,7 +356,7 @@ class RUGBot:
                         pass
         return False
 
-    def wait_until_logged_in(self, timeout: int = 60) -> bool:
+    def wait_until_logged_in(self, timeout: int = 30) -> bool:
         start = time.time()
         while time.time() - start < timeout:
             url = self.driver.current_url
@@ -389,11 +390,11 @@ class RUGBot:
             user_el = None
             pass_el = None
             for css in user_candidates:
-                user_el = self._try_find(By.CSS_SELECTOR, css, timeout=3 if self.fast_mode else 5)
+                user_el = self._try_find(By.CSS_SELECTOR, css, timeout=1 if self.fast_mode else 5)
                 if user_el:
                     break
             for css in pass_candidates:
-                pass_el = self._try_find(By.CSS_SELECTOR, css, timeout=3 if self.fast_mode else 5)
+                pass_el = self._try_find(By.CSS_SELECTOR, css, timeout=1 if self.fast_mode else 5)
                 if pass_el:
                     break
 
@@ -426,7 +427,7 @@ class RUGBot:
                     pass
 
         # Esperar a que cambie la URL (login exitoso) o permitir login manual
-        if self.wait_until_logged_in(timeout=8 if self.fast_mode else 10):
+        if self.wait_until_logged_in(timeout=3 if self.fast_mode else 10):
             if self.record:
                 self.capture_network('after_login')
             self._log_action('login_status', {'status': 'auto_ok'})
@@ -434,7 +435,7 @@ class RUGBot:
 
         if allow_manual:
             print("No se pudo completar login automático. Realiza el login manual en la ventana abierta. El script continuará en cuanto detecte que ya no estás en la página de login.")
-            ok = self.wait_until_logged_in(timeout=180)
+            ok = self.wait_until_logged_in(timeout=60)
             if self.record:
                 self.capture_network('after_manual_login')
             self._log_action('login_status', {'status': 'manual_ok' if ok else 'manual_fail'})
@@ -443,6 +444,15 @@ class RUGBot:
         return False
 
     def navigate_to_search(self) -> bool:
+        # Intentar acceso directo cuando skip_menu está activo
+        try:
+            if getattr(self, 'skip_menu', False):
+                direct = self.base_url + "/Rug/home/busqueda.do"
+                self.go(direct)
+                self._log_action('navigate_to_search', {'strategy': 'skip_menu_direct', 'url': direct})
+                return True
+        except Exception:
+            pass
         # Intentar acceder a la sección de consulta desde el menú
         if self._try_click_texts(["Consulta pública", "Consulta", "Búsqueda", "Buscar"]):
             self._log_action('navigate_to_search', {'strategy': 'menu'})
@@ -473,7 +483,7 @@ class RUGBot:
         # Buscar el input asociado a un label cuyo texto contenga ciertas palabras (ej. 'Folio')
         for kw in label_keywords:
             xpath = f"//label[contains(translate(normalize-space(.), 'FOLIOÁÉÍÓÚÜ', 'folioaéíóúü'), '{kw.lower()}')]/following::input[1]"
-            el = self._try_find(By.XPATH, xpath, timeout=5)
+            el = self._try_find(By.XPATH, xpath, timeout=1)
             if el:
                 try:
                     el.clear(); el.send_keys(value)
@@ -482,7 +492,7 @@ class RUGBot:
                 except Exception:
                     pass
         # Si no hay label, intentar inputs generales
-        el = self._try_find(By.CSS_SELECTOR, "input[type='text']", timeout=3)
+        el = self._try_find(By.CSS_SELECTOR, "input[type='text']", timeout=1)
         if el:
             try:
                 el.clear(); el.send_keys(value)
@@ -493,21 +503,19 @@ class RUGBot:
         return False
 
     def _click_search(self) -> bool:
-        # En modo rápido, probar primero la función JS directa
-        if self.fast_mode:
-            try:
-                self.driver.execute_script("if (typeof busquedaJSP === 'function') { busquedaJSP(); }")
-                handled, _ = self._handle_alert_if_present(auto_accept=True)
-                if self.record:
-                    self.capture_network('after_search_click')
-                self._log_action('click_search', {'strategy': 'js_first', 'func': 'busquedaJSP', 'alert': handled})
-                return True
-            except Exception:
-                pass
+        # Probar primero la función JS directa si está disponible (siempre)
+        try:
+            self.driver.execute_script("if (typeof busquedaJSP === 'function') { busquedaJSP(); }")
+            handled, _ = self._handle_alert_if_present(auto_accept=True)
+            if self.record:
+                self.capture_network('after_search_click')
+            self._log_action('click_search', {'strategy': 'js_first', 'func': 'busquedaJSP', 'alert': handled})
+            return True
+        except Exception:
+            pass
 
         # Intento por textos comunes
         if self._try_click_texts(["Buscar", "Consultar", "Filtrar", "Continuar"]):
-            # Manejar alerta si aparece
             handled, _ = self._handle_alert_if_present(auto_accept=True)
             if self.record:
                 self.capture_network('after_search_click')
@@ -523,10 +531,10 @@ class RUGBot:
             "//input[@type='image' and (contains(@alt,'Buscar') or contains(@title,'Buscar'))]",
             "//a[contains(@onclick,'buscar') or contains(@href,'buscar')]",
         ]:
-            el = self._try_find(By.XPATH, xpath, timeout=2)
+            el = self._try_find(By.XPATH, xpath, timeout=0.4)
             if el:
                 try:
-                    el.click();
+                    el.click()
                     handled, _ = self._handle_alert_if_present(auto_accept=True)
                     if self.record:
                         self.capture_network('after_search_click')
@@ -535,19 +543,8 @@ class RUGBot:
                 except Exception:
                     pass
 
-        # Fallback: invocar directamente la función JS si existe
-        try:
-            self.driver.execute_script("if (typeof busquedaJSP === 'function') { busquedaJSP(); }")
-            handled, _ = self._handle_alert_if_present(auto_accept=True)
-            if self.record:
-                self.capture_network('after_search_click')
-            self._log_action('click_search', {'strategy': 'js', 'func': 'busquedaJSP', 'alert': handled})
-            return True
-        except Exception:
-            pass
-
         # Fallback: enviar Enter al primer input de texto
-        text_input = self._try_find(By.CSS_SELECTOR, "input[type='text']", timeout=2)
+        text_input = self._try_find(By.CSS_SELECTOR, "input[type='text']", timeout=0.5)
         if text_input:
             try:
                 text_input.send_keys(Keys.ENTER)
@@ -568,7 +565,7 @@ class RUGBot:
             "//input[@type='radio' and (@value='M' or contains(@value,'M'))]",
             "//label[contains(translate(normalize-space(.),'MORALÁÉÍÓÚÜ','moralaéíóúü'),'moral')]/preceding::input[@type='radio'][1]",
         ]:
-            el = self._try_find(By.XPATH, xpath, timeout=2)
+            el = self._try_find(By.XPATH, xpath, timeout=1)
             if el:
                 try:
                     el.click();
@@ -602,13 +599,13 @@ class RUGBot:
             raise RuntimeError("No se pudo abrir la sección de consulta.")
 
         # Seleccionar 'Persona moral' si el formulario lo requiere
-        self._select_persona_moral()
+        #self._select_persona_moral()
 
         # Asegurar que el modo de búsqueda sea por Folio
         self._ensure_folio_mode()
 
         # Esperar visibilidad del input folioMercantil
-        self._wait_for_folio_input(timeout=2)
+        self._wait_for_folio_input(timeout=1)
 
         # Campo específico por id/name/xpath: folioMercantil
         el, how = self._find_folio_input()
@@ -662,22 +659,42 @@ class RUGBot:
             raise RuntimeError("No se pudo abrir la sección de consulta.")
 
         # Intentar localizar el textarea específico por id/name
-        area = self._try_find(By.CSS_SELECTOR, "#descBienes", timeout=5)
+        #area = self._try_find(By.CSS_SELECTOR, "#descBienes", timeout=0.2)
+        area = self._try_find(By.CSS_SELECTOR, "#descBienes", timeout=15)
         if not area:
-            area = self._try_find(By.CSS_SELECTOR, "textarea[name='descBienes']", timeout=3)
+            area = self._try_find(By.CSS_SELECTOR, "textarea[name='descBienes']", timeout=5)
         if area:
             try:
-                area.clear(); area.send_keys(texto)
+                # Asignar valor por JS para evitar retrasos por eventos por tecla
+                self.driver.execute_script(
+                    "arguments[0].value = arguments[1]; "
+                    "arguments[0].dispatchEvent(new Event('input', { bubbles: true })); "
+                    "arguments[0].dispatchEvent(new Event('change', { bubbles: true })); ",
+                    area, texto
+                )
                 self._log_action('fill_desc_bienes', {'selector': 'descBienes', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
             except Exception:
-                pass
+                try:
+                    area.clear(); area.send_keys(texto)
+                    self._log_action('fill_desc_bienes', {'selector': 'descBienes', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
+                except Exception:
+                    pass
         else:
             # Fallback por label que contenga "bienes"
             try:
                 el = self._try_find(By.XPATH, "//label[contains(translate(normalize-space(.),'BIENESÁÉÍÓÚÜ','bienesaéíóúü'),'bienes')]/following::textarea[1]", timeout=3)
                 if el:
-                    el.clear(); el.send_keys(texto)
-                    self._log_action('fill_desc_bienes', {'selector': 'label_fallback', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
+                    try:
+                        self.driver.execute_script(
+                            "arguments[0].value = arguments[1]; "
+                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true })); "
+                            "arguments[0].dispatchEvent(new Event('change', { bubbles: true })); ",
+                            el, texto
+                        )
+                        self._log_action('fill_desc_bienes', {'selector': 'label_fallback', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
+                    except Exception:
+                        el.clear(); el.send_keys(texto)
+                        self._log_action('fill_desc_bienes', {'selector': 'label_fallback', 'value': texto[:50] + ('…' if len(texto)>50 else '')})
             except Exception:
                 pass
 
@@ -702,7 +719,7 @@ class RUGBot:
             "//*[contains(translate(normalize-space(text()), 'RESULTADO DE LA BÚSQUEDA', 'resultado de la búsqueda'), 'resultado de la búsqueda')]/following::table[1]",
             "//table[contains(., 'Número de Garantía') and contains(., 'Operación')]",
         ]:
-            table_el = self._try_find(By.XPATH, xp, timeout=5)
+            table_el = self._try_find(By.XPATH, xp, timeout=0.15)
             if table_el:
                 break
         if not table_el:
@@ -963,7 +980,7 @@ class RUGBot:
 
             # Esperar que cambie el indicador de página activa
             try:
-                WebDriverWait(self.driver, 12 if not self.fast_mode else 6).until(
+                WebDriverWait(self.driver, 6 if not self.fast_mode else 1).until(
                     lambda d: (d.find_element(By.CSS_SELECTOR, ".pagination li.active a").text.strip() == str(page))
                 )
             except Exception:
@@ -1016,7 +1033,7 @@ class RUGBot:
         self.go(url)
         # Esperar a que cargue el detalle (puede redirigir a inicia.do y luego inyectar contenido)
         try:
-            WebDriverWait(self.driver, 15).until(
+            WebDriverWait(self.driver, 1).until(
                 lambda d: (
                     d.find_elements(By.CSS_SELECTOR, "td.encabezadoTablaResumen")
                     or d.find_elements(By.CSS_SELECTOR, "#tiposbienes")
@@ -1075,7 +1092,7 @@ class RUGBot:
         self.go(url)
         # Esperar a que cargue el detalle (DWR inyecta tablas y textareas)
         try:
-            WebDriverWait(self.driver, 15).until(
+            WebDriverWait(self.driver, 1).until(
                 lambda d: (
                     d.find_elements(By.CSS_SELECTOR, "td.encabezadoTablaResumen")
                     or d.find_elements(By.CSS_SELECTOR, "#tiposbienes")

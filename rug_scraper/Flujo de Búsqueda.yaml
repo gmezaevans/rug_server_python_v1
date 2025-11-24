@@ -1,0 +1,60 @@
+Flujo de Búsqueda
+
+- Navegar a consulta:
+  - Intenta clicar menú por texto con _try_click_texts(["Consulta pública","Consulta","Búsqueda","Buscar"]) .
+  - Si no está en busqueda.do , navega directo a base_url + "/Rug/home/busqueda.do" .
+- Localizar campo de descripción:
+  - Busca #descBienes ( CSS ) y si no, textarea[name='descBienes'] .
+  - Fallback por XPath del label que contenga “bienes”.
+- Rellenar descripción:
+  - Prioriza JavaScript: asigna value y dispara eventos input y change .
+  - Fallback: clear() + send_keys(texto) .
+- Disparar búsqueda:
+  - Prioriza JavaScript: ejecuta busquedaJSP() .
+  - Fallback por texto: _try_click_texts(["Buscar","Consultar","Filtrar","Continuar"]) .
+  - Fallback por XPath : busca y hace click en variantes de submit/button .
+  - Último recurso: ENTER en el primer input[type='text'] .
+- Esperar y parsear resultados:
+  - Detecta la tabla posterior a “Resultado de la Búsqueda” con 3 XPath heurísticos.
+  - Parseo y normalización de encabezados; extrae filas.
+- Paginación (si existe):
+  - Mapea .pagination li a y extrae onclick /parámetros de pagBusquedaDwr(total,page,pageSize,...) .
+  - Para cada página:
+    - Ejecuta el onclick o invoca pagBusquedaDwr(...) .
+    - Espera que cambie el indicador .pagination li.active a a la página destino.
+    - Parseo de la tabla de esa página.
+Timeouts por Interacción
+
+- Driver global:
+  - driver.set_page_load_timeout : 20s con FAST_MODE=true , 60s sin FAST_MODE .
+  - self.default_timeout : 6s ( FAST_MODE ) / 15s (normal), usado en self.wait general.
+  - self.short_timeout : 2s ( FAST_MODE ) / 3s (normal), usado en clicks por texto.
+- Navegar a consulta:
+  - _try_click_texts en menú: timeout=self.short_timeout por cada localizador.
+  - Navegación directa ( go ): gobernada por page_load_timeout (20/60s).
+- Localizar descBienes :
+  - #descBienes ( CSS ): _try_find(..., timeout=5) fijo.
+  - textarea[name='descBienes'] ( CSS ): _try_find(..., timeout=3) fijo.
+  - Fallback por label “bienes” ( XPath ): _try_find(..., timeout=3) fijo.
+- Rellenar descripción:
+  - Asignación por JS y eventos: sin WebDriverWait ; ejecución inmediata.
+  - clear() + send_keys() : sin WebDriverWait ; ejecución directa.
+- Click de búsqueda:
+  - JS busquedaJSP() : sin WebDriverWait ; ejecución inmediata; luego _handle_alert_if_present() sin espera.
+  - _try_click_texts(["Buscar","Consultar","Filtrar","Continuar"]) : timeout=self.short_timeout por cada localizador (intenta cuatro tipos: PARTIAL_LINK_TEXT , LINK_TEXT , XPath botón, input[type='submit'] con value ).
+    - Peor caso: ~ 8s ( FAST_MODE ) o ~ 12s (normal) si ninguno funciona y agota los 4 localizadores.
+  - Click por XPath genéricos (submit/button/onclick/imagen): _try_find(..., timeout=2) por cada xpath, luego click .
+  - ENTER en input[type='text'] : _try_find(..., timeout=2) , luego send_keys(Keys.ENTER) .
+- Detección de resultados:
+  - _parse_results_table() intenta 3 XPath para la tabla; cada uno con _try_find(..., timeout=5) fijo.
+    - Peor caso: ~ 15s si los tres XPaths no aparecen.
+- Paginación:
+  - Cambio de página activo: WebDriverWait(..., timeout=12) normal / 6 con FAST_MODE para que .pagination li.active a sea la página esperada; si falla, sleep(1s) .
+  - Parseo por página: reutiliza _parse_results_table() con los timeout=5 ya descritos.
+Notas
+
+- _handle_alert_if_present() no espera; intenta leer/aceptar alerta al instante.
+- Donde no hay WebDriverWait , las operaciones son inmediatas y el tiempo real depende del servidor RUG.
+- En FAST_MODE=true se recortan short_timeout y page_load_timeout , acelerando los fallbacks de clicks y la espera de cambio de página.
+- En la ruta por texto “Buscar”, el timeout efectivo es el short_timeout por localizador; si sabes que el botón es “Buscar”, esa rama será la primera que intente dentro de _try_click_texts .
+Si quieres, puedo ajustar short_timeout o los intentos de _parse_results_table() para tu caso de uso (por ejemplo, subir a timeout=8 en sitios lentos o bajar más en FAST_MODE).

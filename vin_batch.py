@@ -12,7 +12,7 @@ from rug_scraper.db import (
     ensure_schema,
     ensure_vin_uploads_extra_columns,
     insert_vin_uploads,
-    find_structured_by_desc,
+    find_structured_by_vin,
     DetailStructured,
     update_vin_match_fields,
 )
@@ -141,7 +141,7 @@ def run(excel_path: str, sheet: str | None, batch_folio: str | None, save_csv: b
 
     results: list[dict] = []
     for vin in sorted(vins):
-        matches = find_structured_by_desc(session, vin)
+        matches = find_structured_by_vin(session, vin)
         if not matches:
             continue
         # elegir el match con fecha_asiento más reciente

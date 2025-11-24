@@ -67,7 +67,7 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
             return
 
     # Crear bot y loguear sólo si es necesario consultar sitio
-    bot = RUGBot(headless=cfg.headless, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=cfg.record, fast_mode=cfg.fast_mode)
+    bot = RUGBot(headless=cfg.headless, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=cfg.record, fast_mode=cfg.fast_mode, skip_menu=cfg.skip_menu)
     try:
         logged = bot.login(cfg.rug_username, cfg.rug_password, allow_manual=True)
         if not logged:

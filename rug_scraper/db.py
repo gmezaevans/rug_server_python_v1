@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime
+import re
 
 from sqlalchemy import (
     create_engine,
@@ -157,6 +158,7 @@ class VINUpload(Base):
     matched_nombre_acreedor = Column(String(512), nullable=True)
     matched_nombre_otorgante = Column(String(512), nullable=True)
     matched_fecha_asiento = Column(String(128), nullable=True)
+    status = Column(String(32), nullable=True, index=True)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
     def __repr__(self) -> str:
@@ -175,6 +177,26 @@ class DetailVin(Base):
 
     def __repr__(self) -> str:
         return f"<DetailVin id={self.id} result_id={self.result_id} vin={self.vin}>"
+
+
+class VINDescMatch(Base):
+    __tablename__ = "vin_desc_matches"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    batch_folio = Column(String(64), nullable=False, index=True)
+    vin = Column(String(64), nullable=False, index=True)
+    numero_garantia = Column(String(64), nullable=True, index=True)
+    fecha_inscripcion = Column(String(128), nullable=True)
+    fecha_ultimo_asiento = Column(String(128), nullable=True)
+    nombre_acreedor = Column(String(512), nullable=True)
+    nombre_otorgante = Column(String(512), nullable=True)
+    fecha_asiento = Column(String(128), nullable=True)
+    detalle_faltante = Column(Boolean, nullable=False, default=False)
+    structured_id = Column(Integer, ForeignKey("rug_detail_structured.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<VINDescMatch id={self.id} batch_folio={self.batch_folio} vin={self.vin} garantia={self.numero_garantia}>"
 
 
 def make_engine(db_url: str):
@@ -745,6 +767,21 @@ def find_structured_by_desc(session, texto: str, limit: int | None = None) -> li
     return q.all()
 
 
+def find_structured_by_vin(session, vin: str, limit: int | None = None) -> list[DetailStructured]:
+    """Busca coincidencias por VIN usando rug_detail_vins; igualdad exacta con normalización."""
+    norm = re.sub(r"[^A-Za-z0-9]", "", (vin or "").strip()).upper()[:17]
+    if not norm:
+        return []
+    q = (
+        session.query(DetailStructured)
+        .join(DetailVin, DetailVin.result_id == DetailStructured.result_id)
+        .filter(DetailVin.vin == norm)
+    )
+    if limit:
+        q = q.limit(limit)
+    return q.all()
+
+
 def find_summary_by_folio(session, folio: str, limit: int | None = None) -> list[ResultSummary]:
     """Busca en rug_summary por folio electrónico (parcial, ilike)."""
     q = session.query(ResultSummary).filter(ResultSummary.folio_electronico.ilike(f"%{folio}%"))
@@ -896,11 +933,12 @@ def ensure_vin_merge_procedure(engine) -> bool:
         "             ) DESC, rds.numero_garantia DESC\n"
         "           ) AS rn\n"
         "    FROM vin_uploads v\n"
+        "    JOIN rug_detail_vins dv\n"
+        "      ON v.vin IS NOT NULL\n"
+        "     AND dv.vin IS NOT NULL\n"
+        "     AND LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17) = LEFT(REGEXP_REPLACE(LOWER(dv.vin), '[^a-z0-9]', ''), 17)\n"
         "    JOIN rug_detail_structured rds\n"
-        "      ON rds.descripcion_bienes IS NOT NULL\n"
-        "     AND v.vin IS NOT NULL\n"
-        "     AND REGEXP_REPLACE(LOWER(rds.descripcion_bienes), '[^a-z0-9]', '')\n"
-        "         LIKE CONCAT('%%', LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17), '%%')\n"
+        "      ON rds.result_id = dv.result_id\n"
         "    WHERE v.batch_folio = p_batch_folio\n"
         "  ) AS ranked\n"
         "  WHERE rn = 1;\n"
@@ -931,15 +969,18 @@ def ensure_vin_merge_procedure(engine) -> bool:
         "         rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
         "         rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento\n"
         "  FROM vin_uploads v\n"
-        "  JOIN rug_detail_structured rds\n"
-        "    ON rds.descripcion_bienes IS NOT NULL\n"
+        "  JOIN rug_detail_vins dv\n"
+        "    ON dv.vin IS NOT NULL\n"
         "   AND v.vin IS NOT NULL\n"
-        "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
-        "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+        "   AND LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)\n"
+        "       = LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(dv.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)\n"
+        "  JOIN rug_detail_structured rds\n"
+        "    ON rds.result_id = dv.result_id\n"
+        "  LEFT JOIN rug_detail_vins dv2\n"
+        "    ON LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)\n"
+        "       = LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(dv2.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)\n"
         "  LEFT JOIN rug_detail_structured rds2\n"
-        "    ON rds2.descripcion_bienes IS NOT NULL\n"
-        "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds2.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
-        "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+        "    ON rds2.result_id = dv2.result_id\n"
         "   AND (\n"
         "        COALESCE(\n"
         "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
@@ -1071,3 +1112,87 @@ def insert_vin_items(session, result_id: int, items: list[dict]) -> list[DetailV
         created.append(dv)
     session.flush()
     return created
+
+
+def insert_vin_desc_match_if_absent(session, match: dict) -> VINDescMatch | None:
+    """Inserta una coincidencia de VIN por descripción si no existe por (batch_folio, vin, numero_garantia)."""
+    bf = match.get("batch_folio")
+    vin = match.get("vin")
+    ng = match.get("numero_garantia")
+    if not bf or not vin or not ng:
+        # Requiere al menos estos campos
+        return None
+    existing = (
+        session.query(VINDescMatch)
+        .filter(
+            and_(
+                VINDescMatch.batch_folio == bf,
+                VINDescMatch.vin == vin,
+                VINDescMatch.numero_garantia == ng,
+            )
+        )
+        .first()
+    )
+    if existing:
+        return None
+
+    def clamp(val, max_len):
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    row = VINDescMatch(
+        batch_folio=clamp(bf, 64),
+        vin=clamp(vin, 64),
+        numero_garantia=clamp(ng, 64),
+        fecha_inscripcion=clamp(match.get("fecha_inscripcion"), 128),
+        fecha_ultimo_asiento=clamp(match.get("fecha_ultimo_asiento"), 128),
+        nombre_acreedor=clamp(match.get("nombre_acreedor"), 512),
+        nombre_otorgante=clamp(match.get("nombre_otorgante"), 512),
+        fecha_asiento=clamp(match.get("fecha_asiento"), 128),
+        detalle_faltante=bool(match.get("detalle_faltante") or False),
+        structured_id=match.get("structured_id"),
+    )
+    session.add(row)
+    session.flush()
+    return row
+
+
+def ensure_vin_uploads_status_column(engine):
+    """Asegura la columna 'status' en vin_uploads para seguimiento de procesamiento.
+    Valores previstos: NULL (pendiente), 'ok' (procesado con resultados), 'no_result', 'error'.
+    """
+    try:
+        with engine.connect() as conn:
+            res = conn.execute(text("SHOW COLUMNS FROM vin_uploads LIKE 'status'"))
+            if res.fetchone() is None:
+                conn.execute(text("ALTER TABLE vin_uploads ADD COLUMN status VARCHAR(32) NULL"))
+    except Exception:
+        # No bloquear si el motor no soporta SHOW COLUMNS
+        pass
+
+
+def update_vin_status(session, batch_folio: str, vin: str, status: str | None) -> int:
+    """Actualiza vin_uploads.status para un VIN dentro de un batch."""
+    def clamp(val: str | None, max_len: int) -> str | None:
+        if val is None:
+            return None
+        try:
+            s = str(val)
+        except Exception:
+            s = val
+        return s[:max_len]
+
+    rows = (
+        session.query(VINUpload)
+        .filter(VINUpload.batch_folio == batch_folio, VINUpload.vin == vin)
+        .all()
+    )
+    for r in rows:
+        r.status = clamp(status, 32)
+    session.flush()
+    return len(rows)

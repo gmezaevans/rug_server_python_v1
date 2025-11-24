@@ -6,7 +6,7 @@ from rug_scraper.rug_bot import RUGBot
 def main():
     cfg = load_config()
     # Para grabar acciones manuales, forzamos navegador visible
-    bot = RUGBot(headless=False, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=True)
+    bot = RUGBot(headless=False, base_url=cfg.rug_base_url, login_url=cfg.rug_login_url, chrome_binary=cfg.chrome_binary, record=True, skip_menu=cfg.skip_menu)
     try:
         bot.go(cfg.rug_login_url)
         print("Grabación iniciada. Realiza tus acciones en el navegador (login, ir a Consulta, llenar criterios, Buscar, etc.).")

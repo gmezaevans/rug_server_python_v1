@@ -1,0 +1,28 @@
+tablas----
+
+Tablas
+
+- rug_results (SearchResult): guarda cada fila de la lista de búsquedas. Incluye folio , otorgante , acreedor , tipo_garantia , estado , fecha_registro , detalle_url y raw_json .
+- rug_summary (ResultSummary): resumen normalizado por operación. Campos clave como numero_garantia , numero_operacion , tipo_operacion , más otorgante , folio_electronico , fecha_inscripcion , tipo_bienes_muebles , operacion_text , operacion_url , detalle_url , raw_json .
+- rug_details (ResultDetail): detalle “raw” del expediente (texto plano/clave-valor) asociado a un result_id de rug_results , con raw_json .
+- rug_detail_structured (DetailStructured): detalle estructurado del expediente (campos parseados), asociado a result_id . Incluye numero_garantia , fecha_inscripcion , acreedor/otorgantes, vigencia, descripción de bienes, histórico, etc.
+- rug_detail_cobros (DetailCobro): items de cobro extraídos de la descripción (cuando aplica), asociados a result_id . Contiene identificadores, fechas, montos y valores.
+- vin_uploads (VINUpload): cargas de VIN por lote, con campos para `dealer_brand`, `manufacturer`, `model`, `model_year` y `status` de la carga.
+- vin_desc_matches (VINDescMatch): registra coincidencias entre un VIN y una garantía encontrada por descripción. Contiene `batch_folio`, `vin`, `numero_garantia`, `detalle_faltante` y `structured_id`.
+- rug_detail_vins (DetailVin): asocia un VIN con un `result_id` de `rug_results`, indicando en qué línea de la descripción se encontró.
+
+Claves y uso
+
+- rug_results : se usa para rastrear la lista y para disparar scraping de detalle. En modo insert-only ignora duplicados por detalle_url .
+- rug_summary : se usa para consultas rápidas locales y deduplicación. En upsert la clave lógica es ( numero_garantia , numero_operacion , tipo_operacion ); en insert-only se inserta solo si no existe esa combinación.
+- rug_detail_structured : almacena el detalle estructurado; en upsert actualiza si existe por ( numero_garantia , fecha_inscripcion ); en insert-only se ignora si ya existe esa combinación.
+- rug_detail_cobros : lista de ítems sin clave compuesta estricta; se insertan cuando se detectan en el detalle estructurado.
+- vin_uploads: se usa para cargas masivas de VIN. Los campos `matched_*` se llenan opcionalmente si se encuentra una coincidencia directa.
+- vin_desc_matches: clave de duplicado en (`batch_folio`, `vin`, `numero_garantia`). El campo `detalle_faltante` marca si se necesita scraping de detalle.
+- rug_detail_vins: insert-only para registrar cada VIN encontrado en una descripción.
+
+Consultas y flujo
+
+- Búsqueda remota ( POST /search ): puede persistir ( store=true ) en modo upsert=true (actualiza existentes) o upsert=false (inserta solo nuevos y salta duplicados). La respuesta incluye contadores de insert/upsert y *_skipped_existing .
+- Búsqueda local ( POST /search_local ): consulta exclusivamente tablas locales. Usa rug_summary para folio / otorgante y rug_detail_structured para desc_bienes .
+- “Hospital” de fallos: failed_inserts.txt registra filas que fallan al insertar (timestamp, error y fila) sin detener el proceso.

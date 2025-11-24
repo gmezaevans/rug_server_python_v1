@@ -1,0 +1,11 @@
+ModuleNotFoundError: No module named 'bs4'
+.venv\Scripts\python -m pip install python-dotenv
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install SQLAlchemy python-dotenv PyMySQL
+
+
+podemos hacer un programa en python que extraigia los vin de texto alfanumerico de 17 caracteres en rug_detail_structured.descripcion_bienes y los relaciones con el renglon donde se extrajo en otra tabla.
+
+
+ & d:/projects/hilco/rug/.venv_win/Scripts/Activate.ps1
+ cd d:\projects\hilco\rug ; python .\main.py

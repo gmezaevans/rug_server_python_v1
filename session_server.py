@@ -25,6 +25,11 @@ from rug_scraper.db import (
     structured_exists_for_garantia,
     mark_summary_processed_by_garantia,
     mark_descripcion_bienes_procesada,
+    ensure_vin_uploads_extra_columns,
+    ensure_vin_uploads_status_column,
+    insert_vin_uploads,
+    VINDescMatch,
+    find_result_by_detalle_url,
 )
 
 
@@ -44,6 +49,7 @@ class RugSession:
                 chrome_binary=self.cfg.chrome_binary,
                 record=self.cfg.record,
                 fast_mode=self.cfg.fast_mode,
+                skip_menu=self.cfg.skip_menu,
             )
         except Exception as e:
             self.bot = None
@@ -74,6 +80,7 @@ class RugSession:
                         chrome_binary=self.cfg.chrome_binary,
                         record=self.cfg.record,
                         fast_mode=self.cfg.fast_mode,
+                        skip_menu=self.cfg.skip_menu,
                     )
                     self._login()
                 except Exception as e:
@@ -343,6 +350,178 @@ class RugSession:
 
         return {"ok": True, "source": source, "mode": mode, "count": len(results), "results": results}
 
+    def register_vin(self, vin: str, batch_folio: str | None = None, meta: dict | None = None) -> dict:
+        """Inserta un VIN en vin_uploads sin registrar detalle ni scrapear.
+        Si no se provee batch_folio, se genera uno con prefijo 'VINBATCH-API-'.
+        Puedes enviar meta opcional con claves: dealer_brand, manufacturer, model, model_year,
+        origination_state_dealer, customer_state.
+        """
+        try:
+            vin_str = (vin or "").strip().upper()
+            if not vin_str:
+                return {"ok": False, "error": "VIN requerido"}
+            bf = batch_folio or f"VINBATCH-API-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+            with self.lock:
+                ensure_vin_uploads_extra_columns(self.engine)
+                try:
+                    ensure_vin_uploads_status_column(self.engine)
+                except Exception:
+                    pass
+                session = make_session(self.engine)
+                try:
+                    row = {"vin": vin_str}
+                    if meta:
+                        for k in [
+                            "dealer_brand",
+                            "manufacturer",
+                            "model",
+                            "model_year",
+                            "origination_state_dealer",
+                            "customer_state",
+                        ]:
+                            if k in meta:
+                                row[k] = meta.get(k)
+                    inserted = insert_vin_uploads(session, bf, [row])
+                    session.commit()
+                    return {"ok": True, "inserted": inserted, "batch_folio": bf}
+                except Exception as e:
+                    session.rollback()
+                    return {"ok": False, "error": str(e)}
+                finally:
+                    session.close()
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
+    def complete_vin_desc_missing_details(self, batch_folio: str | None = None, vin_filter: str | None = None, limit: int | None = None) -> dict:
+        """Busca detalle remoto y completa registros en vin_desc_matches donde detalle_faltante=1.
+        Opcionalmente filtra por batch_folio y/o vin, y limita el número de registros."""
+        try:
+            session = make_session(self.engine)
+            q = session.query(VINDescMatch).filter(VINDescMatch.detalle_faltante.is_(True))
+            if batch_folio:
+                q = q.filter(VINDescMatch.batch_folio == batch_folio)
+            if vin_filter:
+                q = q.filter(VINDescMatch.vin == vin_filter)
+            if limit:
+                try:
+                    q = q.limit(int(limit))
+                except Exception:
+                    pass
+            matches = q.all()
+            selected = len(matches)
+            processed = 0
+            updated = 0
+            skipped = 0
+            errors = []
+
+            for m in matches:
+                try:
+                    # Buscar filas remotas por descripción de bienes usando VIN
+                    with self.lock:
+                        self.ensure_session()
+                        rows = self.bot.search_by_desc_bienes(m.vin)
+                    if not rows:
+                        skipped += 1
+                        continue
+
+                    # Seleccionar la fila que coincide por número de garantía
+                    target = None
+                    for row in rows:
+                        num = (
+                            row.get("Número de Garantía")
+                            or row.get("Numero de Garantia")
+                            or row.get("numero_garantia")
+                            or row.get("col_0")
+                        )
+                        if num and str(num).strip() == str(m.numero_garantia).strip():
+                            target = row
+                            break
+                    if not target:
+                        skipped += 1
+                        continue
+
+                    detalle_url = target.get("__detail_url") or target.get("__detail_url__")
+                    # Insertar/recuperar SearchResult para obtener result_id
+                    try:
+                        sr = insert_result_if_absent(session, target, detalle_url)
+                        if sr is None:
+                            sr = find_result_by_detalle_url(session, detalle_url)
+                        if sr is None:
+                            sr = insert_result(session, target, detalle_url)
+                        session.commit()
+                    except Exception as e:
+                        session.rollback()
+                        errors.append(f"result_insert m_id={getattr(m,'id',None)}: {e}")
+                        skipped += 1
+                        continue
+
+                    # Detalle raw
+                    try:
+                        with self.lock:
+                            detail_dict = self.bot.scrape_detail_page(detalle_url)
+                        insert_detail(session, sr.id, detail_dict)
+                        session.commit()
+                    except Exception as e:
+                        session.rollback()
+                        errors.append(f"raw_detail m_id={getattr(m,'id',None)}: {e}")
+
+                    # Detalle estructurado, cobros y resumen
+                    try:
+                        with self.lock:
+                            struct_dict = self.bot.scrape_detail_structured(detalle_url)
+                        ds = upsert_detail_structured(session, sr.id, struct_dict)
+                        try:
+                            upsert_summary_row(session, target)
+                        except Exception:
+                            pass
+                        try:
+                            num_gar = struct_dict.get("numero_garantia") or m.numero_garantia
+                            if num_gar:
+                                mark_summary_processed_by_garantia(session, num_gar)
+                                mark_descripcion_bienes_procesada(session, num_gar)
+                        except Exception:
+                            pass
+                        try:
+                            cobros_items = RUGBot.parse_cobros_from_descripcion(struct_dict.get("descripcion_bienes"))
+                            if cobros_items:
+                                insert_cobro_items(session, sr.id, cobros_items)
+                        except Exception:
+                            pass
+
+                        # Actualizar vin_desc_matches
+                        try:
+                            if ds:
+                                m.structured_id = getattr(ds, "id", None) or m.structured_id
+                            m.detalle_faltante = False
+                            session.commit()
+                            updated += 1
+                        except Exception as e:
+                            session.rollback()
+                            errors.append(f"update_match m_id={getattr(m,'id',None)}: {e}")
+                        processed += 1
+                    except Exception as e:
+                        session.rollback()
+                        errors.append(f"struct_detail m_id={getattr(m,'id',None)}: {e}")
+                        skipped += 1
+                        continue
+                except Exception as e:
+                    session.rollback()
+                    errors.append(f"general m_id={getattr(m,'id',None)}: {e}")
+                    skipped += 1
+                    continue
+
+            return {
+                "ok": True,
+                "selected": selected,
+                "processed": processed,
+                "updated": updated,
+                "skipped": skipped,
+                "errors_count": len(errors),
+                "errors": errors[:10],
+            }
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
 
 session = RugSession()
 
@@ -405,6 +584,29 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 resp = session.search_local(mode, value, limit=limit)
                 return self._send_json(resp)
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, status=500)
+
+        if parsed.path in ("/vin_upload", "/vin/register"):
+            vin = body.get("vin")
+            batch_folio = body.get("batch_folio")
+            meta = body.get("meta") or {}
+            if not vin:
+                return self._send_json({"ok": False, "error": "Body JSON debe incluir 'vin'"}, status=400)
+            resp = session.register_vin(vin, batch_folio, meta)
+            return self._send_json(resp, status=200 if resp.get("ok") else 400)
+
+        if parsed.path in ("/vin_desc/complete_missing", "/vin_desc/complete"):
+            batch_folio = body.get("batch_folio")
+            vin = body.get("vin")
+            limit = body.get("limit")
+            # Verificar sesión
+            session.ensure_session()
+            if not session.is_online():
+                return self._send_json({"ok": False, "online": False, "error": "Sesión offline: inicie sesión o verifique credenciales."}, status=503)
+            try:
+                resp = session.complete_vin_desc_missing_details(batch_folio=batch_folio, vin_filter=vin, limit=limit)
+                return self._send_json(resp, status=200 if resp.get("ok") else 500)
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, status=500)
 
