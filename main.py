@@ -8,6 +8,7 @@ from rug_scraper.db import (
     make_session,
     ensure_schema,
     ensure_extra_columns,
+    backfill_search_desc_bienes,
     insert_result,
     insert_detail,
     insert_summary_row,
@@ -27,6 +28,13 @@ def run(folio: str | None, otorgante: str | None, desc_bienes: str | None):
     ensure_schema(engine)
     ensure_extra_columns(engine)
     session = make_session(engine)
+    # Rellenar trazabilidad del criterio de búsqueda en resultados existentes
+    try:
+        cnt = backfill_search_desc_bienes(session, limit=None)
+        if cnt:
+            print(f"[INIT] backfill search_desc_bienes actualizó {cnt} filas en rug_results")
+    except Exception:
+        pass
 
     # Determinar modo de búsqueda y parámetros
 

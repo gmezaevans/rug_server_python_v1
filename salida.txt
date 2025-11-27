@@ -1,0 +1,2681 @@
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE9RK403498","upsert":false}
+Buscando marca: 3N1CN7AE9RK403498
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33B4RK850482","upsert":false}
+Buscando marca: 3N6AD33B4RK850482
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT3RW020632","upsert":false}
+Buscando marca: JN8AT3MT3RW020632
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT5SW047756","upsert":false}
+Buscando marca: JN8AT3MT5SW047756
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A7RK860544","upsert":false}
+Buscando marca: 3N6AD33A7RK860544
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MLXPW002951","upsert":false}
+Buscando marca: JN8AT3MLXPW002951
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD31A8SK811734","upsert":false}
+Buscando marca: 3N6AD31A8SK811734
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A8RK848595","upsert":false}
+Buscando marca: 3N6AD33A8RK848595
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FA2SG009094","upsert":false}
+Buscando marca: MDHBD0FA2SG009094
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A9RK861193","upsert":false}
+Buscando marca: 3N6AD33A9RK861193
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8SK597033","upsert":false}
+Buscando marca: 3N1CN8AE8SK597033
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A4SK814012","upsert":false}
+Buscando marca: 3N6AD35A4SK814012
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK593031","upsert":false}
+Buscando marca: 3N1CN8AE6SK593031
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2SL850311","upsert":false}
+Buscando marca: 3N1CN8AE2SL850311
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4SK592086","upsert":false}
+Buscando marca: 3N1CN8AE4SK592086
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FA4SG001031","upsert":false}
+Buscando marca: MDHBD0FA4SG001031
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A4RK840720","upsert":false}
+Buscando marca: 3N6AD35A4RK840720
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3SK595982","upsert":false}
+Buscando marca: 3N1CN8AE3SK595982
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A6RK851267","upsert":false}
+Buscando marca: 3N6AD33A6RK851267
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A1SK821972","upsert":false}
+Buscando marca: 3N6AD33A1SK821972
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AEXRK401436","upsert":false}
+Buscando marca: 3N1CN7AEXRK401436
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE4RL222317","upsert":false}
+Buscando marca: 3N1CK3CE4RL222317
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A1RK855451","upsert":false}
+Buscando marca: 3N6AD35A1RK855451
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RK620153","upsert":false}
+Buscando marca: 3N1CN8AE0RK620153
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A6SK812362","upsert":false}
+Buscando marca: 3N6AD33A6SK812362
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7SK592163","upsert":false}
+Buscando marca: 3N1CN8AE7SK592163
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RK617097","upsert":false}
+Buscando marca: 3N1CN8AE1RK617097
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RK618675","upsert":false}
+Buscando marca: 3N1CN8AE9RK618675
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE7RY339495","upsert":false}
+Buscando marca: 3N1AB8AE7RY339495
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RK609405","upsert":false}
+Buscando marca: 3N1CN8AE1RK609405
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RK618212","upsert":false}
+Buscando marca: 3N1CN8AE2RK618212
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK403613","upsert":false}
+Buscando marca: 3N1CN7AE5RK403613
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE9SY316628","upsert":false}
+Buscando marca: 3N1AB8AE9SY316628
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE3RL588003","upsert":false}
+Buscando marca: 3N8CP5HE3RL588003
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MMBMLV5G3MH015301","upsert":false}
+Buscando marca: MMBMLV5G3MH015301
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A5SK806956","upsert":false}
+Buscando marca: 3N6AD33A5SK806956
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE1RL226471","upsert":false}
+Buscando marca: 3N1CK3CE1RL226471
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RK609686","upsert":false}
+Buscando marca: 3N1CN8AE2RK609686
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL865074","upsert":false}
+Buscando marca: 3N1CN8AE9RL865074
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RK611756","upsert":false}
+Buscando marca: 3N1CN8AE7RK611756
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RL886593","upsert":false}
+Buscando marca: 3N1CN8AE6RL886593
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A5SK820372","upsert":false}
+Buscando marca: 3N6AD33A5SK820372
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RL824460","upsert":false}
+Buscando marca: 3N1CN8AE7RL824460
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RL858204","upsert":false}
+Buscando marca: 3N1CN8AE5RL858204
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A2RK849497","upsert":false}
+Buscando marca: 3N6AD33A2RK849497
+{"ok": true, "count": 1, "results": [{"Número de Garantía": "27676743", "Número de Operación": "51468478", "Tipo de Operación": "INSCRIPCIÓN", "Nombre del Otorgante": "AUTOMOTRIZ D10 SA DE CV", "Folio Electrónico": "20942*10", "Fecha de Inscripción": "2025-01-01 00:11:31", "Tipo de Bienes Muebles": "Vehículos de motor.", "Operación": "Certificación", "__detail_url__": "https://rug.economia.gob.mx/Rug/home/detalle.do?idGarantia=27676743&idTramite=51468478", "__operacion_url__": "https://rug.economia.gob.mx/Rug/home/certificaTramite.do?idGarantia=27676743&idTramite=51468478", "__operacion_text__": "Certificación", "__search_desc_bienes__": "3N6AD33A2RK849497", "__page__": 1}], "refresh_forced": false, "upsert": false, "stored": true, "summary_upserts": 0, "details_inserted": 0, "structured_upserts": 0, "cobros_inserted": 0, "results_skipped_existing": 1, "summary_skipped_existing": 1, "structured_skipped_existing": 0, "failed_inserts": 0, "details_skipped_by_garantia": 0}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK404500","upsert":false}
+Buscando marca: 3N1CN7AE8RK404500
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3RK392045","upsert":false}
+Buscando marca: 3N1CN7AE3RK392045
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33BXPK864948","upsert":false}
+Buscando marca: 3N6AD33BXPK864948
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0SK591954","upsert":false}
+Buscando marca: 3N1CN8AE0SK591954
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE5RY328687","upsert":false}
+Buscando marca: 3N1AB8AE5RY328687
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RL832843","upsert":false}
+Buscando marca: 3N1CN8AE8RL832843
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK406799","upsert":false}
+Buscando marca: 3N1CN7AE5RK406799
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HEXNL500610","upsert":false}
+Buscando marca: 3N8CP5HEXNL500610
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RK611468","upsert":false}
+Buscando marca: 3N1CN8AE2RK611468
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK409373","upsert":false}
+Buscando marca: 3N1CN7AE8RK409373
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F53RJ806299","upsert":false}
+Buscando marca: 93Y1R5F53RJ806299
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RK616256","upsert":false}
+Buscando marca: 3N1CN8AE1RK616256
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB7AE5JL605706","upsert":false}
+Buscando marca: 3N1AB7AE5JL605706
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB7AE5KY353931","upsert":false}
+Buscando marca: 3N1AB7AE5KY353931
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RK618451","upsert":false}
+Buscando marca: 3N1CN8AE9RK618451
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RK615198","upsert":false}
+Buscando marca: 3N1CN8AE8RK615198
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A8SK819278","upsert":false}
+Buscando marca: 3N6AD33A8SK819278
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE5RY337289","upsert":false}
+Buscando marca: 3N1AB8AE5RY337289
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MEX5H2601JT073662","upsert":false}
+Buscando marca: MEX5H2601JT073662
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE8ML533104","upsert":false}
+Buscando marca: 3N8CP5HE8ML533104
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"LSGKB54H9LV093953","upsert":false}
+Buscando marca: LSGKB54H9LV093953
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A9RK845866","upsert":false}
+Buscando marca: 3N6AD33A9RK845866
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R3D52LJ594297","upsert":false}
+Buscando marca: 93Y1R3D52LJ594297
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE8SY318371","upsert":false}
+Buscando marca: 3N1AB8AE8SY318371
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RK623283","upsert":false}
+Buscando marca: 3N1CN8AE6RK623283
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRK596007","upsert":false}
+Buscando marca: 3N1CN8AEXRK596007
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4LL913135","upsert":false}
+Buscando marca: 3N1CN8AE4LL913135
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A9LK833823","upsert":false}
+Buscando marca: 3N6AD33A9LK833823
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8NL835400","upsert":false}
+Buscando marca: 3N1CN8AE8NL835400
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3LL889409","upsert":false}
+Buscando marca: 3N1CN8AE3LL889409
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CD7LL212640","upsert":false}
+Buscando marca: 3N1CK3CD7LL212640
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y9S2NF6RJ763934","upsert":false}
+Buscando marca: 93Y9S2NF6RJ763934
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN1BE6DSXR9105360","upsert":false}
+Buscando marca: JN1BE6DSXR9105360
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE0SL321954","upsert":false}
+Buscando marca: 3N8AP6HE0SL321954
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE2SL369231","upsert":false}
+Buscando marca: 3N8AP6HE2SL369231
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE5SL371202","upsert":false}
+Buscando marca: 3N8AP6HE5SL371202
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FAXSG000174","upsert":false}
+Buscando marca: MDHBD0FAXSG000174
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A0SK818087","upsert":false}
+Buscando marca: 3N6AD35A0SK818087
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE3SL378374","upsert":false}
+Buscando marca: 3N8AP6HE3SL378374
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A3SK821794","upsert":false}
+Buscando marca: 3N6AD33A3SK821794
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A0RK866733","upsert":false}
+Buscando marca: 3N6AD35A0RK866733
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE9SL350983","upsert":false}
+Buscando marca: 3N8AP6HE9SL350983
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A3SK819883","upsert":false}
+Buscando marca: 3N6AD33A3SK819883
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RK608100","upsert":false}
+Buscando marca: 3N1CN8AE7RK608100
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A3SK822506","upsert":false}
+Buscando marca: 3N6AD35A3SK822506
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK601676","upsert":false}
+Buscando marca: 3N1CN8AE6SK601676
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK621105","upsert":false}
+Buscando marca: 3N1CN8AE5RK621105
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7SK591496","upsert":false}
+Buscando marca: 3N1CN8AE7SK591496
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RK605578","upsert":false}
+Buscando marca: 3N1CN8AE1RK605578
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE8RL229030","upsert":false}
+Buscando marca: 3N1CK3CE8RL229030
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0RL217082","upsert":false}
+Buscando marca: 3N1CK3CE0RL217082
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A0RK841007","upsert":false}
+Buscando marca: 3N6AD35A0RK841007
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3RK403710","upsert":false}
+Buscando marca: 3N1CN7AE3RK403710
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK403265","upsert":false}
+Buscando marca: 3N1CN7AE8RK403265
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8SK595993","upsert":false}
+Buscando marca: 3N1CN8AE8SK595993
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0SK614777","upsert":false}
+Buscando marca: 3N1CN8AE0SK614777
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A2SK814948","upsert":false}
+Buscando marca: 3N6AD33A2SK814948
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE0SY274186","upsert":false}
+Buscando marca: 3N1AB8AE0SY274186
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE8RY383702","upsert":false}
+Buscando marca: 3N1AB8AE8RY383702
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3SK604650","upsert":false}
+Buscando marca: 3N1CN8AE3SK604650
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE0SK397953","upsert":false}
+Buscando marca: 3N1CN7AE0SK397953
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK615464","upsert":false}
+Buscando marca: 3N1CN8AE6SK615464
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1SK604775","upsert":false}
+Buscando marca: 3N1CN8AE1SK604775
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4SY280072","upsert":false}
+Buscando marca: 3N1AB8AE4SY280072
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE3SY267944","upsert":false}
+Buscando marca: 3N1AB8AE3SY267944
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE2RL582483","upsert":false}
+Buscando marca: 3N8CP5HE2RL582483
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7SK607924","upsert":false}
+Buscando marca: 3N1CN8AE7SK607924
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RK598879","upsert":false}
+Buscando marca: 3N1CN8AE0RK598879
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE6RK413924","upsert":false}
+Buscando marca: 3N1CN7AE6RK413924
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE4SL404769","upsert":false}
+Buscando marca: 3N8AP6HE4SL404769
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT9SW044665","upsert":false}
+Buscando marca: JN8AT3MT9SW044665
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK624392","upsert":false}
+Buscando marca: 3N1CN8AE5RK624392
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE0SL379286","upsert":false}
+Buscando marca: 3N8AP6HE0SL379286
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSK600806","upsert":false}
+Buscando marca: 3N1CN8AEXSK600806
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN6BE6CS6R9099682","upsert":false}
+Buscando marca: JN6BE6CS6R9099682
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK599816","upsert":false}
+Buscando marca: 3N1CN8AE6SK599816
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE4RL565605","upsert":false}
+Buscando marca: 3N8CP5HE4RL565605
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSL866496","upsert":false}
+Buscando marca: 3N1CN8AEXSL866496
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4SK617262","upsert":false}
+Buscando marca: 3N1CN8AE4SK617262
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSK591556","upsert":false}
+Buscando marca: 3N1CN8AEXSK591556
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FA3SG016331","upsert":false}
+Buscando marca: MDHBD0FA3SG016331
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE5SY262163","upsert":false}
+Buscando marca: 3N1AB8AE5SY262163
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7SL850952","upsert":false}
+Buscando marca: 3N1CN8AE7SL850952
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RK621168","upsert":false}
+Buscando marca: 3N1CN8AE7RK621168
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSK604502","upsert":false}
+Buscando marca: 3N1CN8AEXSK604502
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RK601575","upsert":false}
+Buscando marca: 3N1CN8AE8RK601575
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RK607694","upsert":false}
+Buscando marca: 3N1CN8AE2RK607694
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8SK395190","upsert":false}
+Buscando marca: 3N1CN7AE8SK395190
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE1RL221917","upsert":false}
+Buscando marca: 3N1CK3CE1RL221917
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE3SY280760","upsert":false}
+Buscando marca: 3N1AB8AE3SY280760
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK605812","upsert":false}
+Buscando marca: 3N1CN8AE5RK605812
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RK602735","upsert":false}
+Buscando marca: 3N1CN8AE9RK602735
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK413133","upsert":false}
+Buscando marca: 3N1CN7AE8RK413133
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4RK610189","upsert":false}
+Buscando marca: 3N1CN8AE4RK610189
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RK596175","upsert":false}
+Buscando marca: 3N1CN8AE9RK596175
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RK599501","upsert":false}
+Buscando marca: 3N1CN8AE0RK599501
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3RK619059","upsert":false}
+Buscando marca: 3N1CN8AE3RK619059
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRK613159","upsert":false}
+Buscando marca: 3N1CN8AEXRK613159
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FA0SG002368","upsert":false}
+Buscando marca: MDHBD0FA0SG002368
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK596186","upsert":false}
+Buscando marca: 3N1CN8AE6SK596186
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MNTFP5CPXR6005477","upsert":false}
+Buscando marca: MNTFP5CPXR6005477
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK413049","upsert":false}
+Buscando marca: 3N1CN7AE8RK413049
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE8SY332075","upsert":false}
+Buscando marca: 3N1AB8AE8SY332075
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE2RL538872","upsert":false}
+Buscando marca: 3N8CP5HE2RL538872
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE9RL234009","upsert":false}
+Buscando marca: 3N1CK3CE9RL234009
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK408018","upsert":false}
+Buscando marca: 3N1CN7AE5RK408018
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RL890459","upsert":false}
+Buscando marca: 3N1CN8AE0RL890459
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RK605012","upsert":false}
+Buscando marca: 3N1CN8AE6RK605012
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE9RK392129","upsert":false}
+Buscando marca: 3N1CN7AE9RK392129
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRK614389","upsert":false}
+Buscando marca: 3N1CN8AEXRK614389
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FAXSG000644","upsert":false}
+Buscando marca: MDHBD0FAXSG000644
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35AXSK823572","upsert":false}
+Buscando marca: 3N6AD35AXSK823572
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK596819","upsert":false}
+Buscando marca: 3N1CN8AE5RK596819
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRL821231","upsert":false}
+Buscando marca: 3N1CN8AEXRL821231
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RK618663","upsert":false}
+Buscando marca: 3N1CN8AE2RK618663
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT1SW046295","upsert":false}
+Buscando marca: JN8AT3MT1SW046295
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CD9LL251326","upsert":false}
+Buscando marca: 3N1CK3CD9LL251326
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT1SW051335","upsert":false}
+Buscando marca: JN8AT3MT1SW051335
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2SK620841","upsert":false}
+Buscando marca: 3N1CN8AE2SK620841
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT2SW050968","upsert":false}
+Buscando marca: JN8AT3MT2SW050968
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AEXSK392341","upsert":false}
+Buscando marca: 3N1CN7AEXSK392341
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F51RJ654099","upsert":false}
+Buscando marca: 93Y1R5F51RJ654099
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R6F57RJ742418","upsert":false}
+Buscando marca: 93Y1R6F57RJ742418
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE0NL711874","upsert":false}
+Buscando marca: 3N1CN7AE0NL711874
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"1N4BL3AP5HN301946","upsert":false}
+Buscando marca: 1N4BL3AP5HN301946
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE2SY378033","upsert":false}
+Buscando marca: 3N1AB8AE2SY378033
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R3D55NJ127815","upsert":false}
+Buscando marca: 93Y1R3D55NJ127815
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A6RK827275","upsert":false}
+Buscando marca: 3N6AD33A6RK827275
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0RL229667","upsert":false}
+Buscando marca: 3N1CK3CE0RL229667
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RL876979","upsert":false}
+Buscando marca: 3N1CN8AE0RL876979
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CD9HL242567","upsert":false}
+Buscando marca: 3N1CK3CD9HL242567
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHSCCX9RJ628430","upsert":false}
+Buscando marca: 93YHSCCX9RJ628430
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RL907320","upsert":false}
+Buscando marca: 3N1CN8AE1RL907320
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE0LY277476","upsert":false}
+Buscando marca: 3N1AB8AE0LY277476
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8CT3MT5RW004098","upsert":false}
+Buscando marca: JN8CT3MT5RW004098
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL813069","upsert":false}
+Buscando marca: 3N1CN8AE9RL813069
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HD8LL476070","upsert":false}
+Buscando marca: 3N8CP5HD8LL476070
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE1PY328554","upsert":false}
+Buscando marca: 3N1AB8AE1PY328554
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R6F5XPJ238605","upsert":false}
+Buscando marca: 93Y1R6F5XPJ238605
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F5XPJ474410","upsert":false}
+Buscando marca: 93Y1R5F5XPJ474410
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RL882410","upsert":false}
+Buscando marca: 3N1CN8AE7RL882410
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE4SL367593","upsert":false}
+Buscando marca: 3N8AP6HE4SL367593
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHSB156NJ179746","upsert":false}
+Buscando marca: 93YHSB156NJ179746
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXPL876985","upsert":false}
+Buscando marca: 3N1CN8AEXPL876985
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3PL872972","upsert":false}
+Buscando marca: 3N1CN8AE3PL872972
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R3D57LJ594358","upsert":false}
+Buscando marca: 93Y1R3D57LJ594358
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"9FB5R2TB3PM300190","upsert":false}
+Buscando marca: 9FB5R2TB3PM300190
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RL854260","upsert":false}
+Buscando marca: 3N1CN8AE6RL854260
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE6PL719688","upsert":false}
+Buscando marca: 3N1CN7AE6PL719688
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R6F59PJ238756","upsert":false}
+Buscando marca: 93Y1R6F59PJ238756
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RL893838","upsert":false}
+Buscando marca: 3N1CN8AE1RL893838
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE6MY315407","upsert":false}
+Buscando marca: 3N1AB8AE6MY315407
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"5XYZW4LA0JG530353","upsert":false}
+Buscando marca: 5XYZW4LA0JG530353
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6LL899416","upsert":false}
+Buscando marca: 3N1CN8AE6LL899416
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F56PJ395719","upsert":false}
+Buscando marca: 93Y1R5F56PJ395719
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A6RK817911","upsert":false}
+Buscando marca: 3N6AD35A6RK817911
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSK613555","upsert":false}
+Buscando marca: 3N1CN8AEXSK613555
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7LL913677","upsert":false}
+Buscando marca: 3N1CN8AE7LL913677
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"9FB5R2VD9RM807225","upsert":false}
+Buscando marca: 9FB5R2VD9RM807225
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MMBM7U5GXSH009216","upsert":false}
+Buscando marca: MMBM7U5GXSH009216
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A2RK816609","upsert":false}
+Buscando marca: 3N6AD35A2RK816609
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3RK413377","upsert":false}
+Buscando marca: 3N1CN7AE3RK413377
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0NL206206","upsert":false}
+Buscando marca: 3N1CK3CE0NL206206
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y9S1MF3LJ547655","upsert":false}
+Buscando marca: 93Y9S1MF3LJ547655
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F55SJ928006","upsert":false}
+Buscando marca: 93Y1R5F55SJ928006
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R3D50NJ128368","upsert":false}
+Buscando marca: 93Y1R3D50NJ128368
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"ML3AFT6J7NH004482","upsert":false}
+Buscando marca: ML3AFT6J7NH004482
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F59SJ877657","upsert":false}
+Buscando marca: 93Y1R5F59SJ877657
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT8RW018469","upsert":false}
+Buscando marca: JN8AT3MT8RW018469
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5PL870110","upsert":false}
+Buscando marca: 3N1CN8AE5PL870110
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3KPFK4A7XJE147524","upsert":false}
+Buscando marca: 3KPFK4A7XJE147524
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE6NL710020","upsert":false}
+Buscando marca: 3N1CN7AE6NL710020
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT9RW011465","upsert":false}
+Buscando marca: JN8AT3MT9RW011465
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE5ML511819","upsert":false}
+Buscando marca: 3N8CP5HE5ML511819
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE2PL720854","upsert":false}
+Buscando marca: 3N1CN7AE2PL720854
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CD8LL253326","upsert":false}
+Buscando marca: 3N1CK3CD8LL253326
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RL902812","upsert":false}
+Buscando marca: 3N1CN8AE8RL902812
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R3D53LJ574785","upsert":false}
+Buscando marca: 93Y1R3D53LJ574785
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MA6CB6CD1LT011861","upsert":false}
+Buscando marca: MA6CB6CD1LT011861
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A7PK865076","upsert":false}
+Buscando marca: 3N6AD33A7PK865076
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A5PK868915","upsert":false}
+Buscando marca: 3N6AD33A5PK868915
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHF3JA9SJ939946","upsert":false}
+Buscando marca: 93YHF3JA9SJ939946
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4RL886320","upsert":false}
+Buscando marca: 3N1CN8AE4RL886320
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A8RK833866","upsert":false}
+Buscando marca: 3N6AD35A8RK833866
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RL915837","upsert":false}
+Buscando marca: 3N1CN8AE1RL915837
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE9RY350210","upsert":false}
+Buscando marca: 3N1AB8AE9RY350210
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RK592259","upsert":false}
+Buscando marca: 3N1CN8AE6RK592259
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A6SK812796","upsert":false}
+Buscando marca: 3N6AD33A6SK812796
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A5RK833262","upsert":false}
+Buscando marca: 3N6AD33A5RK833262
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE2RL553629","upsert":false}
+Buscando marca: 3N8CP5HE2RL553629
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4RY304803","upsert":false}
+Buscando marca: 3N1AB8AE4RY304803
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK392218","upsert":false}
+Buscando marca: 3N1CN7AE8RK392218
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE2SL332535","upsert":false}
+Buscando marca: 3N8AP6HE2SL332535
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33B5PK844977","upsert":false}
+Buscando marca: 3N6AD33B5PK844977
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE3SY265465","upsert":false}
+Buscando marca: 3N1AB8AE3SY265465
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT6RW021869","upsert":false}
+Buscando marca: JN8AT3MT6RW021869
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4SY329187","upsert":false}
+Buscando marca: 3N1AB8AE4SY329187
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE0SL333375","upsert":false}
+Buscando marca: 3N8AP6HE0SL333375
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MK2K8X1YXSN002055","upsert":false}
+Buscando marca: MK2K8X1YXSN002055
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE6RL556078","upsert":false}
+Buscando marca: 3N8CP5HE6RL556078
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE7RL592586","upsert":false}
+Buscando marca: 3N8CP5HE7RL592586
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HEXSL351964","upsert":false}
+Buscando marca: 3N8AP6HEXSL351964
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE0RY392717","upsert":false}
+Buscando marca: 3N1AB8AE0RY392717
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A0RK819656","upsert":false}
+Buscando marca: 3N6AD33A0RK819656
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MK2K8X1YXSN000550","upsert":false}
+Buscando marca: MK2K8X1YXSN000550
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE4RL541823","upsert":false}
+Buscando marca: 3N8CP5HE4RL541823
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT3RW012787","upsert":false}
+Buscando marca: JN8AT3MT3RW012787
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A4RK839860","upsert":false}
+Buscando marca: 3N6AD35A4RK839860
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8CT3MT0RW005384","upsert":false}
+Buscando marca: JN8CT3MT0RW005384
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL912006","upsert":false}
+Buscando marca: 3N1CN8AE9RL912006
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3HGRU589XMM003634","upsert":false}
+Buscando marca: 3HGRU589XMM003634
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT6RW012752","upsert":false}
+Buscando marca: JN8AT3MT6RW012752
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE9RL212608","upsert":false}
+Buscando marca: 3N1CK3CE9RL212608
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK607320","upsert":false}
+Buscando marca: 3N1CN8AE5RK607320
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RK610755","upsert":false}
+Buscando marca: 3N1CN8AE0RK610755
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE7RL221582","upsert":false}
+Buscando marca: 3N1CK3CE7RL221582
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5PL873783","upsert":false}
+Buscando marca: 3N1CN8AE5PL873783
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT4SW051023","upsert":false}
+Buscando marca: JN8AT3MT4SW051023
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL915195","upsert":false}
+Buscando marca: 3N1CN8AE9RL915195
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE2RL510425","upsert":false}
+Buscando marca: 3N8CP5HE2RL510425
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A4PK863461","upsert":false}
+Buscando marca: 3N6AD35A4PK863461
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE2SK399610","upsert":false}
+Buscando marca: 3N1CN7AE2SK399610
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6RL860382","upsert":false}
+Buscando marca: 3N1CN8AE6RL860382
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RL848448","upsert":false}
+Buscando marca: 3N1CN8AE5RL848448
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE8RY241270","upsert":false}
+Buscando marca: 3N1AB8AE8RY241270
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MK2K8S1Y1SN000620","upsert":false}
+Buscando marca: MK2K8S1Y1SN000620
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4RY227043","upsert":false}
+Buscando marca: 3N1AB8AE4RY227043
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0RL232200","upsert":false}
+Buscando marca: 3N1CK3CE0RL232200
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A9SK818964","upsert":false}
+Buscando marca: 3N6AD33A9SK818964
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3RL839697","upsert":false}
+Buscando marca: 3N1CN8AE3RL839697
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRK602131","upsert":false}
+Buscando marca: 3N1CN8AEXRK602131
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE9RK394107","upsert":false}
+Buscando marca: 3N1CN7AE9RK394107
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL899242","upsert":false}
+Buscando marca: 3N1CN8AE9RL899242
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE1RK412695","upsert":false}
+Buscando marca: 3N1CN7AE1RK412695
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3ML6RW004876","upsert":false}
+Buscando marca: JN8AT3ML6RW004876
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE6NL500670","upsert":false}
+Buscando marca: 3N8CP5HE6NL500670
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HEXRL559520","upsert":false}
+Buscando marca: 3N8CP5HEXRL559520
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4RY249866","upsert":false}
+Buscando marca: 3N1AB8AE4RY249866
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4RY238902","upsert":false}
+Buscando marca: 3N1AB8AE4RY238902
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A5PK872723","upsert":false}
+Buscando marca: 3N6AD33A5PK872723
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RK616703","upsert":false}
+Buscando marca: 3N1CN8AE0RK616703
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HD2LL568288","upsert":false}
+Buscando marca: 3N8CP5HD2LL568288
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HDXLL475700","upsert":false}
+Buscando marca: 3N8CP5HDXLL475700
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8BT27T1LW115031","upsert":false}
+Buscando marca: JN8BT27T1LW115031
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9LL875918","upsert":false}
+Buscando marca: 3N1CN8AE9LL875918
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"1N6AD0ER7LN700313","upsert":false}
+Buscando marca: 1N6AD0ER7LN700313
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CEXRL227764","upsert":false}
+Buscando marca: 3N1CK3CEXRL227764
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RL850979","upsert":false}
+Buscando marca: 3N1CN8AE2RL850979
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A2RK838738","upsert":false}
+Buscando marca: 3N6AD35A2RK838738
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE2RL592060","upsert":false}
+Buscando marca: 3N8CP5HE2RL592060
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE4RL525895","upsert":false}
+Buscando marca: 3N8CP5HE4RL525895
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4LY314223","upsert":false}
+Buscando marca: 3N1AB8AE4LY314223
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"KNADN4A39G6657581","upsert":false}
+Buscando marca: KNADN4A39G6657581
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RL889210","upsert":false}
+Buscando marca: 3N1CN8AE1RL889210
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R4F58RJ804851","upsert":false}
+Buscando marca: 93Y1R4F58RJ804851
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK414918","upsert":false}
+Buscando marca: 3N1CN7AE5RK414918
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT5SW043240","upsert":false}
+Buscando marca: JN8AT3MT5SW043240
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R4F52SJ948496","upsert":false}
+Buscando marca: 93Y1R4F52SJ948496
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A1PK886490","upsert":false}
+Buscando marca: 3N6AD33A1PK886490
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHSC15XRJ769542","upsert":false}
+Buscando marca: 93YHSC15XRJ769542
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2LL895654","upsert":false}
+Buscando marca: 3N1CN8AE2LL895654
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE2SL326217","upsert":false}
+Buscando marca: 3N8AP6HE2SL326217
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB7AD4JL664673","upsert":false}
+Buscando marca: 3N1AB7AD4JL664673
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"KNDJP3A4XJ7541780","upsert":false}
+Buscando marca: KNDJP3A4XJ7541780
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE6SK613746","upsert":false}
+Buscando marca: 3N1CN8AE6SK613746
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RK605714","upsert":false}
+Buscando marca: 3N1CN8AE5RK605714
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RK603536","upsert":false}
+Buscando marca: 3N1CN8AE8RK603536
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8SK595427","upsert":false}
+Buscando marca: 3N1CN8AE8SK595427
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0RL222766","upsert":false}
+Buscando marca: 3N1CK3CE0RL222766
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"VF1HR3NB9KC313729","upsert":false}
+Buscando marca: VF1HR3NB9KC313729
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A3RK858869","upsert":false}
+Buscando marca: 3N6AD33A3RK858869
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHF3JA4SJ046244","upsert":false}
+Buscando marca: 93YHF3JA4SJ046244
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y9S1NF5RJ736203","upsert":false}
+Buscando marca: 93Y9S1NF5RJ736203
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE8RK399475","upsert":false}
+Buscando marca: 3N1CN7AE8RK399475
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"VF1BR2MZXRU669920","upsert":false}
+Buscando marca: VF1BR2MZXRU669920
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE7RL221758","upsert":false}
+Buscando marca: 3N1CK3CE7RL221758
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A2NK832791","upsert":false}
+Buscando marca: 3N6AD33A2NK832791
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE8RK607635","upsert":false}
+Buscando marca: 3N1CN8AE8RK607635
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RL823259","upsert":false}
+Buscando marca: 3N1CN8AE9RL823259
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE5RL822397","upsert":false}
+Buscando marca: 3N1CN8AE5RL822397
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3RK395348","upsert":false}
+Buscando marca: 3N1CN7AE3RK395348
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9RK596550","upsert":false}
+Buscando marca: 3N1CN8AE9RK596550
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MDHBD0FA5SG001846","upsert":false}
+Buscando marca: MDHBD0FA5SG001846
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE5PL577257","upsert":false}
+Buscando marca: 3N8CP5HE5PL577257
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE2RL891550","upsert":false}
+Buscando marca: 3N1CN8AE2RL891550
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE9SK592150","upsert":false}
+Buscando marca: 3N1CN8AE9SK592150
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3SK590264","upsert":false}
+Buscando marca: 3N1CN8AE3SK590264
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R5F58SJ878072","upsert":false}
+Buscando marca: 93Y1R5F58SJ878072
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8AP6HE2SL337055","upsert":false}
+Buscando marca: 3N8AP6HE2SL337055
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CEXRL226033","upsert":false}
+Buscando marca: 3N1CK3CEXRL226033
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE3PY329852","upsert":false}
+Buscando marca: 3N1AB8AE3PY329852
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE7RK413009","upsert":false}
+Buscando marca: 3N1CN7AE7RK413009
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE0RY272612","upsert":false}
+Buscando marca: 3N1AB8AE0RY272612
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE5RL221306","upsert":false}
+Buscando marca: 3N1CK3CE5RL221306
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MK2L6D1Y7RN004123","upsert":false}
+Buscando marca: MK2L6D1Y7RN004123
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRL857632","upsert":false}
+Buscando marca: 3N1CN8AEXRL857632
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A0RK812719","upsert":false}
+Buscando marca: 3N6AD35A0RK812719
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93YHSC155RJ662821","upsert":false}
+Buscando marca: 93YHSC155RJ662821
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3RK409667","upsert":false}
+Buscando marca: 3N1CN7AE3RK409667
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE7RL913218","upsert":false}
+Buscando marca: 3N1CN8AE7RL913218
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"5XYPH4A54JG373966","upsert":false}
+Buscando marca: 5XYPH4A54JG373966
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE4SY271954","upsert":false}
+Buscando marca: 3N1AB8AE4SY271954
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXRK616353","upsert":false}
+Buscando marca: 3N1CN8AEXRK616353
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CEXRL232625","upsert":false}
+Buscando marca: 3N1CK3CEXRL232625
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N8CP5HE4KL474047","upsert":false}
+Buscando marca: 3N8CP5HE4KL474047
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE2PY330961","upsert":false}
+Buscando marca: 3N1AB8AE2PY330961
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AD4JL846521","upsert":false}
+Buscando marca: 3N1CN7AD4JL846521
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE4SK617553","upsert":false}
+Buscando marca: 3N1CN8AE4SK617553
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE9PL232225","upsert":false}
+Buscando marca: 3N1CK3CE9PL232225
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE0RK411814","upsert":false}
+Buscando marca: 3N1CN7AE0RK411814
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE0RL226722","upsert":false}
+Buscando marca: 3N1CK3CE0RL226722
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD33A6SK821594","upsert":false}
+Buscando marca: 3N6AD33A6SK821594
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE0RL861818","upsert":false}
+Buscando marca: 3N1CN8AE0RL861818
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE3PL715856","upsert":false}
+Buscando marca: 3N1CN7AE3PL715856
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE0RK411697","upsert":false}
+Buscando marca: 3N1CN7AE0RK411697
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MMBM7U5G9SH023561","upsert":false}
+Buscando marca: MMBM7U5G9SH023561
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"9FBHSC158SM986756","upsert":false}
+Buscando marca: 9FBHSC158SM986756
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE9RK393104","upsert":false}
+Buscando marca: 3N1CN7AE9RK393104
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CK3CE6RL232413","upsert":false}
+Buscando marca: 3N1CK3CE6RL232413
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE3RL857424","upsert":false}
+Buscando marca: 3N1CN8AE3RL857424
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35A8RK854958","upsert":false}
+Buscando marca: 3N6AD35A8RK854958
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93CER76C3PB117968","upsert":false}
+Buscando marca: 93CER76C3PB117968
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"JN8AT3MT2PW006699","upsert":false}
+Buscando marca: JN8AT3MT2PW006699
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE9PL717739","upsert":false}
+Buscando marca: 3N1CN7AE9PL717739
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6AD35AXRK859174","upsert":false}
+Buscando marca: 3N6AD35AXRK859174
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 8 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"MMBMLV5G8PH094064","upsert":false}
+Buscando marca: MMBMLV5G8PH094064
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3VVKP65NXJM027654","upsert":false}
+Buscando marca: 3VVKP65NXJM027654
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK403109","upsert":false}
+Buscando marca: 3N1CN7AE5RK403109
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK405278","upsert":false}
+Buscando marca: 3N1CN7AE5RK405278
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE5RK403661","upsert":false}
+Buscando marca: 3N1CN7AE5RK403661
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"93Y1R6F57SJ029220","upsert":false}
+Buscando marca: 93Y1R6F57SJ029220
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N6CD33BXPK848614","upsert":false}
+Buscando marca: 3N6CD33BXPK848614
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"VF1HR3NB0RC393206","upsert":false}
+Buscando marca: VF1HR3NB0RC393206
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AEXSK595140","upsert":false}
+Buscando marca: 3N1CN8AEXSK595140
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 9 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AE2RK409689","upsert":false}
+Buscando marca: 3N1CN7AE2RK409689
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 5 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN8AE1RL882788","upsert":false}
+Buscando marca: 3N1CN8AE1RL882788
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1AB8AE7NY226334","upsert":false}
+Buscando marca: 3N1AB8AE7NY226334
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 7 segundos antes de continuar...
+Reanudando...
+JSON: {"mode":"desc_bienes","value":"3N1CN7AEXRK398179","upsert":false}
+Buscando marca: 3N1CN7AEXRK398179
+{"ok": false, "error": "No se encontró tabla de resultados."}
+------------------------------------
+
+Esperando 0 minutos y 6 segundos antes de continuar...
+Reanudando...

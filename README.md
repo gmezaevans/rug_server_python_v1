@@ -24,6 +24,7 @@ Configuración inicial:
    - `RUG_USERNAME`, `RUG_PASSWORD` (si deseas login automático; si hay CAPTCHA, usa login manual).
    - `HEADLESS` (`true`/`false`). En `false` podrás interactuar con el navegador.
    - `FAST_MODE` (`true`/`false`). En `true` bloquea imágenes, usa `pageLoadStrategy=eager` y reduce esperas para acelerar login/búsqueda.
+   - `SKIP_MENU` (`true`/`false`). Si `true`, navega directo a `/Rug/home/busqueda.do` evitando clicks del menú.
    - `SEARCH_MODE` (`folio`, `otorgante` o `desc_bienes`).
    - `SEARCH_FOLIO`, `SEARCH_OTORGANTE` o `SEARCH_DESC_BIENES` según el modo.
 
@@ -44,7 +45,13 @@ Servidor de sesión (endpoint externo):
   - `python session_server.py`
   - Endpoints:
     - `GET /status` → estado de sesión.
-    - `POST /search` con JSON `{ "mode": "folio|otorgante|desc_bienes", "value": "..." }` → devuelve la tabla de resultados como JSON.
+    - `POST /search` con JSON `{ "mode": "folio|otorgante|desc_bienes", "value": "...", "store": true, "refresh": false, "upsert": true }`
+      - `store` (bool, opcional): si `true`, persiste en DB.
+      - `refresh` (bool, opcional): fuerza re-login/refresh de sesión.
+      - `upsert` (bool, opcional, por defecto `true`):
+        - `true`: upsert en `rug_summary` y `rug_detail_structured` (actualiza si existe).
+        - `false`: solo insert si no existe; ignora duplicados ya presentes.
+      - Respuesta incluye contadores de insert/upsert y `*_skipped_existing` cuando `upsert=false`.
   - Usa la misma sesión de navegador entre llamadas; ideal para consultas repetidas. Respeta `FAST_MODE` del `.env`.
 
 Notas importantes:

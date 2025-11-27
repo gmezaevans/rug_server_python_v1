@@ -1,0 +1,40 @@
+Ahora el endpoint acepta una bandera para elegir entre upsert o insert-only ignorando lo ya existente.
+
+Qué Cambió
+
+- Añadí el parámetro upsert (bool, por defecto true ) en POST /search .
+- Cuando upsert=false :
+  - rug_results : inserta solo si no existe un detalle_url igual; si existe, lo salta.
+  - rug_summary : inserta solo si no existe por la llave (numero_garantia, numero_operacion, tipo_operacion) .
+  - rug_detail_structured : inserta solo si no existe por (numero_garantia, fecha_inscripcion) .
+- La respuesta incluye contadores de saltos:
+  - results_skipped_existing , summary_skipped_existing , structured_skipped_existing , y failed_inserts .
+- Mantiene el “hospital” ( failed_inserts.txt ) para registrar fallos y continuar.
+Cómo Usarlo
+
+- Request:
+  - POST /search con JSON:
+    - mode : folio | otorgante | desc_bienes
+    - value : criterio de búsqueda
+    - store (opcional, por defecto true )
+    - refresh (opcional, por defecto false )
+    - upsert (opcional, por defecto true )
+- Ejemplo para “insert-only” ignorando existentes:
+  - Body: {"mode": "desc_bienes", "value": "AP10801", "store": true, "upsert": false}
+- Respuesta incluye:
+  - upsert : true|false (la estrategia usada)
+  - summary_upserts : número de resúmenes insertados/upsertados efectivos
+  - details_inserted : detalles insertados
+  - structured_upserts : estructurados insertados/upsertados efectivos
+  - cobros_inserted : ítems de cobro insertados
+  - results_skipped_existing , summary_skipped_existing , structured_skipped_existing
+  - failed_inserts : fallos registrados en “hospital”
+Criterios de Duplicado
+
+- rug_results : detalle_url exacto.
+- rug_summary : heurísticas para extraer (numero_garantia, numero_operacion, tipo_operacion) como en el upsert.
+- rug_detail_structured : (numero_garantia, fecha_inscripcion) .
+Notas
+
+- Con upsert=true (por defecto), se actualizan registros existentes en rug_summary y rug_detail_structured .
+- Con upsert=false , se ignoran duplicados y solo se insertan nuevos; el scraping de detalle solo corre para los resultados insertados en esa corrida (los que se saltan no disparan scraping).

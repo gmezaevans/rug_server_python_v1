@@ -1,4 +1,5 @@
 import json
+import time
 from datetime import datetime
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +12,7 @@ from rug_scraper.db import (
     make_session,
     ensure_schema,
     ensure_extra_columns,
+    backfill_search_desc_bienes,
     insert_result,
     insert_result_if_absent,
     insert_detail,
@@ -41,6 +43,14 @@ class RugSession:
         self.engine = make_engine(self.cfg.db_url)
         ensure_schema(self.engine)
         ensure_extra_columns(self.engine)
+        # Backfill de `search_desc_bienes` en resultados existentes
+        try:
+            session = make_session(self.engine)
+            cnt = backfill_search_desc_bienes(session, limit=None)
+            if cnt:
+                print(f"[SESSION] backfill search_desc_bienes actualizó {cnt} filas en rug_results")
+        except Exception:
+            pass
         try:
             self.bot = RUGBot(
                 headless=self.cfg.headless,
@@ -161,6 +171,14 @@ class RugSession:
                         sr = insert_result_if_absent(session, row, detalle_url)
                         if sr is None:
                             results_skipped += 1
+                            # Si estamos en modo refresh, incluir el resultado existente para re-procesar detalles
+                            if effective_refresh:
+                                try:
+                                    existing_sr = find_result_by_detalle_url(session, detalle_url)
+                                    if existing_sr:
+                                        db_results.append(existing_sr)
+                                except Exception:
+                                    pass
                         else:
                             db_results.append(sr)
                         s = insert_summary_row_if_absent(session, row)
@@ -214,66 +232,100 @@ class RugSession:
                         session.rollback()
                     details_skipped_by_garantia += 1
                     continue
-                # Etapa 1: detalle raw con commit independiente
-                try:
-                    detail_dict = self.bot.scrape_detail_page(sr.detalle_url)
-                    insert_detail(session, sr.id, detail_dict)
-                    session.commit()
-                    details_count += 1
-                except Exception:
-                    session.rollback()
+                # Etapa 1: detalle raw con reintentos y commit independiente
+                raw_ok = False
+                for attempt in range(3):
+                    try:
+                        detail_dict = self.bot.scrape_detail_page(sr.detalle_url)
+                        insert_detail(session, sr.id, detail_dict)
+                        session.commit()
+                        details_count += 1
+                        raw_ok = True
+                        break
+                    except Exception as e:
+                        session.rollback()
+                        if attempt >= 2:
+                            try:
+                                with open("failed_inserts.txt", "a", encoding="utf-8") as f:
+                                    f.write(json.dumps({
+                                        "ts": datetime.now().isoformat(),
+                                        "mode": mode,
+                                        "value": value,
+                                        "stage": "detalles_raw",
+                                        "error": str(e),
+                                        "result_id": sr.id,
+                                        "detalle_url": sr.detalle_url,
+                                    }, ensure_ascii=False) + "\n")
+                            except Exception:
+                                pass
+                        else:
+                            try:
+                                self.ensure_session()
+                            except Exception:
+                                pass
+                            time.sleep(1.5)
+                if not raw_ok:
                     continue
 
-                # Etapa 2: detalle estructurado y cobros; si falla, rollback sin perder el raw
-                try:
-                    struct_dict = self.bot.scrape_detail_structured(sr.detalle_url)
-                    if upsert:
-                        upsert_detail_structured(session, sr.id, struct_dict)
-                        structured_details_count += 1
-                    else:
-                        ds = insert_detail_structured_if_absent(session, sr.id, struct_dict)
-                        if ds is None:
-                            structured_skipped += 1
-                        else:
+                # Etapa 2: detalle estructurado y cobros con reintentos; si falla, rollback sin perder el raw
+                for attempt in range(3):
+                    try:
+                        struct_dict = self.bot.scrape_detail_structured(sr.detalle_url)
+                        if upsert:
+                            upsert_detail_structured(session, sr.id, struct_dict)
                             structured_details_count += 1
-                    # Marcar resumen como procesado por número de garantía
-                    try:
-                        num_gar = struct_dict.get("numero_garantia")
-                        if num_gar:
-                            mark_summary_processed_by_garantia(session, num_gar)
-                    except Exception:
-                        pass
-                    try:
-                        cobros_items = RUGBot.parse_cobros_from_descripcion(struct_dict.get("descripcion_bienes"))
-                        if cobros_items:
-                            insert_cobro_items(session, sr.id, cobros_items)
-                            cobros_total += len(cobros_items)
-                        # Marcar descripcion_bienes como procesada (independiente de si hay cobros)
+                        else:
+                            ds = insert_detail_structured_if_absent(session, sr.id, struct_dict)
+                            if ds is None:
+                                structured_skipped += 1
+                            else:
+                                structured_details_count += 1
+                        # Marcar resumen como procesado por número de garantía
                         try:
                             num_gar = struct_dict.get("numero_garantia")
                             if num_gar:
-                                mark_descripcion_bienes_procesada(session, num_gar)
+                                mark_summary_processed_by_garantia(session, num_gar)
                         except Exception:
                             pass
-                    except Exception:
-                        pass
-                    session.commit()
-                except Exception as e:
-                    session.rollback()
-                    # Hospital de fallos: registrar y continuar, conservando el detalle raw previamente committeado
-                    try:
-                        with open("failed_inserts.txt", "a", encoding="utf-8") as f:
-                            f.write(json.dumps({
-                                "ts": datetime.now().isoformat(),
-                                "mode": mode,
-                                "value": value,
-                                "stage": "detalles_estructurados",
-                                "error": str(e),
-                                "result_id": sr.id,
-                                "detalle_url": sr.detalle_url,
-                            }, ensure_ascii=False) + "\n")
-                    except Exception:
-                        pass
+                        try:
+                            cobros_items = RUGBot.parse_cobros_from_descripcion(struct_dict.get("descripcion_bienes"))
+                            if cobros_items:
+                                insert_cobro_items(session, sr.id, cobros_items)
+                                cobros_total += len(cobros_items)
+                            # Marcar descripcion_bienes como procesada (independiente de si hay cobros)
+                            try:
+                                num_gar = struct_dict.get("numero_garantia")
+                                if num_gar:
+                                    mark_descripcion_bienes_procesada(session, num_gar)
+                            except Exception:
+                                pass
+                        except Exception:
+                            pass
+                        session.commit()
+                        break
+                    except Exception as e:
+                        session.rollback()
+                        if attempt >= 2:
+                            # Hospital de fallos: registrar y continuar, conservando el detalle raw previamente committeado
+                            try:
+                                with open("failed_inserts.txt", "a", encoding="utf-8") as f:
+                                    f.write(json.dumps({
+                                        "ts": datetime.now().isoformat(),
+                                        "mode": mode,
+                                        "value": value,
+                                        "stage": "detalles_estructurados",
+                                        "error": str(e),
+                                        "result_id": sr.id,
+                                        "detalle_url": sr.detalle_url,
+                                    }, ensure_ascii=False) + "\n")
+                            except Exception:
+                                pass
+                        else:
+                            try:
+                                self.ensure_session()
+                            except Exception:
+                                pass
+                            time.sleep(1.5)
 
             resp.update({
                 "stored": True,

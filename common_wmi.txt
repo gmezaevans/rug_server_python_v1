@@ -1,0 +1,64 @@
+import pandas as pd
+
+# Build an extended list of WMIs (real + placeholders clearly marked)
+wmis = []
+
+# Common real WMIs Americas (subset)
+real_wmis = [
+    ("1G1","Estados Unidos","General Motors","Autos ligeros"),
+    ("1G6","Estados Unidos","Cadillac","Autos de lujo"),
+    ("1FA","Estados Unidos","Ford","Turismos"),
+    ("1FT","Estados Unidos","Ford","Pickups F-Series"),
+    ("1C3","Estados Unidos","Chrysler","Sedanes"),
+    ("1C6","Estados Unidos","RAM","Pickups"),
+    ("1N4","Estados Unidos","Nissan","Autos ligeros"),
+    ("2HG","Canadá","Honda","Civic/CR-V"),
+    ("2HK","Canadá","Honda","SUVs"),
+    ("2G1","Canadá","GM","Autos ligeros"),
+    ("3N1","México","Nissan","Versa/Sentra"),
+    ("3N6","México","Nissan","Frontier/NP300"),
+    ("3VW","México","Volkswagen","Jetta/Taos"),
+    ("3G1","México","GM","Autos compactos"),
+    ("3FA","México","Ford","Modelos compactos"),
+    ("3HG","México","Honda","Fit/HRV"),
+    ("4T1","Estados Unidos","Toyota","Sedanes"),
+    ("4S3","Estados Unidos","Subaru","Sedanes"),
+    ("4S4","Estados Unidos","Subaru","SUVs"),
+    ("5XY","Estados Unidos","Kia","Sorento/Telluride"),
+    ("5UX","Estados Unidos","BMW USA","SUVs"),
+    ("5YJ","Estados Unidos","Tesla","Autos eléctricos"),
+    ("8AG","Argentina","Peugeot","206/207/Partner"),
+    ("8AW","Argentina","Volkswagen","Amarok"),
+    ("9BW","Brasil","Volkswagen","Gol/Saveiro"),
+    ("93Y","Brasil","Hyundai","HB20/Creta"),
+    ("9BD","Brasil","Fiat","Autos ligeros"),
+    ("KMH","Corea del Sur","Hyundai","Turismos"),
+    ("KND","Corea del Sur","Kia","SUV/Crossover"),
+    ("KNM","Corea del Sur","Renault Samsung","Modelos exportados")
+]
+
+# Add real WMIs
+wmis.extend(real_wmis)
+
+# Generate placeholder WMIs to reach 200 rows
+import string
+
+counter = 0
+for a in string.ascii_uppercase:
+    for b in string.ascii_uppercase:
+        for c in string.ascii_uppercase:
+            if len(wmis) >= 200:
+                break
+            code = f"X{a}{b}"  # pattern for placeholders
+            wmis.append((code,"América","Desconocido/Genérico","WMI placeholder no asignado"))
+        if len(wmis) >= 200:
+            break
+    if len(wmis) >= 200:
+        break
+
+df = pd.DataFrame(wmis, columns=["WMI","País/Región","Fabricante","Notas"])
+
+file_path = "/mnt/data/wmi_extended_200.csv"
+df.to_csv(file_path, index=False)
+
+file_path

@@ -26,7 +26,7 @@ while IFS= read -r marca || [ -n "$marca" ]; do
         # Eliminar espacios en blanco al inicio y final
         marca=$(echo "$marca" | xargs)
         marca=${marca%$'\r'}
-        json=$(printf '{"mode":"desc_bienes","value":"%s","upsert":false}' "$marca")
+        json=$(printf '{"mode":"desc_bienes","value":"%s","upsert":true}' "$marca")
         echo "JSON: $json"
         echo "Buscando marca: $marca"
         curl -s -X POST "http://200.0.0.95:8000/search" \
@@ -35,10 +35,23 @@ while IFS= read -r marca || [ -n "$marca" ]; do
         echo -e "\n------------------------------------\n"
         # Registrar marca procesada con timestamp
         echo "$(date +'%Y-%m-%d %H:%M:%S') | $marca" >> "$log_file"
-        # Espera aleatoria entre 5 y 10 minutos
-        #sleep_time=$((300 + RANDOM % 301))
-        #sleep_time=$((150 + RANDOM % 151))
+        # Espera aleatoria robusta (~2.5–5 minutos)
+        gen_rand() {
+            if command -v od >/dev/null 2>&1; then
+                #echo $(( $(od -An -N2 -tu2 /dev/urandom | tr -d ' ') % 151 ))
+                echo $(( $(od -An -N2 -tu2 /dev/urandom | tr -d ' ') % 5 ))
+            else
+                # Fallback si no existe /dev/urandom
+                #echo $(( $(date +%s) % 151 ))
+                echo $(( $(date +%s) % 5 ))
+            fi
+        }
+        sleep_time=$((5 + $(gen_rand)))
+        # Fallback si por alguna razón quedó vacío o no numérico
+        #case "$sleep_time" in ''|*[!0-9]*) sleep_time=180 ;; esac
+        case "$sleep_time" in ''|*[!0-9]*) sleep_time=3 ;; esac
         echo "Esperando $((sleep_time / 60)) minutos y $((sleep_time % 60)) segundos antes de continuar..."
+        sleep_time=1
         sleep "$sleep_time"
         echo "Reanudando..."
     fi

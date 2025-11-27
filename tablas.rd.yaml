@@ -3,6 +3,7 @@ tablas----
 Tablas
 
 - rug_results (SearchResult): guarda cada fila de la lista de búsquedas. Incluye folio , otorgante , acreedor , tipo_garantia , estado , fecha_registro , detalle_url y raw_json .
+  También almacena `search_desc_bienes` cuando el criterio es por descripción de bienes.
 - rug_summary (ResultSummary): resumen normalizado por operación. Campos clave como numero_garantia , numero_operacion , tipo_operacion , más otorgante , folio_electronico , fecha_inscripcion , tipo_bienes_muebles , operacion_text , operacion_url , detalle_url , raw_json .
 - rug_details (ResultDetail): detalle “raw” del expediente (texto plano/clave-valor) asociado a un result_id de rug_results , con raw_json .
 - rug_detail_structured (DetailStructured): detalle estructurado del expediente (campos parseados), asociado a result_id . Incluye numero_garantia , fecha_inscripcion , acreedor/otorgantes, vigencia, descripción de bienes, histórico, etc.

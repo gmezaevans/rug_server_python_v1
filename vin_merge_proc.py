@@ -55,35 +55,34 @@ def _procedure_exists(engine) -> bool:
         return False
 
 def _fallback_update(engine, batch_folio: str) -> int:
-    """Actualiza matched_* directamente sin SP. Devuelve filas afectadas."""
+    """Actualiza matched_* directamente sin SP usando rug_detail_vins. Devuelve filas afectadas."""
     if _is_mysql8(engine):
         update_sql = (
             "UPDATE vin_uploads v\n"
             "JOIN (\n"
-            "  SELECT batch_folio, vin, numero_garantia, fecha_inscripcion, fecha_ultimo_asiento, nombre_acreedor, nombre_otorgante, fecha_asiento\n"
-            "  FROM (\n"
-            "    SELECT v.batch_folio AS batch_folio, v.vin AS vin,\n"
-            "           rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
-            "           rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento,\n"
-            "           ROW_NUMBER() OVER (\n"
-            "             PARTITION BY v.batch_folio, v.vin\n"
-            "             ORDER BY COALESCE(\n"
-            "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
-            "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
-            "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
-            "               STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
-            "               STR_TO_DATE(rds.fecha_asiento, '%%Y-%%m-%%d'),\n"
-            "               STR_TO_DATE(rds.fecha_asiento, '%%d/%%m/%%Y'),\n"
-            "               STR_TO_DATE(rds.fecha_asiento, '%%d-%%m-%%Y'),\n"
-            "               STR_TO_DATE(rds.fecha_asiento, '%%Y/%%m/%%d')\n"
-            "             ) DESC, rds.numero_garantia DESC\n"
-            "           ) AS rn\n"
+            "  SELECT v.batch_folio AS batch_folio, v.vin AS vin,\n"
+            "         rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
+            "         rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento,\n"
+            "         ROW_NUMBER() OVER (\n"
+            "           PARTITION BY v.batch_folio, v.vin\n"
+            "           ORDER BY COALESCE(\n"
+            "             STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
+            "             STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d/%%m/%%Y'),\n"
+            "             STR_TO_DATE(rds.fecha_ultimo_asiento, '%%d-%%m-%%Y'),\n"
+            "             STR_TO_DATE(rds.fecha_ultimo_asiento, '%%Y/%%m/%%d'),\n"
+            "             STR_TO_DATE(rds.fecha_asiento, '%%Y-%%m-%%d'),\n"
+            "             STR_TO_DATE(rds.fecha_asiento, '%%d/%%m/%%Y'),\n"
+            "             STR_TO_DATE(rds.fecha_asiento, '%%d-%%m-%%Y'),\n"
+            "             STR_TO_DATE(rds.fecha_asiento, '%%Y/%%m/%%d')\n"
+            "           ) DESC, rds.numero_garantia DESC\n"
+            "         ) AS rn\n"
             "    FROM vin_uploads v\n"
+            "    JOIN rug_detail_vins rv\n"
+            "      ON v.vin IS NOT NULL\n"
+            "     AND rv.vin IS NOT NULL\n"
+            "     AND LOWER(rv.vin) = LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17)\n"
             "    JOIN rug_detail_structured rds\n"
-            "      ON rds.descripcion_bienes IS NOT NULL\n"
-            "     AND v.vin IS NOT NULL\n"
-            "     AND REGEXP_REPLACE(LOWER(rds.descripcion_bienes), '[^a-z0-9]', '')\n"
-            "         LIKE CONCAT('%%', LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17), '%%')\n"
+            "      ON rds.result_id = rv.result_id\n"
             "    WHERE v.batch_folio = :bf\n"
             "  ) ranked\n"
             "  WHERE rn = 1\n"
@@ -104,15 +103,16 @@ def _fallback_update(engine, batch_folio: str) -> int:
             "         rds.numero_garantia AS numero_garantia, rds.fecha_inscripcion AS fecha_inscripcion, rds.fecha_ultimo_asiento AS fecha_ultimo_asiento,\n"
             "         rds.nombre_acreedor AS nombre_acreedor, rds.otorgante_nombre AS nombre_otorgante, rds.fecha_asiento AS fecha_asiento\n"
             "  FROM vin_uploads vu\n"
-            "  JOIN rug_detail_structured rds\n"
-            "    ON rds.descripcion_bienes IS NOT NULL\n"
+            "  JOIN rug_detail_vins rv\n"
+            "    ON rv.vin IS NOT NULL\n"
             "   AND vu.vin IS NOT NULL\n"
-            "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
-            "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(vu.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+            "   AND LOWER(rv.vin) = LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(vu.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)\n"
+            "  JOIN rug_detail_structured rds\n"
+            "    ON rds.result_id = rv.result_id\n"
+            "  LEFT JOIN rug_detail_vins rv2\n"
+            "    ON rv2.vin = rv.vin\n"
             "  LEFT JOIN rug_detail_structured rds2\n"
-            "    ON rds2.descripcion_bienes IS NOT NULL\n"
-            "   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds2.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '')\n"
-            "       LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(vu.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')\n"
+            "    ON rds2.result_id = rv2.result_id\n"
             "   AND (\n"
             "        COALESCE(\n"
             "          STR_TO_DATE(rds2.fecha_ultimo_asiento, '%%Y-%%m-%%d'),\n"
@@ -183,20 +183,19 @@ def _fallback_update(engine, batch_folio: str) -> int:
 def preview_candidates(engine, batch_folio: str, limit: int):
     # Normalización depende de versión real (evitar MariaDB en camino MySQL 8)
     if _is_mysql8(engine):
-        where_like = (
-            "REGEXP_REPLACE(LOWER(rds.descripcion_bienes), '[^a-z0-9]', '') "
-            "LIKE CONCAT('%%', LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17), '%%')"
+        join_cond = (
+            "LOWER(rv.vin) = LEFT(REGEXP_REPLACE(LOWER(v.vin), '[^a-z0-9]', ''), 17)"
         )
     else:
-        where_like = (
-            "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(rds.descripcion_bienes), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), '') "
-            "LIKE CONCAT('%%', LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17), '%%')"
+        join_cond = (
+            "LOWER(rv.vin) = LEFT(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(v.vin), ' ', ''), '-', ''), '/', ''), '.', ''), ':', ''), CHAR(10), ''), CHAR(13), ''), CHAR(9), ''), CHAR(160), ''), 17)"
         )
 
     try:
         with engine.connect() as conn:
             sql_count = (
-                f"SELECT COUNT(*) AS c FROM vin_uploads v JOIN rug_detail_structured rds ON {where_like} "
+                f"SELECT COUNT(*) AS c FROM vin_uploads v JOIN rug_detail_vins rv ON {join_cond} "
+                f"JOIN rug_detail_structured rds ON rds.result_id = rv.result_id "
                 f"WHERE v.batch_folio = :bf"
             )
             c_row = conn.execute(text(sql_count), {"bf": batch_folio}).fetchone()
@@ -206,10 +205,10 @@ def preview_candidates(engine, batch_folio: str, limit: int):
             if total and limit > 0:
                 sql_sample = (
                     f"SELECT v.vin, rds.id AS rds_id, rds.numero_garantia, rds.fecha_ultimo_asiento "
-                    f"FROM vin_uploads v JOIN rug_detail_structured rds ON {where_like} "
-                    f"WHERE v.batch_folio = :bf LIMIT :lim"
+                    f"FROM vin_uploads v JOIN rug_detail_vins rv ON {join_cond} JOIN rug_detail_structured rds ON rds.result_id = rv.result_id "
+                    f"WHERE v.batch_folio = :bf LIMIT {int(limit)}"
                 )
-                rows = conn.execute(text(sql_sample), {"bf": batch_folio, "lim": limit}).fetchall()
+                rows = conn.execute(text(sql_sample), {"bf": batch_folio}).fetchall()
                 for r in rows:
                     try:
                         vin, rds_id, ng, fua = r
@@ -222,7 +221,7 @@ def preview_candidates(engine, batch_folio: str, limit: int):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Invoca el procedimiento SQL para actualizar coincidencias VIN por batch_folio."
+        description="Invoca/prevé coincidencias VIN por batch_folio; usa --apply para actualizar"
     )
     parser.add_argument(
         "--batch-folio",
@@ -234,6 +233,11 @@ def main():
         type=int,
         default=0,
         help="Muestra conteo y ejemplo de coincidencias antes de actualizar (limite de filas)",
+    )
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="Aplica la actualización de coincidencias en vin_uploads (sin flag: solo preview)",
     )
     args = parser.parse_args()
 
@@ -249,21 +253,32 @@ def main():
     if args.preview and args.preview > 0:
         preview_candidates(engine, args.batch_folio, args.preview)
 
-    before = _count_matched(engine, args.batch_folio)
-    # Usar SP si existe, de lo contrario fallback directo
-    affected = 0
-    if created and _procedure_exists(engine):
-        affected = call_vin_merge_procedure(engine, args.batch_folio)
-        mode = "SP"
-    else:
-        affected = _fallback_update(engine, args.batch_folio)
-        mode = "fallback"
-    after = _count_matched(engine, args.batch_folio)
+    if args.apply:
+        before = _count_matched(engine, args.batch_folio)
+        # Usar SP si existe, de lo contrario fallback directo
+        affected = 0
+        mode = None
+        if created and _procedure_exists(engine):
+            affected = call_vin_merge_procedure(engine, args.batch_folio)
+            mode = "SP"
+            if affected == 0:
+                try:
+                    print("[WARN] SP no actualizó filas; intentando actualización directa (fallback).")
+                except Exception:
+                    pass
+                affected = _fallback_update(engine, args.batch_folio)
+                mode = "fallback"
+        else:
+            affected = _fallback_update(engine, args.batch_folio)
+            mode = "fallback"
+        after = _count_matched(engine, args.batch_folio)
 
-    print(
-        f"[OK] {'sp_update_vin_matches' if mode=='SP' else 'actualización directa'} ejecutado para batch_folio={args.batch_folio}. "
-        f"Filas afectadas={affected}. Matched previas={before}, actuales={after}."
-    )
+        print(
+            f"[OK] {'sp_update_vin_matches' if mode=='SP' else 'actualización directa'} ejecutado para batch_folio={args.batch_folio}. "
+            f"Filas afectadas={affected}. Matched previas={before}, actuales={after}."
+        )
+    else:
+        print("[DRY] No se aplicó actualización. Use --apply para ejecutar cambios.")
 
 
 if __name__ == "__main__":

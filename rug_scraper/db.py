@@ -35,6 +35,8 @@ class SearchResult(Base):
     estado = Column(String(128), nullable=True)
     fecha_registro = Column(String(128), nullable=True)
     detalle_url = Column(Text, nullable=True)
+    # Nuevo: criterio de búsqueda de descripción de bienes (cuando aplica)
+    search_desc_bienes = Column(String(512), nullable=True)
     raw_json = Column(Text, nullable=False)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
@@ -216,9 +218,17 @@ def ensure_extra_columns(engine):
     Añade:
       - rug_summary.detalle_procesado TINYINT(1) DEFAULT 0 NOT NULL
       - rug_detail_structured.descripcion_bienes_procesada TINYINT(1) DEFAULT 0 NOT NULL
+      - rug_results.search_desc_bienes VARCHAR(512) NULL
     """
     try:
         with engine.connect() as conn:
+            # rug_results.search_desc_bienes
+            try:
+                res = conn.execute(text("SHOW COLUMNS FROM rug_results LIKE 'search_desc_bienes'"))
+                if res.fetchone() is None:
+                    conn.execute(text("ALTER TABLE rug_results ADD COLUMN search_desc_bienes VARCHAR(512) NULL"))
+            except Exception:
+                pass
             # rug_summary.detalle_procesado
             try:
                 res = conn.execute(text("SHOW COLUMNS FROM rug_summary LIKE 'detalle_procesado'"))
@@ -253,6 +263,37 @@ def ensure_extra_columns(engine):
     except Exception:
         # Si falla (dialecto distinto o privilegios), continuar sin bloquear
         pass
+
+
+def backfill_search_desc_bienes(session, limit: int | None = None) -> int:
+    """Rellena `search_desc_bienes` en rug_results leyendo `__search_desc_bienes__` de raw_json.
+    Retorna la cantidad de filas actualizadas.
+    """
+    try:
+        q = session.query(SearchResult).filter(SearchResult.search_desc_bienes.is_(None))
+        if limit:
+            q = q.limit(limit)
+        rows = q.all()
+        updated = 0
+        for r in rows:
+            try:
+                data = json.loads(r.raw_json or "{}")
+            except Exception:
+                data = {}
+            val = data.get("__search_desc_bienes__")
+            if val:
+                try:
+                    s = str(val)
+                except Exception:
+                    s = val
+                r.search_desc_bienes = s[:512]
+                updated += 1
+        if updated:
+            session.flush()
+            session.commit()
+        return updated
+    except Exception:
+        return 0
 
 
 def ensure_vin_uploads_extra_columns(engine):
@@ -371,6 +412,9 @@ def insert_result(session, row_dict: dict, detalle_url: str | None) -> SearchRes
     if folio is None:
         folio = row_dict.get("__search_folio__")
 
+    # Capturar criterio de búsqueda por descripción de bienes si viene en la fila
+    search_desc = row_dict.get("__search_desc_bienes__")
+
     def clamp(val: str | None, max_len: int) -> str | None:
         if val is None:
             return None
@@ -388,6 +432,7 @@ def insert_result(session, row_dict: dict, detalle_url: str | None) -> SearchRes
         estado=clamp(estado, 128),
         fecha_registro=clamp(fecha_registro, 128),
         detalle_url=detalle_url,
+        search_desc_bienes=clamp(search_desc, 512),
         raw_json=json.dumps(row_dict, ensure_ascii=False),
     )
     session.add(sr)
@@ -645,6 +690,18 @@ def insert_result_if_absent(session, row_dict: dict, detalle_url: str | None) ->
     """Inserta en rug_results solo si no existe un registro con el mismo detalle_url."""
     existing = find_result_by_detalle_url(session, detalle_url)
     if existing:
+        # Actualiza trazabilidad del criterio de búsqueda si viene en la fila
+        try:
+            val = row_dict.get("__search_desc_bienes__")
+            if val:
+                try:
+                    s = str(val)
+                except Exception:
+                    s = val
+                existing.search_desc_bienes = s[:512]
+                session.flush()
+        except Exception:
+            pass
         return None
     return insert_result(session, row_dict, detalle_url)
 
